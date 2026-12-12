@@ -8,7 +8,9 @@ qua HTTP một lần rồi thực thi để kiểm tra dữ liệu cục bộ.
 ## Mở form đăng ký trên web
 
 Cần **Python 3.11+**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)**
-trong `PATH`; form web không cần Node.js. Tại thư mục `lab_lect1`:
+trong `PATH`; form web không cần Node.js. Bản nộp không kèm môi trường `.venv`
+hay cache. Khi chạy, uv tự tạo lại môi trường và cài thư viện theo `uv.lock`
+(cần kết nối mạng nếu máy chưa có các thư viện trong cache). Tại thư mục `lab_lect1`:
 
 ```powershell
 uv run python -m latency_lab.web
@@ -63,8 +65,7 @@ uv run python -m latency_lab.demo
 Lệnh tự chuẩn bị môi trường Python, khởi động server **3001**, proxy **3000** và
 client Node.js; chạy **120 lượt** rồi xuất báo cáo vào `reports/demo-5/`. Thời gian
 dự kiến **45–60 giây**, gồm 42,5 giây độ trễ mô phỏng. Kết thúc dừng các tiến trình.
-Thư mục mặc định mới giữ các báo cáo 30 mẫu trước đó ở `reports/` và
-`reports/full-demo/`.
+Bản nộp chỉ kèm bộ báo cáo 120 lượt trong `reports/demo-5/`.
 
 Thu nhiều mẫu hơn cho báo cáo (**720 lượt**, dự kiến **4–5 phút**):
 
