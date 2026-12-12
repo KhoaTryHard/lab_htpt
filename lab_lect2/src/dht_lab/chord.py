@@ -1,19 +1,15 @@
-# Cac ham tinh ID, successor va bang finger cho vong Chord.
-"""Pure Chord identifier and finger-table helpers.
-
-The network-facing node implementation is in :mod:`dht_lab.node`; keeping the
-ring mathematics here makes the boundary cases easy to test independently.
-"""
+"""Tinh dinh danh, khoang tren vong Chord va bang finger."""
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import asdict, dataclass
 from typing import Iterable, Sequence
 
 
 @dataclass(frozen=True, slots=True)
 class NodeRef:
-    """The stable identity and current network endpoint of a Chord node."""
+    """Dinh danh on dinh va endpoint hien tai cua mot node Chord."""
 
     name: str
     node_id: int
@@ -36,7 +32,7 @@ class NodeRef:
 
 
 def in_open_closed(value: int, start: int, end: int, ring_size: int) -> bool:
-    """Return whether value is in the clockwise interval ``(start, end]``."""
+    """Kiem tra value thuoc khoang (start, end] theo chieu kim dong ho."""
 
     value %= ring_size
     start %= ring_size
@@ -49,7 +45,7 @@ def in_open_closed(value: int, start: int, end: int, ring_size: int) -> bool:
 
 
 def in_open_open(value: int, start: int, end: int, ring_size: int) -> bool:
-    """Return whether value is in the clockwise interval ``(start, end)``."""
+    """Kiem tra value thuoc khoang (start, end) theo chieu kim dong ho."""
 
     if value == end:
         return False
@@ -57,9 +53,7 @@ def in_open_open(value: int, start: int, end: int, ring_size: int) -> bool:
 
 
 def hash_id(value: str, bits: int = 32) -> int:
-    """Hash a logical name into the Chord identifier space."""
-
-    import hashlib
+    """Bam ten logic vao khong gian dinh danh Chord."""
 
     if bits <= 0 or bits > 256:
         raise ValueError("bits must be in the range 1..256")
@@ -68,7 +62,7 @@ def hash_id(value: str, bits: int = 32) -> int:
 
 
 def successor_for(key: int, nodes: Iterable[NodeRef], bits: int = 32) -> NodeRef:
-    """Return the first node clockwise from key, using a sorted oracle list."""
+    """Tim node dau tien tu key theo chieu kim dong ho trong danh sach da biet."""
 
     ring_size = 1 << bits
     ordered = sorted(nodes, key=lambda node: node.node_id)
@@ -80,12 +74,8 @@ def successor_for(key: int, nodes: Iterable[NodeRef], bits: int = 32) -> NodeRef
 
 def build_finger_table(
     node: NodeRef, nodes: Sequence[NodeRef], bits: int = 32
-) -> list[dict[str, int | str]]:
-    """Build the m-entry finger table from a known stable ring.
-
-    The live node only asks the network for each successor. This helper is the
-    deterministic oracle used by unit tests and documentation examples.
-    """
+) -> list[dict[str, int | dict[str, str | int]]]:
+    """Lap bang finger chuan tu topology da biet de doi chieu khi kiem thu."""
 
     ring_size = 1 << bits
     return [
@@ -100,7 +90,7 @@ def build_finger_table(
 def closest_preceding(
     node_id: int, target: int, candidates: Iterable[NodeRef], bits: int = 32
 ) -> NodeRef | None:
-    """Choose the closest candidate strictly before target clockwise."""
+    """Chon node gan dich nhat nhung van dung truoc dich theo chieu kim dong ho."""
 
     ring_size = 1 << bits
     eligible = [
@@ -111,4 +101,6 @@ def closest_preceding(
     ]
     if not eligible:
         return None
-    return max(eligible, key=lambda candidate: (candidate.node_id - node_id) % ring_size)
+    return max(
+        eligible, key=lambda candidate: (candidate.node_id - node_id) % ring_size
+    )

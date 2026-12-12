@@ -6,3 +6,4 @@ tests/
 data/
 *.sqlite3
 *.log
+reports/

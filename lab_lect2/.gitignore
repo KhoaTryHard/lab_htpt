@@ -7,3 +7,4 @@ data/*
 *.log
 benchmark-results/
 benchmark-results.json
+reports/runs/

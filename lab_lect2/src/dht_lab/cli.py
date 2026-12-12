@@ -1,18 +1,16 @@
-# Cung cap lenh chay node, client va cong cu kiem tra DHT.
-"""Command-line entry point for nodes, clients and local diagnostics."""
+"""Giao dien dong lenh de chay node, goi client va xem trang thai DHT."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import json
 import logging
 import os
 import signal
 import sys
-from typing import Any
 
-from .chord import hash_id
 from .client import DhtClient, parse_endpoints
 from .node import Node
 
@@ -32,17 +30,26 @@ def build_parser() -> argparse.ArgumentParser:
     start.add_argument("--data-dir", default=os.getenv("DATA_DIR", "data"))
     start.add_argument("--bootstrap", default=os.getenv("BOOTSTRAP", ""))
     start.add_argument("--bits", type=int, default=int(os.getenv("DHT_BITS", "32")))
-    start.add_argument("--replicas", type=int, default=int(os.getenv("DHT_REPLICAS", "3")))
+    start.add_argument(
+        "--replicas", type=int, default=int(os.getenv("DHT_REPLICAS", "3"))
+    )
+    start.add_argument("--managed-stdin", action="store_true", help=argparse.SUPPRESS)
 
     inspect = node_sub.add_parser("inspect")
-    inspect.add_argument("--seed", required=True, help="node endpoint or comma-separated endpoints")
+    inspect.add_argument(
+        "--seed", required=True, help="node endpoint or comma-separated endpoints"
+    )
     inspect.add_argument("--messages", action="store_true", help="show inbox messages")
 
-    client = subparsers.add_parser("client", help="use the DHT from outside the node ring")
+    client = subparsers.add_parser(
+        "client", help="use the DHT from outside the node ring"
+    )
     client_sub = client.add_subparsers(dest="client_command", required=True)
     for command in ("lookup", "send", "register", "status"):
         command_parser = client_sub.add_parser(command)
-        command_parser.add_argument("--seed", required=True, help="comma-separated host:port endpoints")
+        command_parser.add_argument(
+            "--seed", required=True, help="comma-separated host:port endpoints"
+        )
         if command in {"lookup", "send"}:
             command_parser.add_argument("name")
         if command == "send":
@@ -76,15 +83,24 @@ async def run_node(args: argparse.Namespace) -> None:
     stop_event = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
-        try:
+        with contextlib.suppress(NotImplementedError):
             loop.add_signal_handler(sig, stop_event.set)
-        except NotImplementedError:
-            pass
     print(json.dumps({"ready": True, **node.status()}, ensure_ascii=False), flush=True)
+    stdin_task = None
+    if args.managed_stdin:
+
+        async def wait_for_parent() -> None:
+            await asyncio.to_thread(sys.stdin.readline)
+            stop_event.set()
+
+        stdin_task = asyncio.create_task(wait_for_parent())
     try:
         await stop_event.wait()
     finally:
         await node.stop()
+        if stdin_task:
+            stdin_task.cancel()
+            await asyncio.gather(stdin_task, return_exceptions=True)
 
 
 async def run_client_command(args: argparse.Namespace) -> None:

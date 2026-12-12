@@ -1,5 +1,4 @@
-# Luu tru node, ban ghi registry va tin nhan bang SQLite.
-"""Small SQLite persistence layer for node identity, registry and inbox data."""
+"""Luu dinh danh node, ban ghi dang ky ten va hop thu bang SQLite."""
 
 from __future__ import annotations
 
@@ -10,11 +9,11 @@ from typing import Any
 
 
 class RecordConflict(ValueError):
-    """Raised when the same registry revision contains different data."""
+    """Xung dot khi hai ban ghi dang ky cung revision nhung khac noi dung."""
 
 
 class MessageConflict(ValueError):
-    """Raised when a message ID is reused for different message data."""
+    """Xung dot khi cung message_id duoc dung cho cac thong diep khac nhau."""
 
 
 class Storage:
@@ -51,10 +50,12 @@ class Storage:
             """
         )
         self.connection.execute(
-            "INSERT OR IGNORE INTO meta(key, value) VALUES ('node_name', ?)", (node_name,)
+            "INSERT OR IGNORE INTO meta(key, value) VALUES ('node_name', ?)",
+            (node_name,),
         )
         self.connection.execute(
-            "INSERT OR IGNORE INTO meta(key, value) VALUES ('node_id', ?)", (str(node_id),)
+            "INSERT OR IGNORE INTO meta(key, value) VALUES ('node_id', ?)",
+            (str(node_id),),
         )
         self.connection.execute(
             "INSERT OR IGNORE INTO meta(key, value) VALUES ('revision', '0')"
@@ -67,7 +68,9 @@ class Storage:
         return current
 
     def get_meta(self, key: str, default: str | None = None) -> str | None:
-        row = self.connection.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+        row = self.connection.execute(
+            "SELECT value FROM meta WHERE key = ?", (key,)
+        ).fetchone()
         return str(row[0]) if row else default
 
     def set_meta(self, key: str, value: str) -> None:
@@ -79,7 +82,7 @@ class Storage:
         self.connection.commit()
 
     def put_record(self, record: dict[str, Any]) -> bool:
-        """Store only the newest version and return whether it was applied."""
+        """Chi luu revision moi hon; tra ve True neu ban ghi duoc cap nhat."""
 
         existing = self.connection.execute(
             "SELECT revision, payload FROM registry WHERE name = ?", (record["name"],)
@@ -90,7 +93,9 @@ class Storage:
             if incoming_revision < current_revision:
                 return False
             if incoming_revision == current_revision:
-                incoming_payload = json.dumps(record, ensure_ascii=False, sort_keys=True)
+                incoming_payload = json.dumps(
+                    record, ensure_ascii=False, sort_keys=True
+                )
                 if incoming_payload == str(existing["payload"]):
                     return False
                 raise RecordConflict(
@@ -121,16 +126,19 @@ class Storage:
         return json.loads(row[0]) if row else None
 
     def list_records(self) -> list[dict[str, Any]]:
-        rows = self.connection.execute("SELECT payload FROM registry ORDER BY name").fetchall()
+        rows = self.connection.execute(
+            "SELECT payload FROM registry ORDER BY name"
+        ).fetchall()
         return [json.loads(row[0]) for row in rows]
 
     def deliver_once(
         self, message_id: str, sender: str, recipient: str, body: str
     ) -> tuple[bool, bool]:
-        """Persist a message exactly once; return (inserted, already_present)."""
+        """Luu thong diep chong trung theo message_id; tra ve (da_them, da_ton_tai)."""
 
         existing = self.connection.execute(
-            "SELECT sender, recipient, body FROM inbox WHERE message_id = ?", (message_id,)
+            "SELECT sender, recipient, body FROM inbox WHERE message_id = ?",
+            (message_id,),
         ).fetchone()
         if existing:
             if (
@@ -138,7 +146,9 @@ class Storage:
                 or str(existing["recipient"]) != recipient
                 or str(existing["body"]) != body
             ):
-                raise MessageConflict(f"message_id {message_id!r} is already used for another message")
+                raise MessageConflict(
+                    f"message_id {message_id!r} is already used for another message"
+                )
             return False, True
         self.connection.execute(
             "INSERT INTO inbox(message_id, sender, recipient, body, received_at) "

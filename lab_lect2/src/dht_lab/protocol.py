@@ -1,5 +1,4 @@
-# Ma hoa va doc khung JSON co tien to do dai qua ket noi TCP.
-"""Length-prefixed JSON protocol used by all DHT TCP connections."""
+"""Giao thuc TCP dung khung JSON voi tien to do dai 4 byte big-endian."""
 
 from __future__ import annotations
 
@@ -13,22 +12,24 @@ HEADER_SIZE = 4
 
 
 class ProtocolError(ValueError):
-    """Raised when a peer sends an invalid or oversized frame."""
+    """Loi khung tin sai dinh dang hoac vuot kich thuoc cho phep."""
 
 
 def encode_message(message: dict[str, Any]) -> bytes:
-    """Encode one JSON object as a 4-byte big-endian length-prefixed frame."""
+    """Ma hoa doi tuong JSON thanh khung co tien to do dai 4 byte big-endian."""
 
     if not isinstance(message, dict):
         raise ProtocolError("message must be an object")
-    payload = json.dumps(message, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    payload = json.dumps(message, ensure_ascii=False, separators=(",", ":")).encode(
+        "utf-8"
+    )
     if len(payload) > MAX_FRAME_SIZE:
         raise ProtocolError("message exceeds 1 MiB frame limit")
     return struct.pack(">I", len(payload)) + payload
 
 
 async def read_message(reader: asyncio.StreamReader) -> dict[str, Any]:
-    """Read exactly one frame and decode it."""
+    """Doc du mot khung tin va giai ma noi dung JSON."""
 
     header = await reader.readexactly(HEADER_SIZE)
     (size,) = struct.unpack(">I", header)
@@ -45,7 +46,7 @@ async def read_message(reader: asyncio.StreamReader) -> dict[str, Any]:
 
 
 async def write_message(writer: asyncio.StreamWriter, message: dict[str, Any]) -> None:
-    """Write one framed message and wait until it is flushed to the socket."""
+    """Gui khung tin va cho bo dem ghi TCP san sang."""
 
     writer.write(encode_message(message))
     await writer.drain()
@@ -56,4 +57,8 @@ def ok_response(request_id: str | None, **payload: Any) -> dict[str, Any]:
 
 
 def error_response(request_id: str | None, code: str, message: str) -> dict[str, Any]:
-    return {"ok": False, "request_id": request_id, "error": {"code": code, "message": message}}
+    return {
+        "ok": False,
+        "request_id": request_id,
+        "error": {"code": code, "message": message},
+    }
