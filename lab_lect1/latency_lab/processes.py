@@ -1,4 +1,4 @@
-"""Own and clean up the two single-process services, including on Windows."""
+"""Quan ly vong doi server/proxy va giai phong tai nguyen sau phep do."""
 
 import os
 import socket
@@ -9,7 +9,27 @@ from types import TracebackType
 
 import httpx
 
-from latency_lab.server import ROOT
+from latency_lab import ROOT
+
+
+def stop_process(child: subprocess.Popen) -> None:
+    """Dung ca cay tien trinh con tren Windows de giai phong cong dich vu."""
+    if child.poll() is None:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/PID", str(child.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                timeout=10,
+            )
+        else:
+            child.terminate()
+    try:
+        child.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.wait(timeout=5)
 
 
 class LabServices:
@@ -18,13 +38,9 @@ class LabServices:
         *,
         server_port: int = 3001,
         proxy_port: int = 3000,
-        rtt_ms: float = 0,
-        allow_test_reset: bool = True,
     ) -> None:
         self.server_port = server_port
         self.proxy_port = proxy_port
-        self.rtt_ms = rtt_ms
-        self.allow_test_reset = allow_test_reset
         self.children: list[subprocess.Popen] = []
 
     def check_running(self) -> None:
@@ -35,16 +51,20 @@ class LabServices:
     def __enter__(self) -> "LabServices":
         if self.server_port == self.proxy_port:
             raise ValueError("SERVER_PORT and PROXY_PORT must differ")
-        # Fail early instead of accidentally using an unrelated service on an occupied port.
+        if any(not 1 <= port <= 65535 for port in (self.server_port, self.proxy_port)):
+            raise ValueError("Service ports must be between 1 and 65535")
+        # Kiem tra cong truoc khi spawn de tranh ket noi nham dich vu dang lang nghe.
         for port in (self.server_port, self.proxy_port):
             with socket.socket() as probe:
-                probe.bind(("127.0.0.1", port))
+                try:
+                    probe.bind(("127.0.0.1", port))
+                except OSError as error:
+                    raise RuntimeError(f"Port {port} is unavailable: {error}") from error
         env = {
             **os.environ,
             "SERVER_PORT": str(self.server_port),
             "PROXY_PORT": str(self.proxy_port),
-            "RTT_MS": str(self.rtt_ms),
-            "ALLOW_TEST_RESET": "1" if self.allow_test_reset else "0",
+            "ALLOW_TEST_RESET": "1",
             "PYTHONUTF8": "1",
         }
         try:
@@ -74,23 +94,7 @@ class LabServices:
 
     def stop(self) -> None:
         for child in reversed(self.children):
-            if child.poll() is None:
-                if os.name == "nt":
-                    # Windows venv python.exe may launch another interpreter process.
-                    subprocess.run(
-                        ["taskkill", "/PID", str(child.pid), "/T", "/F"],
-                        stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL,
-                        check=False,
-                    )
-                else:
-                    child.terminate()
-        for child in self.children:
-            try:
-                child.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                child.kill()
-                child.wait(timeout=5)
+            stop_process(child)
         self.children.clear()
 
     def __exit__(

@@ -1,154 +1,175 @@
-# Practical Lab: Architecting Latency Hiding
+# Lab 01: Architecting Latency Hiding
 
-Lab trong `Lect01_Overview.pdf` so sánh cùng một form đăng ký ở hai chế độ:
-**A · Server validation** gửi dữ liệu đến server rồi nhận lỗi; **B · Local validation**
-kiểm tra định dạng bằng JavaScript ngay trong trình duyệt trước khi gửi.
-Server luôn kiểm tra lại dữ liệu và quyết định lỗi nghiệp vụ như email đã tồn tại.
+Lab cho môn Hệ thống phân tán: form đăng ký tương tác và benchmark so sánh
+validation tại server (A) với client (B), theo slide 21 của `Lect01_Overview.pdf`.
+Server/proxy dùng Python; trình duyệt và client Node.js tải module JavaScript
+qua HTTP một lần rồi thực thi để kiểm tra dữ liệu cục bộ.
 
-## Tech stack và cấu trúc
+## Mở form đăng ký trên web
 
-- **Python 3.11+, FastAPI, Uvicorn:** API đăng ký và phục vụ HTML/CSS/JavaScript.
-- **HTTPX, asyncio:** proxy HTTP mô phỏng RTT, chia đều độ trễ trước request và response.
-- **pytest:** test validation, API, proxy và vòng đời tiến trình.
-- **Playwright Python:** benchmark qua trình duyệt thật.
-- **Playwright Test (Node.js):** test E2E và bảng điều khiển Playwright UI.
-
-`latency_lab/` chứa server, proxy, store, validation, trình chạy demo, benchmark và
-phần sinh báo cáo. `public/` là giao diện; `shared/validation.mjs` là validation
-được tải xuống trình duyệt. `test/` chứa pytest, dữ liệu đối chiếu Python/JavaScript
-và test E2E. Các bản server/proxy/benchmark Node.js đã được thay bằng Python.
-
-## Cài đặt trên Windows / PowerShell
-
-Cần Python 3.11 trở lên, [uv](https://docs.astral.sh/uv/getting-started/installation/)
-và Node.js 20 trở lên. Mở terminal tại thư mục `lab_lect1`:
+Cần **Python 3.11+**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)**
+trong `PATH`; form web không cần Node.js. Bản nộp không kèm môi trường `.venv`
+hay cache. Khi chạy, uv tự tạo lại môi trường và cài thư viện theo `uv.lock`
+(cần kết nối mạng nếu máy chưa có các thư viện trong cache). Tại thư mục `lab_lect1`:
 
 ```powershell
-uv sync
-npm ci
-uv run python -m playwright install chromium
-npx playwright install chromium
+uv run python -m latency_lab.web
 ```
 
-`uv sync` tạo môi trường `.venv` từ `pyproject.toml` và `uv.lock`, gồm dependency test.
-Không cần activate `.venv` khi dùng `uv run`. Hai lệnh cài Chromium phục vụ hai bản
-Playwright Python/Node.js, có thể dùng các phiên bản trình duyệt khác nhau.
+Mở **http://127.0.0.1:3000/** trên trình duyệt. Lệnh tự khởi động server **3001**
+và proxy **3000**, giữ dịch vụ tới khi nhấn **Ctrl+C**, sau đó dọn tiến trình và
+giải phóng cổng. Thoát do Ctrl+C trả mã **130**, lỗi trả **1**.
 
-## Chạy demo
+Kịch bản trình bày:
+
+1. Giữ **A/server**, **RTT 1000 ms**; chọn mẫu **Email sai** rồi đăng ký.
+   Server trả **422** sau khoảng một giây độ trễ mô phỏng.
+2. Chuyển sang **B/client**, đăng ký lại dữ liệu sai. Lỗi được phản hồi tại chỗ
+   với **0 request đăng ký**; đối chiếu thời gian A/B trong bảng kết quả.
+3. Chọn mẫu **Email hợp lệ**, đăng ký nhận **201**; gửi lại cùng email nhận **409**.
+   Mẫu **Email trùng** dùng `taken@example.test` luôn có sẵn sau khi reset.
+4. Dùng **Đặt lại dữ liệu demo** để bắt đầu lại; thử các RTT còn lại ở cả hai chế độ.
+
+Form có họ tên, email, mật khẩu, xác nhận mật khẩu; báo lỗi cạnh từng trường.
+Hiển thị thời gian phản hồi, số request đăng ký, HTTP/local, chế độ và RTT.
+Bảng giữ tối đa **12 lần thử** trong bộ nhớ trang, không lưu mật khẩu.
+Kho đăng ký ở RAM, **không tự reset trước mỗi lần thao tác trên form**. Nút reset
+xóa đăng ký mới, giữ email trùng mẫu và bảng kết quả để đối chiếu.
+
+A/server dùng `novalidate` để trình duyệt không tự chặn dữ liệu sai trước khi gửi.
+B/client tải `/shared/validation.mjs` qua HTTP và thực thi trong trình duyệt.
+Nếu tải module thất bại, trang thông báo và chỉ cho dùng A/server.
+Form khóa thao tác khi gửi/reset, timeout sau 10 giây và không tự gửi lại POST khi
+lỗi mạng vì server có thể đã xử lý đăng ký. Server luôn kiểm tra lại dữ liệu.
+
+Thời gian trên form dùng `performance.now()` trong **trình duyệt**, không tính tải
+trang, tải module hay reset. Request chỉ đếm POST đăng ký. Các lần thao tác này
+hiển thị riêng trên trang, không trộn vào báo cáo benchmark Node.js.
+
+Đổi cổng nếu cần:
+
+```powershell
+uv run python -m latency_lab.web --server-port 3101 --proxy-port 3100
+```
+
+## Chạy benchmark tự động
+
+Benchmark cần thêm **Node.js 20+** trong `PATH`. **Dừng form web bằng Ctrl+C trước
+khi chạy benchmark với cổng mặc định**; chạy lần lượt để tránh tranh cổng và reset
+ảnh hưởng kết quả. uv tự chuẩn bị môi trường Python ở lần chạy đầu tiên.
 
 ```powershell
 uv run python -m latency_lab.demo
 ```
 
-Mở <http://127.0.0.1:3000/?rtt=500>. Nhấn `Ctrl+C` để dừng cả server và proxy.
-Demo đợi hai dịch vụ sẵn sàng và báo lỗi nếu cổng đã được sử dụng.
+Lệnh tự chuẩn bị môi trường Python, khởi động server **3001**, proxy **3000** và
+client Node.js; chạy **120 lượt** rồi xuất báo cáo vào `reports/demo-5/`. Thời gian
+dự kiến **45–60 giây**, gồm 42,5 giây độ trễ mô phỏng. Kết thúc dừng các tiến trình.
+Bản nộp chỉ kèm bộ báo cáo 120 lượt trong `reports/demo-5/`.
 
-| Dịch vụ | Cổng mặc định |
-|---|---:|
-| Proxy / giao diện demo | 3000 |
-| Server đăng ký | 3001 |
-| Proxy / server benchmark | 3100 / 3101 |
-| Proxy / server E2E | 3200 / 3201 |
-
-Có thể đặt `SERVER_PORT`, `PROXY_PORT`, `RTT_MS` trước khi chạy demo:
+Thu nhiều mẫu hơn cho báo cáo (**720 lượt**, dự kiến **4–5 phút**):
 
 ```powershell
-$env:RTT_MS = '500'
-uv run python -m latency_lab.demo
+uv run python -m latency_lab.demo --iterations 30 --output-dir reports/benchmark-30
 ```
 
-Khi URL không có `?rtt`, giao diện lấy RTT mặc định từ proxy qua `/api/lab-config`.
-Nếu có `?rtt=1000`, giá trị trên URL ghi đè mặc định bằng header `x-lab-rtt`.
-RTT áp dụng cho `POST /api/register`; tải trang và health check không bị trì hoãn.
-RTT phải hữu hạn và không âm; header không hợp lệ được proxy trả 400.
+Slide 21 không bắt buộc số lần lặp; số 30 là lựa chọn thu mẫu của dự án.
 
-Chạy từng dịch vụ riêng ở hai terminal bằng `uv run python -m latency_lab.server`
-và `uv run python -m latency_lab.proxy`. Truy cập trực tiếp server sẽ bỏ qua proxy RTT.
+Nhấn **Ctrl+C** để dừng sớm: chương trình dọn tiến trình, trả mã **130** và không
+xuất báo cáo từ phiên chưa hoàn tất. Thành công trả **0**; lỗi trả mã khác **0**.
+Cổng bận được phát hiện trước khi khởi động dịch vụ.
 
-## Kiểm thử thủ công trên giao diện
+Chạy thử **24 lượt** vào thư mục riêng:
 
-Mở URL demo với `?rtt=1000`. Nhập họ tên `Nguyễn Văn A`, mật khẩu và xác nhận
-`password1`; đổi email theo các trường hợp sau. Trong DevTools (`F12`), chọn
-**Network → Fetch/XHR** và xóa danh sách request trước mỗi lần thử.
+```powershell
+uv run python -m latency_lab.demo --iterations 1 --output-dir reports/smoke
+```
 
-| Email / tình huống | Chế độ A | Chế độ B |
+| Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
-| `broken` | Chờ khoảng 1 giây, request 422 | Báo lỗi ngay, không gửi request |
-| Email mới hợp lệ | Chờ khoảng 1 giây, request 201 | Chờ khoảng 1 giây, request 201 |
-| `taken@example.test` | Request 409, báo trùng | Request 409, báo trùng |
+| `--iterations` | `5` | Số lượt đo mỗi nhóm, phải lớn hơn 0 |
+| `--output-dir` | `reports/demo-5/` | Thư mục chứa CSV, JSON và Markdown |
+| `--server-port` | `3001` | Cổng server |
+| `--proxy-port` | `3000` | Cổng proxy |
 
-Dùng email mới cho mỗi lượt đăng ký thành công; gửi lại email đó sẽ báo trùng.
-Dữ liệu lưu trong RAM và được khởi tạo lại khi server khởi động. Email mẫu luôn tồn tại.
+Cổng phải khác nhau và thuộc 1–65535. Các tùy chọn demo chỉ lấy từ dòng lệnh;
+`--help` hiển thị trợ giúp. Mỗi lần chạy ghi lại báo cáo trong thư mục đầu ra đã
+chọn, nên dùng thư mục riêng nếu cần giữ kết quả trước.
 
-## Test tự động và Playwright UI
+## Kịch bản và yêu cầu bài lab
+
+Ma trận mặc định gồm **4 RTT × 3 tình huống × 2 chế độ × 5 lượt**. Các mốc RTT là
+**0, 200, 500, 1000 ms**; A/server gửi dữ liệu lên server để validation, còn
+B/client validation định dạng trước khi truyền.
+
+| Tình huống | A/server | B/client |
+|---|---|---|
+| Email sai `broken` | 1 request, **422**, chịu RTT | **0 request**, lỗi local |
+| Email mới `bench-valid@example.test` | 1 request, **201**, chịu RTT | 1 request, **201**, chịu RTT |
+| Email trùng `taken@example.test` | 1 request, **409**, chịu RTT | 1 request, **409**, chịu RTT |
+
+Benchmark reset kho RAM trước mỗi lượt để A/B có cùng điều kiện; email trùng luôn có sẵn.
+Server validation lại và quyết định đăng ký. Mật khẩu mẫu được che trong terminal
+và không lưu vào kho đăng ký hay báo cáo.
+
+| Nhiệm vụ slide 21 | Bằng chứng |
+|---|---|
+| Task 1: server-side registration form | Form web nhận dữ liệu người dùng; A/server nhận lỗi 422 sau round-trip |
+| Task 2: ship JavaScript to the client | Trình duyệt và Node.js thực thi module tải từ server; lỗi định dạng không gửi request đăng ký |
+| Task 3: measure and map | Đo median/P95, request, byte body và liên hệ tám giả định sai |
+
+## Kết quả và phương pháp đo
+
+- `reports/demo-5/benchmark.csv`: **120 dòng dữ liệu** từng lượt đo.
+- `reports/demo-5/summary.json`: **24 nhóm**, mỗi nhóm 5 mẫu, median/P95 và tổng request/byte.
+- `reports/demo-5/analysis.md`: so sánh A/B và phân tích tám giả định sai của Peter Deutsch.
+
+Ma trận mặc định có **100 request đăng ký**, **20 lỗi local**. Health check, tải
+module và reset không được tính vào số request đăng ký.
+
+`feedback_ms` dùng `performance.now()` tại Node.js, từ trước validation đến khi
+có lỗi local hoặc đọc và phân tích xong JSON response. Khởi động, tải module,
+reset và trao đổi JSON Lines với Python nằm ngoài khoảng đo. Median/P95 dùng
+**nearest-rank**; `http_status` trống trong CSV nghĩa là lỗi local.
+
+Với **1–19 mẫu/nhóm, P95 chính là mẫu lớn nhất**. 5 mẫu phù hợp demo cơ chế nhưng
+chưa đủ kết luận chắc về độ trễ đuôi. Dùng `--iterations 30` để thu nhiều số liệu
+hơn; 30 mẫu cũng không bảo đảm độ tin cậy thống kê tuyệt đối.
+
+Proxy chia RTT thành hai nửa trước request và response, chỉ áp dụng cho
+`POST /api/register`. Mô phỏng localhost không đại diện cho mất gói, jitter hay
+băng thông WAN. Byte đo là body UTF-8, không gồm header/TLS và tải module ban đầu.
+
+Local validation giảm tác động của **Latency is zero**, **Bandwidth is infinite**
+và **Transport cost is zero**. Các giả định về reliability, security,
+heterogeneity, topology và administrator được giải thích trong báo cáo.
+
+## Mã nguồn và kiểm thử
+
+`latency_lab/web.py` điều phối chế độ form; `web/` chứa HTML/CSS/JavaScript thuần.
+`latency_lab/demo.py` điều phối phép đo; `scenarios.py` khai báo ma trận dùng chung.
+Các module server, proxy, client, processes, store, validation và reporting đảm
+nhiệm từng phần của demo. `shared/validation.mjs` được phân phối xuống client;
+`test/` chứa pytest và dữ liệu validation dùng chung.
+
+| Endpoint nội bộ | Hành vi |
+|---|---|
+| `GET /` | Form đăng ký tiếng Việt |
+| `GET /app.js`, `GET /styles.css` | JavaScript và CSS của form |
+| `GET /api/health` | Trạng thái server và số đăng ký |
+| `GET /shared/validation.mjs` | Module JavaScript, MIME `text/javascript` |
+| `POST /api/register` | JSON đăng ký; **201**, **422/VALIDATION_ERROR**, **409/EMAIL_EXISTS** |
+| `POST /api/test/reset` | Web/benchmark bật để reset kho demo; tắt khi chạy server độc lập |
+
+Server dùng một worker, body đăng ký tối đa **16 KiB**. Hai phía tính độ dài theo
+UTF-16: họ tên 2–80, mật khẩu 8–64, email tối đa 254; xác nhận mật khẩu phải khớp.
+Đường dẫn không tồn tại trả 404, gọi sai phương thức trên endpoint tồn tại trả 405.
 
 ```powershell
 uv run pytest
-npm run test:e2e
-npm run test:ui
+uv run ruff check .
+uv run ruff format --check .
 ```
 
-Playwright tự khởi động Python server/proxy ở cổng **3200/3201**, nên không cần
-chạy demo trước. Test tự đợi dịch vụ sẵn sàng, kể cả khi bấm chạy sớm trong UI.
-Trong Playwright UI, nhấn **Run all** hoặc chọn từng test để
-xem thao tác, request và kết quả. Nếu cổng này bị chiếm, dừng phiên test cũ trước.
-
-pytest cần Node.js để chạy đối chiếu validation Python/JavaScript trên cùng dữ liệu.
-E2E kiểm tra hai chế độ với dữ liệu sai/hợp lệ/trùng, gửi lại form, lỗi mạng và độ trễ:
-RTT 500 ms thì server-invalid ít nhất 450 ms; client-invalid dưới 250 ms, 0 request.
-
-## Benchmark và báo cáo
-
-```powershell
-uv run python -m latency_lab.benchmark
-```
-
-Benchmark tự khởi động và dừng dịch vụ ở **3100/3101**. Ma trận mặc định:
-4 RTT (0/200/500/1000 ms) × 3 tình huống (sai định dạng/hợp lệ/trùng email)
-× 2 chế độ × 30 lượt = **720 lượt**. Kho đăng ký được reset trước mỗi lượt.
-Nếu outcome, status hoặc số request sai, benchmark dừng và báo lỗi.
-
-Kết quả UTF-8 nằm trong `reports/benchmark.csv`, `reports/summary.json`,
-`reports/analysis.md` và `reports/report.html`. Mở HTML trực tiếp bằng trình duyệt
-để xem 3 nhóm biểu đồ và 24 dòng tổng hợp. HTML được sinh với cấu trúc xuống dòng,
-thụt lề; không cần format lại sau mỗi benchmark.
-
-Chạy smoke 48 lượt vào thư mục riêng bằng PowerShell:
-
-```powershell
-$env:BENCH_ITERATIONS = '2'
-$env:BENCH_OUTPUT_DIR = '.forgewright/benchmark-smoke'
-uv run python -m latency_lab.benchmark
-Remove-Item Env:BENCH_ITERATIONS
-Remove-Item Env:BENCH_OUTPUT_DIR
-```
-
-## API và cấu hình dữ liệu
-
-- `GET /api/health`: `{ "ok": true, "registrations": 1 }` khi mới khởi động.
-- `POST /api/register`: JSON `fullName`, `email`, `password`, `confirmPassword`.
-  Trả **201** và `registrationId`, **422 / VALIDATION_ERROR** kèm lỗi theo trường,
-  hoặc **409 / EMAIL_EXISTS** nếu email đã tồn tại. Body giới hạn 16 KiB.
-- `POST /api/test/reset`: chỉ bật khi `ALLOW_TEST_RESET=1`; tắt thì trả 404.
-  Demo/benchmark/E2E bật reset để phục vụ thực hành. Chạy server riêng mặc định tắt.
-- `GET /api/lab-config`: proxy trả `{ "rttMs": 0 }` theo `RTT_MS`.
-
-Server chạy một worker để kho RAM nhất quán. Validation hai phía giữ quy tắc tên
-2–80, mật khẩu 8–64, email tối đa 254 đơn vị UTF-16 và xác nhận mật khẩu trùng.
-Không lưu mật khẩu; đây là demo đăng ký, không phải hệ thống đăng nhập.
-
-## Diễn giải kết quả
-
-Với lỗi định dạng, local validation có `http_request_count = 0` và phản hồi gần như
-không đổi khi RTT tăng. Dữ liệu hợp lệ hoặc email trùng vẫn cần server trong cả hai
-chế độ. Điều này minh họa giả định sai **latency is zero**, và lợi ích giảm request
-liên quan đến **bandwidth is infinite / transport cost is zero**. Local validation
-không giải quyết reliability, security, heterogeneity, topology hay administrative domains.
-
-`feedback_ms` được đo trong frontend từ lúc bắt đầu xử lý submit đến cập nhật DOM,
-chưa tính hoàn tất paint. Median/P95 dùng nearest-rank như bản Node.js cũ.
-Byte đo là body, không gồm header/TLS và chi phí tải JavaScript ban đầu.
-Mô phỏng trên một máy không đại diện cho packet loss, jitter hoặc WAN thật.
-
-Các lệnh quen thuộc `npm start`, `npm run start:proxy`, `npm run demo`, `npm test`
-và `npm run bench` vẫn được giữ để gọi sang Python qua `uv`.
+Kiểm thử bao phủ API, proxy, validation Python/JavaScript, tải module qua HTTP,
+độ trễ A/B, thống kê báo cáo, cấu hình CLI, lỗi mạng và dọn tiến trình khi ngắt demo.

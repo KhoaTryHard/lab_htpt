@@ -1,4 +1,4 @@
-/* Validation tai client; quy tac duoc doi chieu voi latency_lab/validation.py. */
+/* Validation tai client theo cung quy tac voi latency_lab/validation.py. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateRegistration(input = {}) {

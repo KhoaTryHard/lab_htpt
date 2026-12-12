@@ -1,4 +1,4 @@
-"""Shared API and process fixtures."""
+"""Du lieu dang ky va API dung chung cho kiem thu."""
 
 import json
 from pathlib import Path

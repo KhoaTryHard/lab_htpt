@@ -1,4 +1,4 @@
-"""In-memory registrations; intentionally reset on every server restart."""
+"""Kho dang ky trong RAM, reset ve trang thai ban dau khi server khoi dong."""
 
 
 class RegistrationStore:

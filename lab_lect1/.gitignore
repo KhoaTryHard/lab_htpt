@@ -1,9 +1,5 @@
 node_modules/
-test-results/
-reports/smoke/
-reports/smoke2/
-reports/smoke3/
-reports/final-smoke/
+reports/smoke*/
 reports/check/
 *.log
 .venv/
@@ -11,9 +7,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-playwright-report/
 
-# Local AI coding tools: configuration, instructions, and temporary output
+# Cau hinh va du lieu tam cua cong cu ho tro lap trinh.
 .forgewright/
 .claude/
 .codex/

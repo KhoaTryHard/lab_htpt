@@ -1,9 +1,9 @@
-"""Server validation matching shared/validation.mjs, including JS string lengths."""
+"""Validation tai server theo cung quy tac voi module JavaScript tai client."""
 
 import re
 from typing import Any, TypedDict
 
-# ECMAScript whitespace differs from Python's str.strip()/\s for a few code points.
+# Whitespace cua ECMAScript khac Python; can cung tap ky tu de chuan hoa nhat quan.
 JS_WHITESPACE = (
     "\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680"
     "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
@@ -19,7 +19,7 @@ class ValidationResult(TypedDict):
 
 
 def js_length(value: str) -> int:
-    """JavaScript String.length counts UTF-16 code units, including surrogate pairs."""
+    """Tinh do dai theo don vi ma UTF-16 de dong nhat validation Python/JavaScript."""
     return len(value.encode("utf-16-le", errors="surrogatepass")) // 2
 
 
