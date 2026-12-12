@@ -2,7 +2,7 @@
 
 ## 1. Yêu cầu và cách nghiệm thu
 
-Trang 38 của `Lect02_Distributed_Communication_and_Naming.pdf` yêu cầu xây dựng
+Trang 38 của bài giảng Communication and Naming yêu cầu xây dựng
 mini-DHT registry và messaging client, giao tiếp bằng Sockets/MPI, finger table
 cho flat name resolution với độ phức tạp kỳ vọng `O(log N)`, và hệ thống chịu
 lỗi có thể discover/message một node sau khi IP của node thay đổi. Slide không
@@ -137,7 +137,7 @@ python run.py --benchmark-nodes 4 8 16 32 --queries 1000 --runs 3
 
 Lệnh này chạy 12 cấu hình và 36.000 phép đo. Công cụ benchmark độc lập
 `scripts/benchmark.py` giữ mặc định 4/8/16/32 node, 1.000 truy vấn mỗi nhánh,
-ba lượt. Các số liệu lịch sử bên dưới thuộc cấu hình đầy đủ tại thời điểm đo.
+ba lượt.
 
 Benchmark tạo TCP node thật trong cùng một event loop; khác với phần demo dùng
 năm tiến trình độc lập. Vòng hội tụ tự nhiên rồi mới tạm dừng maintenance để đo
@@ -159,28 +159,18 @@ sau mỗi cấu hình hoàn tất; khi lỗi/ngắt, kết quả các cấu hìn
 Latency loopback không đại diện WAN. Benchmark ổn định không đo thời gian
 phục hồi; chịu lỗi và đổi IP được kiểm chứng riêng trong demo/test.
 
-### Số liệu lịch sử, ngày 14/11/2026
-
-Tệp `reports/benchmark.json` là dữ liệu cũ được giữ nguyên, không phải kết quả
-của lượt chạy hiện tại. Dữ liệu gồm 12 cấu hình natural, 1.000 truy vấn mỗi nhánh,
-ba lượt trên Windows/Python 3.11, tổng 36.000 phép đo và không có lỗi.
-
-| Node | Hop finger TB | Hop successor TB | RPC lookup TB | Lookup TB (ms) | Max đọc registry |
-|---:|---:|---:|---:|---:|---:|
-| 4 | 0.746 | 1.511 | 4.754 | 2.702 | 3 |
-| 8 | 1.321 | 3.579 | 5.678 | 2.872 | 3 |
-| 16 | 1.747 | 7.407 | 6.499 | 2.851 | 3 |
-| 32 | 2.179 | 15.634 | 7.076 | 4.033 | 3 |
-
-Các giá trị là trung bình của ba lượt cùng số mẫu. Finger routing tăng chậm khi
-kích thước vòng tăng, successor-only tăng gần tuyến tính. Kết quả phù hợp với
-kỳ vọng `O(log N)`, không phải chứng minh cho mọi phân bố ID/mô hình lỗi.
+Khi đọc kết quả mới, so sánh hop trung bình của finger routing và successor-only
+ở các kích thước vòng. Finger routing được kỳ vọng tăng theo `O(log N)`, còn
+successor-only tăng gần tuyến tính. Số liệu thực nghiệm cần được đọc cùng số
+mẫu và số lỗi; không phải chứng minh cho mọi phân bố ID hoặc mô hình lỗi.
 
 ## 6. Bằng chứng và kiểm thử
 
-Mỗi lượt tạo thư mục mới `reports/runs/<thời-gian>-<mã-lượt>/`, chứa `demo.json`,
-`benchmark.json`, `run.log`, manifest endpoint và SQLite/log từng node. Không
-xóa hay ghi đè dữ liệu của lượt trước. Timestamp dùng múi giờ UTC+7.
+Bản nộp chứa mã nguồn, kiểm thử và tài liệu. Kết quả, database và log được tạo
+mới khi chạy. Mỗi lượt tạo thư mục `reports/runs/<thời-gian>-<mã-lượt>/`, chứa
+`demo.json`, `benchmark.json`, `run.log`, manifest endpoint và SQLite/log từng
+node. Chương trình không xóa hay ghi đè dữ liệu của lượt trước. Timestamp dùng
+múi giờ UTC+7; `--output-dir <thư-mục-cha>` cho phép lưu kết quả ở nơi khác.
 
 `demo.json` ghi PASS/FAIL từng bước, kết quả RPC, topology, IP/ID/revision,
 inbox và PID/exit code của mọi tiến trình đã tạo, kể cả tiến trình đã restart.
@@ -207,9 +197,16 @@ Các nhóm kiểm thử:
   bị chiếm; cổng yêu cầu bị chiếm giữ nguyên listener; SIGINT giữa khởi động
   trả 130 và không còn listener của các node đã tạo.
 
-Cấu hình Docker được kiểm tra bằng `docker compose config`, cả cấu hình thường
-và ghi đè IP. Chạy container thực tế cần Linux Engine; demo Python không phụ
-thuộc điều kiện này.
+Có thể tự kiểm tra cấu hình Docker thường và cấu hình ghi đè IP bằng:
+
+```powershell
+docker compose config
+docker compose -f compose.yaml -f compose.ip-change.yaml config
+```
+
+Chạy container thực tế cần Linux Engine; demo Python không phụ thuộc điều kiện
+này. Sau `python run.py`, cần xác nhận `KẾT QUẢ TOÀN LAB: PASS`, mọi bước đều
+PASS, ba cấu hình benchmark có đủ 100 mẫu mỗi nhánh và không có lỗi.
 
 ## 7. Câu hỏi ôn tập trên slide
 
@@ -231,33 +228,3 @@ Mô hình mục tiêu là một node lỗi tại một thời điểm sau khi v�
 ít nhất một seed và replica truy cập được. Chưa có TLS, peer authentication,
 split-brain, network partition, quorum, nhiều node lỗi đồng thời hoặc offline
 queue sau khi client thoát. Lab không phụ thuộc source/runtime của lect01.
-
-## 9. Kết quả kiểm chứng CLI ngày 17/11/2026
-
-Chạy đúng `python run.py`, không đặt PYTHONPATH, trên Windows/Python 3.11.15:
-**PASS toàn lab**, exit code 0, thời gian 323,738 giây (khoảng 5 phút 24 giây).
-Năm node độc lập hội tụ; resend không thêm tin; owner node-e dừng thì vẫn gửi
-được; node-c đổi `127.0.0.1 -> 127.0.0.2`, giữ ID `1505220508`, revision tăng
-`1 -> 2`, inbox giữ đủ ba tin. Cả bảy tiến trình đã tạo qua các lần restart
-đều dừng với exit code 0, không còn listener trên hai IP của dải cổng demo.
-
-Benchmark hoàn thành đủ **12 cấu hình, 36.000 phép đo, 0 lỗi**, mọi lookup đọc
-tối đa ba replica. Trung bình ba lượt:
-
-| Node | Hop finger TB | Hop successor TB | Lookup TB (ms) |
-|---:|---:|---:|---:|
-| 4 | 0.746 | 1.511 | 2.541 |
-| 8 | 1.321 | 3.579 | 3.380 |
-| 16 | 1.747 | 7.407 | 3.032 |
-| 32 | 2.179 | 15.634 | 3.945 |
-
-[Bằng chứng demo](reports/runs/20261117-162451-81eb3f0d/demo.json),
-[benchmark mới](reports/runs/20261117-162451-81eb3f0d/benchmark.json) và
-[nhật ký](reports/runs/20261117-162451-81eb3f0d/run.log).
-
-Bộ unittest đã chạy đạt; kiểm tra bổ sung lỗi tạo tiến trình, chạy lại, cổng
-bận, lỗi khởi động, SIGINT và cleanup đều đạt. Test owner failure chờ topology
-thực sự hội tụ trong deadline thay cho giả định phục hồi xong sau một giây.
-Lệnh benchmark độc lập cũng đạt smoke test ở chế độ snapshot, không cần đặt
-PYTHONPATH. Hai cấu hình Compose được xác thực; chưa chạy container thực tế
-vì Docker Desktop Linux Engine chưa hoạt động.

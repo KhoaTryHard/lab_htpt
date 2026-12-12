@@ -53,7 +53,9 @@ trình do nó tạo.
 
 ## Kết quả mỗi lượt
 
-Mỗi lần chạy có thư mục riêng dưới `reports/runs/<thời-gian>-<mã-lượt>/`:
+Bản nộp gồm mã nguồn, bộ kiểm thử, tài liệu và cấu hình chạy. Kết quả và dữ liệu
+được tạo mới khi chạy; mỗi lượt có thư mục riêng dưới
+`reports/runs/<thời-gian>-<mã-lượt>/`:
 
 | Tệp/thư mục | Nội dung |
 |---|---|
@@ -100,9 +102,9 @@ cổng bận, chương trình báo lỗi và giữ nguyên tiến trình đang d
 | Finger table cho flat naming `O(log N)` | 32 finger entries, Chord routing | Kiểm tra topology và benchmark 4/8/16 node so với successor-only; lệnh đầy đủ có thêm 32 node |
 | Chịu lỗi, discover/message sau đổi IP | Successor list, replica, revision, retry, SQLite | Dừng owner; đổi IP thật giữ ID/inbox; lookup qua peer và gửi thành công |
 
-Slide không yêu cầu giao diện và không ghi trọng số điểm. Nội dung nguồn:
-`Lect02_Distributed_Communication_and_Naming.pdf`, trang 38. Giải thích kiến trúc,
-phép đo và ba câu hỏi ôn tập nằm trong [REPORT.md](REPORT.md).
+Yêu cầu được tóm tắt từ trang 38 của bài giảng Communication and Naming.
+Giải thích kiến trúc, phép đo và ba câu hỏi ôn tập nằm trong
+[REPORT.md](REPORT.md).
 
 ## Các lệnh riêng để giải thích khi demo
 
@@ -175,7 +177,7 @@ Test kiểm tra Chord, protocol, registry, lỗi node, đổi IP, CLI thật, ch
 cổng bận, lỗi khởi động và SIGINT/cleanup. Công cụ `scripts/benchmark.py` giữ
 mặc định 4/8/16/32 node, 1.000 truy vấn mỗi nhánh, ba lượt và chế độ `natural`;
 `--mode snapshot` chỉ dành cho thí nghiệm có ghi rõ chế độ.
-[Benchmark lịch sử](reports/benchmark.json) giữ nguyên, tách khỏi kết quả mới.
+Lệnh benchmark riêng tạo tệp kết quả tại đường dẫn `--output` đã chọn.
 
 Lab chạy độc lập, không phụ thuộc source, server hoặc database của lect01.
 Mô hình lỗi mục tiêu là một node lỗi tại một thời điểm, còn seed/replica truy
