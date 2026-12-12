@@ -8,8 +8,6 @@
 | Task 2: ship JavaScript to the client | Client Node.js tải validation.mjs một lần qua proxy rồi thực thi cục bộ; B/client chặn lỗi định dạng với 0 request đăng ký. |
 | Task 3: measure and map | CSV chứa từng lượt, JSON/Markdown tổng hợp median, P95, request, byte và liên hệ tám giả định sai bên dưới. |
 
-Slide không cung cấp bảng phân bổ điểm. Đây là bản chuyển cách trình diễn sang CLI theo ba nhiệm vụ, không phải cam kết điểm số.
-
 ## Phương pháp đo
 
 Ma trận: 4 RTT × 3 tình huống × 2 chế độ × 30 lượt = **720 lượt**. Tổng **600 request đăng ký**. Server/proxy Python chạy thành các tiến trình riêng; một client Node.js dùng suốt phiên. RTT được chia đều trước request và trước response. Reset kho dữ liệu trước mỗi lượt.
@@ -20,10 +18,10 @@ Ma trận: 4 RTT × 3 tình huống × 2 chế độ × 30 lượt = **720 lư�
 
 | RTT ms | A/server median ms | B/client median ms | Tiết kiệm ms | Request A/B |
 |---:|---:|---:|---:|---:|
-| 0 | 5.875 | 0.014 | 5.861 | 30 / 0 |
-| 200 | 214.831 | 0.008 | 214.823 | 30 / 0 |
-| 500 | 523.722 | 0.006 | 523.717 | 30 / 0 |
-| 1000 | 1020.298 | 0.007 | 1020.292 | 30 / 0 |
+| 0 | 9.940 | 0.015 | 9.924 | 30 / 0 |
+| 200 | 215.819 | 0.012 | 215.806 | 30 / 0 |
+| 500 | 523.930 | 0.009 | 523.921 | 30 / 0 |
+| 1000 | 1018.520 | 0.009 | 1018.511 | 30 / 0 |
 
 Dữ liệu hợp lệ (201) và email trùng (409) vẫn cần server trong cả hai chế độ. Local validation chỉ rút ngắn phản hồi cho lỗi định dạng; không làm mạng nhanh hơn hay thay thế quyết định nghiệp vụ tại server.
 
@@ -32,30 +30,30 @@ Dữ liệu hợp lệ (201) và email trùng (409) vẫn cần server trong c�
 ```text
 RTT ms | Tình huống      | Mode     | n   | Median ms | P95 ms    | Req | HTTP  | Check
 -------+----------------+----------+-----+-----------+-----------+-----+-------+------
-     0 | invalid_format | A/server |  30 |     5.875 |     9.016 |  30 | 422   | PASS
-     0 | invalid_format | B/client |  30 |     0.014 |     0.061 |   0 | local | PASS
-     0 | valid          | A/server |  30 |     5.565 |     6.960 |  30 | 201   | PASS
-     0 | valid          | B/client |  30 |     5.659 |     7.312 |  30 | 201   | PASS
-     0 | duplicate      | A/server |  30 |     7.264 |    11.000 |  30 | 409   | PASS
-     0 | duplicate      | B/client |  30 |     7.800 |    10.195 |  30 | 409   | PASS
-   200 | invalid_format | A/server |  30 |   214.831 |   229.526 |  30 | 422   | PASS
-   200 | invalid_format | B/client |  30 |     0.008 |     0.013 |   0 | local | PASS
-   200 | valid          | A/server |  30 |   214.823 |   226.459 |  30 | 201   | PASS
-   200 | valid          | B/client |  30 |   214.493 |   216.927 |  30 | 201   | PASS
-   200 | duplicate      | A/server |  30 |   214.273 |   228.480 |  30 | 409   | PASS
-   200 | duplicate      | B/client |  30 |   214.971 |   228.885 |  30 | 409   | PASS
-   500 | invalid_format | A/server |  30 |   523.722 |   527.219 |  30 | 422   | PASS
-   500 | invalid_format | B/client |  30 |     0.006 |     0.013 |   0 | local | PASS
-   500 | valid          | A/server |  30 |   525.843 |   527.926 |  30 | 201   | PASS
-   500 | valid          | B/client |  30 |   521.748 |   525.882 |  30 | 201   | PASS
-   500 | duplicate      | A/server |  30 |   523.442 |   526.660 |  30 | 409   | PASS
-   500 | duplicate      | B/client |  30 |   524.479 |   529.174 |  30 | 409   | PASS
-  1000 | invalid_format | A/server |  30 |  1020.298 |  1026.983 |  30 | 422   | PASS
-  1000 | invalid_format | B/client |  30 |     0.007 |     0.013 |   0 | local | PASS
-  1000 | valid          | A/server |  30 |  1019.710 |  1028.085 |  30 | 201   | PASS
-  1000 | valid          | B/client |  30 |  1018.375 |  1028.341 |  30 | 201   | PASS
-  1000 | duplicate      | A/server |  30 |  1020.167 |  1033.560 |  30 | 409   | PASS
-  1000 | duplicate      | B/client |  30 |  1018.570 |  1027.170 |  30 | 409   | PASS
+     0 | invalid_format | A/server |  30 |     9.940 |    18.302 |  30 | 422   | PASS
+     0 | invalid_format | B/client |  30 |     0.015 |     0.138 |   0 | local | PASS
+     0 | valid          | A/server |  30 |     6.139 |     8.641 |  30 | 201   | PASS
+     0 | valid          | B/client |  30 |     6.521 |     9.148 |  30 | 201   | PASS
+     0 | duplicate      | A/server |  30 |     4.896 |     5.742 |  30 | 409   | PASS
+     0 | duplicate      | B/client |  30 |     5.153 |     9.379 |  30 | 409   | PASS
+   200 | invalid_format | A/server |  30 |   215.819 |   231.142 |  30 | 422   | PASS
+   200 | invalid_format | B/client |  30 |     0.012 |     0.023 |   0 | local | PASS
+   200 | valid          | A/server |  30 |   214.824 |   229.773 |  30 | 201   | PASS
+   200 | valid          | B/client |  30 |   214.097 |   226.108 |  30 | 201   | PASS
+   200 | duplicate      | A/server |  30 |   214.126 |   216.478 |  30 | 409   | PASS
+   200 | duplicate      | B/client |  30 |   215.130 |   230.886 |  30 | 409   | PASS
+   500 | invalid_format | A/server |  30 |   523.930 |   526.820 |  30 | 422   | PASS
+   500 | invalid_format | B/client |  30 |     0.009 |     0.022 |   0 | local | PASS
+   500 | valid          | A/server |  30 |   522.743 |   529.869 |  30 | 201   | PASS
+   500 | valid          | B/client |  30 |   523.904 |   528.856 |  30 | 201   | PASS
+   500 | duplicate      | A/server |  30 |   525.076 |   528.003 |  30 | 409   | PASS
+   500 | duplicate      | B/client |  30 |   523.269 |   529.730 |  30 | 409   | PASS
+  1000 | invalid_format | A/server |  30 |  1018.520 |  1034.281 |  30 | 422   | PASS
+  1000 | invalid_format | B/client |  30 |     0.009 |     0.017 |   0 | local | PASS
+  1000 | valid          | A/server |  30 |  1018.342 |  1030.198 |  30 | 201   | PASS
+  1000 | valid          | B/client |  30 |  1020.765 |  1027.799 |  30 | 201   | PASS
+  1000 | duplicate      | A/server |  30 |  1019.334 |  1026.077 |  30 | 409   | PASS
+  1000 | duplicate      | B/client |  30 |  1017.880 |  1025.458 |  30 | 409   | PASS
 ```
 
 ## Liên hệ 8 giả định sai của Peter Deutsch
@@ -73,4 +71,4 @@ RTT ms | Tình huống      | Mode     | n   | Median ms | P95 ms    | Req | HTT
 
 ## Giới hạn
 
-Mô phỏng localhost không đại diện cho WAN thực, packet loss, jitter, TLS hoặc giới hạn băng thông. Byte là body UTF-8 được gửi/nhận, không gồm header, TLS, health check, reset hay tải module ban đầu. Thời gian và byte tải module được loại khỏi từng lượt; chúng vẫn là chi phí khởi tạo thực tế. Số đo CLI không so sánh trực tiếp với số đo DOM của phiên bản trình duyệt trước đây.
+Mô phỏng localhost không đại diện cho WAN thực, packet loss, jitter, TLS hoặc giới hạn băng thông. Byte là body UTF-8 được gửi/nhận, không gồm header, TLS, health check, reset hay tải module ban đầu. Thời gian và byte tải module được loại khỏi từng lượt; chúng vẫn là chi phí khởi tạo thực tế.

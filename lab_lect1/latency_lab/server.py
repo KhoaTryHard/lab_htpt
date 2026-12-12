@@ -1,8 +1,7 @@
-"""API dang ky va phan phoi module JavaScript kiem tra du lieu cho may khach."""
+"""Server dang ky va phan phoi module JavaScript validation cho client."""
 
 import json
 import os
-from pathlib import Path
 from uuid import uuid4
 
 import uvicorn
@@ -10,10 +9,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 
+from latency_lab import ROOT
 from latency_lab.store import RegistrationStore
 from latency_lab.validation import validate_registration
 
-ROOT = Path(__file__).resolve().parent.parent
 MAX_BODY_BYTES = 16 * 1024
 
 
@@ -22,6 +21,18 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     registrations = store if store is not None else RegistrationStore()
+
+    @app.get("/")
+    async def registration_form() -> FileResponse:
+        return FileResponse(ROOT / "web" / "index.html", media_type="text/html")
+
+    @app.get("/app.js")
+    async def browser_client() -> FileResponse:
+        return FileResponse(ROOT / "web" / "app.js", media_type="text/javascript")
+
+    @app.get("/styles.css")
+    async def browser_styles() -> FileResponse:
+        return FileResponse(ROOT / "web" / "styles.css", media_type="text/css")
 
     @app.exception_handler(HTTPException)
     async def http_error(_request: Request, error: HTTPException) -> JSONResponse:
@@ -51,7 +62,7 @@ def create_app(
                 status_code=422,
             )
         value = checked["value"]
-        # Khong chen await giua kiem tra trung va them ban ghi trong mo hinh mot worker.
+        # Check-then-insert khong co await de tranh xen ke request trong mot worker.
         if registrations.has(value["email"]):
             return JSONResponse(
                 {
@@ -74,10 +85,6 @@ def create_app(
         async def reset() -> dict:
             registrations.reset()
             return {"ok": True}
-
-    @app.api_route("/api/{unknown:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
-    async def missing_api(unknown: str) -> JSONResponse:
-        return JSONResponse({"ok": False, "code": "NOT_FOUND"}, status_code=404)
 
     @app.get("/shared/validation.mjs")
     async def validation_module() -> FileResponse:

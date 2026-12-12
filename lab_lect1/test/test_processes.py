@@ -9,8 +9,8 @@ import time
 import httpx
 import pytest
 
+from latency_lab import ROOT
 from latency_lab.processes import LabServices
-from latency_lab.server import ROOT
 from test.support import assert_ports_released, free_ports
 
 
@@ -29,9 +29,18 @@ def test_demo_interrupt_releases_both_ports(tmp_path) -> None:
     output = tmp_path / "demo.log"
     with output.open("wb") as stream:
         child = subprocess.Popen(
-            [sys.executable, "-m", "latency_lab.demo", "--output-dir", str(tmp_path / "reports")],
+            [
+                sys.executable,
+                "-m",
+                "latency_lab.demo",
+                "--output-dir",
+                str(tmp_path / "reports"),
+                "--server-port",
+                str(ports[0]),
+                "--proxy-port",
+                str(ports[1]),
+            ],
             cwd=ROOT,
-            env={**os.environ, "SERVER_PORT": str(ports[0]), "PROXY_PORT": str(ports[1])},
             stdout=stream,
             stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,

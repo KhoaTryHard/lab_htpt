@@ -1,4 +1,4 @@
-"""Quan ly tien trinh may khach Node.js va thoi han cho phan hoi JSON Lines."""
+"""Quan ly tien trinh client Node.js va timeout nhan phan hoi JSON Lines."""
 
 import json
 import os
@@ -12,8 +12,8 @@ from collections.abc import Callable
 from types import TracebackType
 from typing import Any
 
+from latency_lab import ROOT
 from latency_lab.processes import stop_process
-from latency_lab.server import ROOT
 
 
 def find_node() -> str:

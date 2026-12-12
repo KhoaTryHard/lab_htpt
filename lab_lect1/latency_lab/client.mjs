@@ -1,4 +1,4 @@
-/* May khach dung JSON Lines qua stdin/stdout; loi duoc ghi ra stderr. */
+/* Client trao doi JSON Lines qua stdin/stdout; stderr dung de chan doan loi. */
 import { createInterface } from 'node:readline';
 
 let baseUrl;
@@ -18,7 +18,7 @@ async function initialize(command) {
   });
   if (!response.ok) throw new Error(`Validation module: HTTP ${response.status}`);
   const source = Buffer.from(await response.arrayBuffer());
-  // Thuc thi module tai qua HTTP de mo phong phan phoi ma xuong may khach.
+  // Thuc thi module nhan qua HTTP de minh hoa phan phoi ma xuong client.
   const module = await import(`data:text/javascript;base64,${source.toString('base64')}`);
   if (typeof module.validateRegistration !== 'function') {
     throw new Error('Downloaded module does not export validateRegistration');
@@ -68,7 +68,7 @@ async function submit({ payload, mode, rtt }) {
   } catch (error) {
     result.outcome = 'network-error';
     result.code = 'NETWORK_ERROR';
-    // Khong tu gui lai vi yeu cau dang ky co the da duoc may chu xu ly.
+    // Khong tu retry POST dang ky: server co the da xu ly truoc khi mat phan hoi.
     console.error(`Node client: ${error.message}`);
     return finish();
   }

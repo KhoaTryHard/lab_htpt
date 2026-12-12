@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c3c">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <title>Lab 01 · Form đăng ký &amp; Latency Hiding</title>
+</head>
+<body>
+  <a class="skip-link" href="#registration">Đến form đăng ký</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">HỆ THỐNG PHÂN TÁN <span>LAB 01 / SLIDE 21</span></div>
+      <h1>Một form. Hai cách phản hồi.</h1>
+      <p>Đăng ký tài khoản để quan sát độ trễ mạng và cách kiểm tra dữ liệu tại client giúp phản hồi nhanh hơn.</p>
+      <div class="flow" aria-label="Hai chế độ thử nghiệm">
+        <span><b>A</b> Gửi dữ liệu → Server kiểm tra → Phản hồi</span>
+        <span><b>B</b> Client kiểm tra → Chỉ gửi khi hợp lệ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="workspace">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <div class="section-top"><span class="step">01 / THAO TÁC</span><span class="tag">Registration form</span></div>
+        <h2 id="form-heading">Đăng ký tài khoản</h2>
+        <p class="muted">Dùng dữ liệu mẫu hoặc nhập thông tin để thử nghiệm.</p>
+        <p id="module-status" class="module-status" role="status">Đang khởi tạo form và tải bộ kiểm tra JavaScript… Nếu chờ lâu, hãy tải lại trang.</p>
+        <noscript><p class="notice error">Hãy bật JavaScript để dùng form và so sánh A/B.</p></noscript>
+
+        <form id="registration" novalidate aria-labelledby="form-heading">
+          <fieldset id="controls" disabled>
+            <legend class="sr-only">Cấu hình và thông tin đăng ký</legend>
+            <fieldset class="mode-picker">
+              <legend>Chế độ kiểm tra</legend>
+              <label class="mode-option"><input type="radio" name="mode" value="server" checked><span><strong>A / Server</strong><small>Kiểm tra sau khi gửi</small></span></label>
+              <label class="mode-option"><input id="client-mode" type="radio" name="mode" value="client" disabled><span><strong>B / Client</strong><small>Kiểm tra trước khi gửi</small></span></label>
+            </fieldset>
+            <div class="rtt-row">
+              <label for="rtt">RTT mô phỏng</label>
+              <select id="rtt" name="rtt" aria-describedby="rtt-help">
+                <option value="0">0 ms</option><option value="200">200 ms</option>
+                <option value="500">500 ms</option><option value="1000" selected>1000 ms</option>
+              </select>
+            </div>
+            <p id="rtt-help" class="hint">Độ trễ khứ hồi, chỉ áp dụng cho request đăng ký.</p>
+            <div class="presets" role="group" aria-label="Điền dữ liệu mẫu">
+              <span class="hint">Điền mẫu</span>
+              <button type="button" data-preset="invalid_format">Email sai</button>
+              <button type="button" data-preset="valid">Email hợp lệ</button>
+              <button type="button" data-preset="duplicate">Email trùng</button>
+            </div>
+            <div class="fields">
+              <div class="field"><label for="fullName">Họ và tên</label>
+                <input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error">
+                <span id="fullName-error" class="field-error"></span></div>
+              <div class="field"><label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                <span id="email-error" class="field-error"></span></div>
+              <div class="field"><label for="password">Mật khẩu</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-help password-error">
+                <span id="password-help" class="hint">Từ 8 đến 64 ký tự.</span><span id="password-error" class="field-error"></span></div>
+              <div class="field"><label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required aria-describedby="confirmPassword-error">
+                <span id="confirmPassword-error" class="field-error"></span></div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="submit" type="submit">Đăng ký tài khoản <span aria-hidden="true">→</span></button>
+              <button id="reset-data" type="button">Đặt lại dữ liệu demo</button>
+            </div>
+            <p class="hint">Dữ liệu lưu trong RAM. Gửi lại email đã đăng ký sẽ nhận lỗi 409 cho tới khi đặt lại dữ liệu.</p>
+          </fieldset>
+        </form>
+      </section>
+
+      <aside class="card result-card" aria-labelledby="result-heading">
+        <span class="step">02 / QUAN SÁT</span>
+        <h2 id="result-heading">Phản hồi vừa nhận</h2>
+        <p id="status" class="notice" role="status" aria-live="polite" aria-atomic="true">Sẵn sàng. Thử email sai ở A/server, sau đó chuyển sang B/client.</p>
+        <dl class="metrics">
+          <div><dt>Thời gian phản hồi</dt><dd id="feedback">—</dd></div>
+          <div><dt>Request đăng ký</dt><dd id="requests">—</dd></div>
+          <div><dt>HTTP / Local</dt><dd id="http-status">—</dd></div>
+          <div><dt>Chế độ / RTT</dt><dd id="result-mode">—</dd></div>
+        </dl>
+        <div class="explanation">
+          <h3>Thử nghiệm trong 1 phút</h3>
+          <ol><li>Giữ RTT <strong>1000 ms</strong>, chọn mẫu <strong>Email sai</strong> rồi đăng ký ở A/server.</li>
+            <li>Chuyển sang <strong>B/client</strong> và đăng ký lại. So sánh thời gian và số request.</li>
+            <li>Thử email hợp lệ và email trùng: cả hai chế độ vẫn cần quyết định từ server.</li></ol>
+        </div>
+        <p class="hint">Thời gian đo bằng <code>performance.now()</code> trong trình duyệt; không tính tải trang, tải module hoặc đặt lại dữ liệu. Request chỉ đếm POST đăng ký.</p>
+      </aside>
+    </div>
+
+    <section class="card history-card" aria-labelledby="history-heading">
+      <div class="section-top"><div><span class="step">03 / ĐỐI CHIẾU</span><h2 id="history-heading">Các lần thử gần đây</h2></div><span class="tag">Tối đa 12 lần</span></div>
+      <p id="history-empty" class="muted">Kết quả xuất hiện sau lần đăng ký đầu tiên.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng kết quả có thể cuộn ngang">
+        <table>
+          <caption class="sr-only">Kết quả thử đăng ký, mới nhất trước</caption>
+          <thead><tr><th scope="col">Lần</th><th scope="col">Email</th><th scope="col">Chế độ</th><th scope="col">RTT</th><th scope="col">Phản hồi</th><th scope="col">Request</th><th scope="col">Kết quả</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer><span>Architecting Latency Hiding</span><span>Kiểm tra tại client giảm tác động của độ trễ, băng thông và chi phí truyền cho dữ liệu sai định dạng. Server luôn kiểm tra lại dữ liệu.</span></footer>
+  </main>
+</body>
+</html>

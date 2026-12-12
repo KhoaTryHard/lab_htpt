@@ -1,4 +1,4 @@
-"""Kho dang ky trong RAM, duoc dat lai khi may chu khoi dong."""
+"""Kho dang ky trong RAM, reset ve trang thai ban dau khi server khoi dong."""
 
 
 class RegistrationStore:

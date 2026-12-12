@@ -1,4 +1,4 @@
-"""Khoi dong va don tien trinh may chu, proxy sau khi do."""
+"""Quan ly vong doi server/proxy va giai phong tai nguyen sau phep do."""
 
 import os
 import socket
@@ -9,11 +9,11 @@ from types import TracebackType
 
 import httpx
 
-from latency_lab.server import ROOT
+from latency_lab import ROOT
 
 
 def stop_process(child: subprocess.Popen) -> None:
-    """Dung cay tien trinh con, ke ca trinh khoi chay moi truong ao tren Windows."""
+    """Dung ca cay tien trinh con tren Windows de giai phong cong dich vu."""
     if child.poll() is None:
         if os.name == "nt":
             subprocess.run(
@@ -38,13 +38,9 @@ class LabServices:
         *,
         server_port: int = 3001,
         proxy_port: int = 3000,
-        rtt_ms: float = 0,
-        allow_test_reset: bool = True,
     ) -> None:
         self.server_port = server_port
         self.proxy_port = proxy_port
-        self.rtt_ms = rtt_ms
-        self.allow_test_reset = allow_test_reset
         self.children: list[subprocess.Popen] = []
 
     def check_running(self) -> None:
@@ -57,7 +53,7 @@ class LabServices:
             raise ValueError("SERVER_PORT and PROXY_PORT must differ")
         if any(not 1 <= port <= 65535 for port in (self.server_port, self.proxy_port)):
             raise ValueError("Service ports must be between 1 and 65535")
-        # Kiem tra cong de tranh ket noi nham dich vu khac dang lang nghe.
+        # Kiem tra cong truoc khi spawn de tranh ket noi nham dich vu dang lang nghe.
         for port in (self.server_port, self.proxy_port):
             with socket.socket() as probe:
                 try:
@@ -68,8 +64,7 @@ class LabServices:
             **os.environ,
             "SERVER_PORT": str(self.server_port),
             "PROXY_PORT": str(self.proxy_port),
-            "RTT_MS": str(self.rtt_ms),
-            "ALLOW_TEST_RESET": "1" if self.allow_test_reset else "0",
+            "ALLOW_TEST_RESET": "1",
             "PYTHONUTF8": "1",
         }
         try:

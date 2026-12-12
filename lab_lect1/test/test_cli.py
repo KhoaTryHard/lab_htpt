@@ -10,10 +10,10 @@ from unittest.mock import patch
 
 import pytest
 
-from latency_lab.benchmark import check_result, measure, parse_options
+from latency_lab import ROOT
 from latency_lab.client import find_node
+from latency_lab.demo import check_result, measure, parse_options
 from latency_lab.processes import LabServices, stop_process
-from latency_lab.server import ROOT
 from test.support import assert_ports_released, free_ports
 
 
@@ -34,8 +34,15 @@ def test_one_command_completes_matrix_and_exits(tmp_path) -> None:
             str(proxy_port),
         ],
         cwd=ROOT,
-        # Tham so CLI van duoc uu tien khi bien moi truong chua gia tri sai.
-        env={**os.environ, "BENCH_ITERATIONS": "bad", "SERVER_PORT": "bad", "PROXY_PORT": "bad"},
+        # Cau hinh demo chi lay tu CLI; bien moi truong cu khong anh huong ket qua.
+        env={
+            **os.environ,
+            "BENCH_ITERATIONS": "bad",
+            "SERVER_PORT": "bad",
+            "PROXY_PORT": "bad",
+            "RTT_MS": "bad",
+            "ALLOW_TEST_RESET": "0",
+        },
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -59,39 +66,37 @@ def test_one_command_completes_matrix_and_exits(tmp_path) -> None:
 
 def test_cli_defaults_and_overrides(monkeypatch, tmp_path) -> None:
     for name in ("BENCH_ITERATIONS", "BENCH_OUTPUT_DIR", "SERVER_PORT", "PROXY_PORT", "RTT_MS"):
-        monkeypatch.delenv(name, raising=False)
-    default = parse_options([], demo=True)
-    assert (default.iterations, default.server_port, default.proxy_port) == (30, 3001, 3000)
-    assert parse_options([], demo=False).server_port == 3101
-    monkeypatch.setenv("BENCH_ITERATIONS", "2")
-    monkeypatch.setenv("BENCH_OUTPUT_DIR", str(tmp_path))
-    assert parse_options([], demo=True).iterations == 2
-    assert parse_options([], demo=True).output_dir == tmp_path
-    assert parse_options(["--iterations", "3"], demo=True).iterations == 3
+        monkeypatch.setenv(name, "bad")
+    default = parse_options([])
+    assert (default.iterations, default.server_port, default.proxy_port) == (5, 3001, 3000)
+    assert default.output_dir == ROOT / "reports" / "demo-5"
+    options = parse_options(
+        [
+            "--iterations",
+            "3",
+            "--output-dir",
+            str(tmp_path),
+            "--server-port",
+            "3101",
+            "--proxy-port",
+            "3100",
+        ]
+    )
+    assert (options.iterations, options.server_port, options.proxy_port) == (3, 3101, 3100)
+    assert options.output_dir == tmp_path
+    assert parse_options(["--iterations", "30"]).iterations == 30
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "bad"])
 def test_invalid_iterations_fail_before_startup(value) -> None:
-    with pytest.raises(ValueError):
-        parse_options(["--iterations", value], demo=True)
-
-
-@pytest.mark.parametrize("value", ["NaN", "Infinity", "-1", "bad"])
-def test_invalid_rtt_fails_before_startup(monkeypatch, value) -> None:
-    monkeypatch.setenv("RTT_MS", value)
-    with pytest.raises(ValueError):
-        parse_options([], demo=True)
-
-
-def test_reset_cannot_be_disabled_for_matrix(monkeypatch) -> None:
-    monkeypatch.setenv("ALLOW_TEST_RESET", "0")
-    with pytest.raises(ValueError, match="RESET"):
-        parse_options([], demo=True)
+    with pytest.raises(SystemExit) as error:
+        parse_options(["--iterations", value])
+    assert error.value.code == 2
 
 
 def test_missing_or_old_node_fails_before_services_start() -> None:
     with patch("latency_lab.client.shutil.which", return_value=None):
-        with patch("latency_lab.benchmark.LabServices") as services:
+        with patch("latency_lab.demo.LabServices") as services:
             with pytest.raises(RuntimeError, match="Node.js 20"):
                 measure(1)
             services.assert_not_called()

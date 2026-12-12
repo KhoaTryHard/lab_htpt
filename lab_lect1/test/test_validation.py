@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from latency_lab.server import ROOT
+from latency_lab import ROOT
 from latency_lab.validation import validate_registration
 
 DATASET = json.loads(

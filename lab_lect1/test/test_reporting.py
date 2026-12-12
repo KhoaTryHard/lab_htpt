@@ -3,7 +3,13 @@
 import csv
 import json
 
-from latency_lab.reporting import CSV_FIELDS, MODES, RTTS, SCENARIOS, percentile, write_reports
+from latency_lab.reporting import (
+    CSV_FIELDS,
+    percentile,
+    render_analysis,
+    write_reports,
+)
+from latency_lab.scenarios import MODES, RTTS, SCENARIOS
 
 
 def test_nearest_rank_matches_original_even_sample_size() -> None:
@@ -55,4 +61,30 @@ def test_report_contracts(tmp_path) -> None:
     assert "Latency is zero" in analysis
     assert "Task 1" in analysis and "Task 2" in analysis and "Task 3" in analysis
     assert "Node.js" in analysis
+    assert "trình duyệt" in analysis
+    assert "**1 mẫu**" in analysis
+    assert "P95 nearest-rank chính là mẫu lớn nhất" in analysis
+    assert "latency_lab.web" in analysis
     assert analysis.count("| PASS") == 24
+
+
+def test_ab_comparison_uses_mode_instead_of_group_order() -> None:
+    summary = [
+        {
+            "rtt": rtt,
+            "scenario": "invalid_format",
+            "mode": mode,
+            "n": 30,
+            "median_feedback_ms": 0.125 if mode == "client" else rtt + 10.125,
+            "p95_feedback_ms": 0.125 if mode == "client" else rtt + 10.125,
+            "requests": 0 if mode == "client" else 30,
+            "http_statuses": "local" if mode == "client" else "422",
+        }
+        for rtt in RTTS
+        for mode in ("client", "server")
+    ]
+
+    analysis = render_analysis(summary, total=240, iterations=30)
+
+    for rtt in RTTS:
+        assert f"| {rtt} | {rtt + 10.125:.3f} | 0.125 | {rtt + 10:.3f} | 30 / 0 |" in analysis

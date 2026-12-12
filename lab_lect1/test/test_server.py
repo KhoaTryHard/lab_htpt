@@ -2,6 +2,7 @@
 
 from uuid import UUID
 
+import pytest
 from fastapi.testclient import TestClient
 
 from latency_lab.server import MAX_BODY_BYTES, create_app
@@ -44,8 +45,18 @@ def test_reset_is_opt_in(client, valid) -> None:
 
 
 def test_module_and_missing_routes(client) -> None:
-    for route in ("/", "/app.js", "/styles.css"):
-        assert client.get(route).status_code == 404
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "text/html" in page.headers["content-type"]
+    assert 'lang="vi"' in page.text
+    assert '<form id="registration" novalidate' in page.text
+    assert 'name="confirmPassword"' in page.text
+    assert 'value="server" checked' in page.text
+    assert 'value="1000" selected' in page.text
+    for route, mime in (("/app.js", "javascript"), ("/styles.css", "text/css")):
+        asset = client.get(route)
+        assert asset.status_code == 200
+        assert mime in asset.headers["content-type"]
     module = client.get("/shared/validation.mjs")
     assert module.status_code == 200
     assert "javascript" in module.headers["content-type"]
@@ -60,3 +71,17 @@ def test_bad_json_and_body_limit(client) -> None:
     null_result = client.post("/api/register", content=b"null")
     assert null_result.status_code == 422
     assert len(null_result.json()["errors"]) == 4
+
+
+@pytest.mark.parametrize("method,path", [("GET", "/api/register"), ("PUT", "/api/health")])
+def test_known_endpoint_rejects_wrong_method(client, method, path) -> None:
+    result = client.request(method, path)
+    assert result.status_code == 405
+    assert result.json() == {"ok": False, "code": "HTTP_ERROR"}
+
+
+@pytest.mark.parametrize("method", ["GET", "POST", "PUT", "OPTIONS"])
+def test_unknown_endpoint_returns_not_found(client, method) -> None:
+    result = client.request(method, "/api/missing")
+    assert result.status_code == 404
+    assert result.json() == {"ok": False, "code": "NOT_FOUND"}

@@ -43,9 +43,12 @@ def test_delay_is_split_and_only_registration_is_delayed() -> None:
         events.append(request.url.path)
         return httpx.Response(422, json={"ok": False})
 
-    with TestClient(create_app(rtt_ms=200, transport=httpx.MockTransport(upstream))) as client:
+    with TestClient(create_app(transport=httpx.MockTransport(upstream))) as client:
         with patch("latency_lab.proxy.asyncio.sleep", side_effect=sleep):
             client.post("/api/register", json={})
+            assert events == [0, "/api/register", 0]
+            events.clear()
+            client.post("/api/register", json={}, headers={"x-lab-rtt": "200"})
             assert events == [0.1, "/api/register", 0.1]
             events.clear()
             client.post("/api/register", json={}, headers={"x-lab-rtt": "500"})
@@ -53,7 +56,6 @@ def test_delay_is_split_and_only_registration_is_delayed() -> None:
             events.clear()
             client.get("/api/health")
             assert events == ["/api/health"]
-        assert client.get("/api/lab-config").json() == {"rttMs": 200}
 
 
 def test_upstream_unavailable_and_bad_rtt() -> None:
@@ -74,12 +76,14 @@ def test_delay_does_not_block_health_requests() -> None:
         return httpx.Response(200, json={"ok": True})
 
     async def exercise() -> None:
-        app = create_app(rtt_ms=500, transport=httpx.MockTransport(upstream))
+        app = create_app(transport=httpx.MockTransport(upstream))
         async with app.router.lifespan_context(app):
             async with httpx.AsyncClient(
                 transport=httpx.ASGITransport(app=app), base_url="http://lab"
             ) as client:
-                delayed = asyncio.create_task(client.post("/api/register", json={}))
+                delayed = asyncio.create_task(
+                    client.post("/api/register", json={}, headers={"x-lab-rtt": "500"})
+                )
                 try:
                     await asyncio.sleep(0.02)
                     response = await asyncio.wait_for(client.get("/api/health"), timeout=0.2)
