@@ -22,7 +22,7 @@ package ngoài. README có các lệnh riêng để giải thích từng thao t�
 |---|---|---|
 | Registry và messaging client | REGISTER, RESOLVE, SEND, DELIVER | Bản ghi trả đúng endpoint; ACK và inbox |
 | Giao tiếp node | TCP sockets, JSON framing | Năm PID độc lập; RPC qua TCP |
-| Chord finger table | 32 finger entries, successor/predecessor, stabilize | Kiểm tra topology qua hai lượt; benchmark 4/8/16/32 node |
+| Chord finger table | 32 finger entries, successor/predecessor, stabilize | Kiểm tra topology qua hai lượt; benchmark mặc định 4/8/16 node, lệnh đầy đủ có thêm 32 node |
 | Chịu lỗi | Successor list, replication, retry/deadline | Dừng owner registry, lookup và gửi thành công qua node còn sống |
 | IP thay đổi | Stable ID, revision, đăng ký lại và SQLite | IP loopback đổi thật, ID giữ nguyên, revision tăng, inbox còn tin và nhận thêm tin mới |
 
@@ -123,9 +123,21 @@ chỉ dọn các tiến trình do nó tạo và giữ dữ liệu cho việc ki�
 
 ## 5. Benchmark và cách đọc kết quả
 
-Lệnh mặc định chạy 12 cấu hình: 4/8/16/32 node, ba lượt, 1.000 truy vấn mỗi nhánh
-mỗi cấu hình. Có ba nhánh: finger routing, successor-only và resolve tên qua
-`DhtClient.lookup()`. Tổng cộng 36.000 phép đo khi mọi mẫu thành công.
+Lệnh `python run.py` mặc định chạy demo nhanh, dự kiến khoảng 1-2 phút tùy máy.
+Benchmark chạy ba cấu hình: 4/8/16 node, một lượt, 100 truy vấn mỗi nhánh mỗi
+cấu hình. Có ba nhánh: finger routing, successor-only và resolve tên qua
+`DhtClient.lookup()`. Tổng cộng 900 phép đo khi mọi mẫu thành công. Các kiểm tra
+năm tiến trình node, registry, messaging, owner lỗi và đổi IP vẫn được chạy đủ.
+
+Để chạy benchmark đầy đủ cùng các tình huống demo:
+
+```powershell
+python run.py --benchmark-nodes 4 8 16 32 --queries 1000 --runs 3
+```
+
+Lệnh này chạy 12 cấu hình và 36.000 phép đo. Công cụ benchmark độc lập
+`scripts/benchmark.py` giữ mặc định 4/8/16/32 node, 1.000 truy vấn mỗi nhánh,
+ba lượt. Các số liệu lịch sử bên dưới thuộc cấu hình đầy đủ tại thời điểm đo.
 
 Benchmark tạo TCP node thật trong cùng một event loop; khác với phần demo dùng
 năm tiến trình độc lập. Vòng hội tụ tự nhiên rồi mới tạm dừng maintenance để đo

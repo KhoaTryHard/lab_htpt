@@ -456,10 +456,10 @@ def main(argv: list[str] | None = None) -> int:
         help="require this starting port; default automatically selects free ports",
     )
     parser.add_argument(
-        "--benchmark-nodes", type=int, nargs="+", default=[4, 8, 16, 32]
+        "--benchmark-nodes", type=int, nargs="+", default=[4, 8, 16]
     )
-    parser.add_argument("--queries", type=int, default=1000)
-    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--queries", type=int, default=100)
+    parser.add_argument("--runs", type=int, default=1)
     args = parser.parse_args(argv)
     if args.queries < 1 or args.runs < 1 or any(n < 2 for n in args.benchmark_nodes):
         parser.error("queries/runs must be positive; benchmark nodes must be >= 2")

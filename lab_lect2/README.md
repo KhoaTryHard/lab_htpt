@@ -12,6 +12,10 @@ Tại thư mục `lab_lect2`:
 python run.py
 ```
 
+Lệnh mặc định chạy demo nhanh, vẫn đủ các tình huống đối chiếu yêu cầu slide:
+**4/8/16 node, 100 truy vấn mỗi nhánh, một lượt**, tổng **900 phép đo** benchmark.
+Thời gian dự kiến khoảng **1-2 phút tùy máy**.
+
 Không cần cài package, đặt `PYTHONPATH`, mở thêm terminal hoặc chạy Docker.
 Lệnh tự chạy tuần tự, không hỏi nhập thêm:
 
@@ -26,8 +30,8 @@ Lệnh tự chạy tuần tự, không hỏi nhập thêm:
    khởi động lại owner và chờ hội tụ.
 7. Đổi IP thật của `node-c` từ `127.0.0.1` sang `127.0.0.2`, giữ tên, ID, cổng
    và database; kiểm tra revision tăng, inbox còn tin cũ và gửi thêm thành công.
-8. Dừng cụm demo; benchmark các vòng **4/8/16/32 node**, **1.000 truy vấn mỗi
-   nhánh**, **ba lượt**. So sánh finger routing, successor-only và lookup tên.
+8. Dừng cụm demo; benchmark các vòng **4/8/16 node**, **100 truy vấn mỗi
+   nhánh**, **một lượt**. So sánh finger routing, successor-only và lookup tên.
 9. In **PASS/FAIL** từng tiêu chí và tổng kết toàn lab; giải phóng tiến trình.
 
 Benchmark dùng TCP thật trong cùng một event loop, chờ hội tụ tự nhiên rồi
@@ -37,9 +41,15 @@ RPC từ client đến seed hoặc các lần đọc replica. Bảng terminal hi
 latency và lỗi; JSON có thêm P95, số mẫu, RPC và số lần đọc registry. Đây là
 bằng chứng thực nghiệm về khả năng mở rộng, không phải bảo đảm điểm số.
 
-Benchmark đầy đủ cần vài phút tùy máy. Terminal in tiến độ từng cấu hình và
-mỗi 250 truy vấn. Có thể nhấn **Ctrl+C** để dừng; chương trình vẫn lưu kết quả
-đã có và dọn tiến trình do nó tạo.
+Terminal in tiến độ từng cấu hình và kết quả khi đo xong 100 truy vấn mỗi nhánh.
+Khi toàn bộ kiểm tra đạt, cuối terminal hiện:
+
+```text
+KẾT QUẢ TOÀN LAB: PASS
+```
+
+Có thể nhấn **Ctrl+C** để dừng; chương trình vẫn lưu kết quả đã có và dọn tiến
+trình do nó tạo.
 
 ## Kết quả mỗi lượt
 
@@ -58,11 +68,21 @@ Mỗi lần chạy có thư mục riêng dưới `reports/runs/<thời-gian>-<m�
 ngắt bằng Ctrl+C. Bước lỗi được ghi rõ; các bước chưa chạy mang trạng thái
 `SKIPPED`. Mất ACK không được xem là giao tin thành công.
 
-Chạy nhanh để phát triển, vẫn đủ các tình huống nghiệp vụ:
+Chạy ngắn hơn để phát triển, vẫn đủ các tình huống nghiệp vụ nhưng benchmark
+chỉ đo một kích thước vòng:
 
 ```powershell
 python run.py --benchmark-nodes 4 --queries 20 --runs 1
 ```
+
+Chạy benchmark đầy đủ cùng các tình huống demo, cần vài phút tùy máy:
+
+```powershell
+python run.py --benchmark-nodes 4 8 16 32 --queries 1000 --runs 3
+```
+
+Lệnh đầy đủ đo 12 cấu hình, tổng 36.000 phép đo. Các tùy chọn
+`--benchmark-nodes`, `--queries`, `--runs` ghi đè cấu hình mặc định.
 
 Tham số tùy chọn: `--output-dir <thư-mục-cha>` đổi nơi lưu từng lượt;
 `--base-port 7201` yêu cầu dùng dải cổng cụ thể. Khi không đặt `--base-port`,
@@ -77,7 +97,7 @@ cổng bận, chương trình báo lỗi và giữ nguyên tiến trình đang d
 |---|---|---|
 | Mini-DHT registry và messaging client | REGISTER/RESOLVE/SEND/DELIVER; client ngoài vòng | Đăng ký, lookup, ACK và inbox |
 | Sockets/MPI cho giao tiếp node | TCP, frame `4 byte big-endian length \| JSON UTF-8` | Năm PID độc lập, RPC thật |
-| Finger table cho flat naming `O(log N)` | 32 finger entries, Chord routing | Kiểm tra topology và benchmark 4-32 node so với successor-only |
+| Finger table cho flat naming `O(log N)` | 32 finger entries, Chord routing | Kiểm tra topology và benchmark 4/8/16 node so với successor-only; lệnh đầy đủ có thêm 32 node |
 | Chịu lỗi, discover/message sau đổi IP | Successor list, replica, revision, retry, SQLite | Dừng owner; đổi IP thật giữ ID/inbox; lookup qua peer và gửi thành công |
 
 Slide không yêu cầu giao diện và không ghi trọng số điểm. Nội dung nguồn:
@@ -152,8 +172,9 @@ python scripts/benchmark.py --nodes 4 8 16 32 --queries 1000 --runs 3 --output r
 ```
 
 Test kiểm tra Chord, protocol, registry, lỗi node, đổi IP, CLI thật, chạy lại,
-cổng bận, lỗi khởi động và SIGINT/cleanup. Benchmark độc lập mặc định dùng
-`natural`; `--mode snapshot` chỉ dành cho thí nghiệm có ghi rõ chế độ.
+cổng bận, lỗi khởi động và SIGINT/cleanup. Công cụ `scripts/benchmark.py` giữ
+mặc định 4/8/16/32 node, 1.000 truy vấn mỗi nhánh, ba lượt và chế độ `natural`;
+`--mode snapshot` chỉ dành cho thí nghiệm có ghi rõ chế độ.
 [Benchmark lịch sử](reports/benchmark.json) giữ nguyên, tách khỏi kết quả mới.
 
 Lab chạy độc lập, không phụ thuộc source, server hoặc database của lect01.
