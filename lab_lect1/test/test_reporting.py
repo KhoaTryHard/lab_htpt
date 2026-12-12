@@ -1,4 +1,4 @@
-"""Keep the original percentile definition and report file contracts."""
+"""Kiem tra cach tinh phan vi va dinh dang bao cao."""
 
 import csv
 import json
@@ -31,19 +31,28 @@ def test_report_contracts(tmp_path) -> None:
                         "outcome": "client-validation-error"
                         if local_error
                         else ("success" if scenario == "valid" else "server-error"),
+                        "http_status": None
+                        if local_error
+                        else (
+                            201 if scenario == "valid" else 409 if scenario == "duplicate" else 422
+                        ),
+                        "code": None,
                     }
                 )
-    write_reports(rows, tmp_path, iterations=1)
+    summary = write_reports(rows, tmp_path, iterations=1)
     with (tmp_path / "benchmark.csv").open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         assert reader.fieldnames == list(CSV_FIELDS)
         assert len(list(reader)) == 24
-    summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    assert summary == json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
     assert len(summary) == 24
     assert summary[0]["median_feedback_ms"] == 10
     assert summary[1]["requests"] == 0
-    report = (tmp_path / "report.html").read_text(encoding="utf-8")
-    assert report.count('<article class="card">') == 3
-    assert report.count("<td>") == 240
-    assert "Latency Hiding" in report
-    assert "Latency is zero" in (tmp_path / "analysis.md").read_text(encoding="utf-8")
+    assert summary[1]["http_statuses"] == "local"
+    assert summary[0]["http_statuses"] == "422"
+    assert not (tmp_path / "report.html").exists()
+    analysis = (tmp_path / "analysis.md").read_text(encoding="utf-8")
+    assert "Latency is zero" in analysis
+    assert "Task 1" in analysis and "Task 2" in analysis and "Task 3" in analysis
+    assert "Node.js" in analysis
+    assert analysis.count("| PASS") == 24

@@ -1,4 +1,4 @@
-"""Registration API and static frontend, served by a single Uvicorn worker."""
+"""API dang ky va phan phoi module JavaScript kiem tra du lieu cho may khach."""
 
 import json
 import os
@@ -7,8 +7,7 @@ from uuid import uuid4
 
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 
 from latency_lab.store import RegistrationStore
@@ -52,7 +51,7 @@ def create_app(
                 status_code=422,
             )
         value = checked["value"]
-        # No await between duplicate check and insert: atomic within this one-worker lab.
+        # Khong chen await giua kiem tra trung va them ban ghi trong mo hinh mot worker.
         if registrations.has(value["email"]):
             return JSONResponse(
                 {
@@ -80,12 +79,10 @@ def create_app(
     async def missing_api(unknown: str) -> JSONResponse:
         return JSONResponse({"ok": False, "code": "NOT_FOUND"}, status_code=404)
 
-    # .mjs must be served as JavaScript on Windows as well as Unix.
-    import mimetypes
+    @app.get("/shared/validation.mjs")
+    async def validation_module() -> FileResponse:
+        return FileResponse(ROOT / "shared" / "validation.mjs", media_type="text/javascript")
 
-    mimetypes.add_type("text/javascript", ".mjs")
-    app.mount("/shared", StaticFiles(directory=ROOT / "shared"), name="shared")
-    app.mount("/", StaticFiles(directory=ROOT / "public", html=True), name="public")
     return app
 
 

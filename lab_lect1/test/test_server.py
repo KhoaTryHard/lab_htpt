@@ -1,4 +1,4 @@
-"""Registration API compatibility and static assets."""
+"""Kiem tra API dang ky va module JavaScript phan phoi cho may khach."""
 
 from uuid import UUID
 
@@ -43,13 +43,13 @@ def test_reset_is_opt_in(client, valid) -> None:
         assert production.post("/api/test/reset").status_code == 404
 
 
-def test_assets_and_missing_routes(client) -> None:
-    assert 'id="registration-form"' in client.get("/").text
-    assert "validateRegistration" in client.get("/app.js").text
-    assert client.get("/styles.css").status_code == 200
+def test_module_and_missing_routes(client) -> None:
+    for route in ("/", "/app.js", "/styles.css"):
+        assert client.get(route).status_code == 404
     module = client.get("/shared/validation.mjs")
     assert module.status_code == 200
     assert "javascript" in module.headers["content-type"]
+    assert "export function validateRegistration" in module.text
     assert client.get("/api/missing").json() == {"ok": False, "code": "NOT_FOUND"}
     assert client.get("/missing.txt").status_code == 404
 

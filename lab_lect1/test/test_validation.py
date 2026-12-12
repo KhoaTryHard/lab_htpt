@@ -1,4 +1,4 @@
-"""One data set verifies Python rules and parity with the shipped browser module."""
+"""Doi chieu quy tac kiem tra du lieu giua Python va JavaScript tren cung tap mau."""
 
 import json
 import shutil
@@ -55,9 +55,8 @@ def test_validation_rules(name, data, errors) -> None:
 
 
 def test_python_matches_javascript() -> None:
-    # Node stays a documented prerequisite because Playwright Test UI uses it.
     node = shutil.which("node")
-    assert node, "Install Node.js to verify browser validation parity and run Playwright UI"
+    assert node, "Install Node.js 20+ to run the CLI client and validation parity tests"
     script = """
 import { validateRegistration } from './shared/validation.mjs';
 let input = '';

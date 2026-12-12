@@ -1,4 +1,4 @@
-"""Proxy wire behavior and delay placement, with a deterministic HTTPX upstream."""
+"""Kiem tra chuyen tiep HTTP va mo phong RTT qua proxy voi may chu gia lap."""
 
 import asyncio
 from unittest.mock import patch

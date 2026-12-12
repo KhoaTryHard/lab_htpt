@@ -1,7 +1,6 @@
-"""Write the same CSV/JSON contract and a readable, standalone HTML report."""
+"""Tong hop so lieu do tre va xuat bao cao CSV, JSON, Markdown."""
 
 import csv
-import html
 import json
 import math
 from pathlib import Path
@@ -20,11 +19,51 @@ CSV_FIELDS = (
     "request_body_bytes",
     "response_body_bytes",
     "outcome",
+    "http_status",
+    "code",
+)
+FALLACIES = (
+    ("The network is reliable", "Chưa giải quyết", "Mất mạng vẫn làm đăng ký thất bại."),
+    (
+        "The network is secure",
+        "Chưa giải quyết",
+        "Server luôn validation lại; local validation không thay thế TLS, xác thực hay phân quyền.",
+    ),
+    (
+        "The network is homogeneous",
+        "Chưa giải quyết",
+        "JSON/HTTP hỗ trợ giao tiếp; khác biệt nền tảng và quy tắc vẫn cần được kiểm thử.",
+    ),
+    (
+        "The topology does not change",
+        "Chưa giải quyết",
+        "Không mô phỏng đổi tuyến hay đổi địa chỉ.",
+    ),
+    (
+        "Latency is zero",
+        "Giảm tác động trực tiếp",
+        "Lỗi định dạng được phản hồi tại client, tránh một round-trip khi RTT tăng.",
+    ),
+    (
+        "Bandwidth is infinite",
+        "Giảm tác động",
+        "Không gửi body đăng ký và không nhận body lỗi cho dữ liệu sai định dạng.",
+    ),
+    (
+        "Transport cost is zero",
+        "Giảm tác động",
+        "Tránh request không cần thiết; chưa đo tiền, header/TLS hoặc chi phí tải module ban đầu.",
+    ),
+    (
+        "There is one administrator",
+        "Chưa giải quyết",
+        "Không mô phỏng chính sách hay miền quản trị độc lập.",
+    ),
 )
 
 
 def percentile(values: list[float], percent: int) -> float:
-    """Nearest-rank percentile, matching the former JavaScript implementation."""
+    """Tinh phan vi bang phuong phap nearest-rank."""
     return sorted(values)[max(0, math.ceil(percent / 100 * len(values)) - 1)]
 
 
@@ -51,158 +90,119 @@ def summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                         "request_body_bytes": sum(row["request_body_bytes"] for row in selected),
                         "response_body_bytes": sum(row["response_body_bytes"] for row in selected),
                         "outcomes": "|".join(dict.fromkeys(row["outcome"] for row in selected)),
+                        "http_statuses": "|".join(
+                            dict.fromkeys(
+                                str(row["http_status"]) if row["http_status"] else "local"
+                                for row in selected
+                            )
+                        ),
                     }
                 )
     return summary
 
 
+def render_table(summary: list[dict[str, Any]]) -> str:
+    lines = [
+        "RTT ms | Tình huống      | Mode     | n   | Median ms | P95 ms    | Req | HTTP  | Check",
+        "-------+----------------+----------+-----+-----------+-----------+-----+-------+------",
+    ]
+    for row in summary:
+        mode = "A/server" if row["mode"] == "server" else "B/client"
+        lines.append(
+            f"{row['rtt']:>6} | {row['scenario']:<14} | {mode:<8} | {row['n']:>3} | "
+            f"{row['median_feedback_ms']:>9.3f} | {row['p95_feedback_ms']:>9.3f} | "
+            f"{row['requests']:>3} | {row['http_statuses']:<5} | PASS"
+        )
+    return "\n".join(lines)
+
+
 def render_analysis(summary: list[dict[str, Any]], total: int, iterations: int) -> str:
     lines = [
-        "# Phân tích benchmark",
+        "# Lab 01: Architecting Latency Hiding - kết quả CLI",
         "",
-        f"Ma trận gồm {total} lượt đo: {iterations} lượt cho mỗi RTT, tình huống và chế độ. "
-        "Backend và proxy dùng Python/FastAPI. RTT được chia đều trước request và response.",
+        "## Đối chiếu slide 21",
         "",
-        "| RTT | Server validation median (ms) | Local validation median (ms) "
-        "| Request server/local |",
-        "|---:|---:|---:|---:|",
+        "| Nhiệm vụ | Bằng chứng |",
+        "|---|---|",
+        "| Task 1: server-side registration | A/server gửi dữ liệu sai qua HTTP; server trả 422 "
+        "sau round-trip. Form đăng ký được biểu diễn bằng dữ liệu mẫu trong terminal. |",
+        "| Task 2: ship JavaScript to the client | Client Node.js tải validation.mjs một lần qua "
+        "proxy rồi thực thi cục bộ; B/client chặn lỗi định dạng với 0 request đăng ký. |",
+        "| Task 3: measure and map | CSV chứa từng lượt, JSON/Markdown tổng hợp median, P95, "
+        "request, byte và liên hệ tám giả định sai bên dưới. |",
+        "",
+        "Slide không cung cấp bảng phân bổ điểm. Đây là bản chuyển cách trình diễn sang CLI "
+        "theo ba nhiệm vụ, không phải cam kết điểm số.",
+        "",
+        "## Phương pháp đo",
+        "",
+        f"Ma trận: 4 RTT × 3 tình huống × 2 chế độ × {iterations} lượt = **{total} lượt**. "
+        f"Tổng **{sum(row['requests'] for row in summary)} request đăng ký**. "
+        "Server/proxy Python chạy thành các tiến trình riêng; một client Node.js dùng suốt phiên. "
+        "RTT được chia đều trước request và trước response. Reset kho dữ liệu trước mỗi lượt.",
+        "",
+        "`feedback_ms` dùng `performance.now()` trong Node.js từ lúc xử lý dữ liệu đến khi có "
+        "kết quả validation local hoặc đọc xong và phân tích JSON response. Không tính khởi động, "
+        "tải module, reset, trao đổi JSON Lines với Python hoặc in terminal. "
+        "Median/P95 dùng nearest-rank. `http_status` trống trong CSV nghĩa là lỗi local.",
+        "",
+        "## Chênh lệch A/B với dữ liệu sai định dạng",
+        "",
+        "| RTT ms | A/server median ms | B/client median ms | Tiết kiệm ms | Request A/B |",
+        "|---:|---:|---:|---:|---:|",
     ]
     for rtt in RTTS:
         server, client = [
             row for row in summary if row["rtt"] == rtt and row["scenario"] == "invalid_format"
         ]
+        delta = server["median_feedback_ms"] - client["median_feedback_ms"]
         lines.append(
-            f"| {rtt} | {server['median_feedback_ms']:.1f} | "
-            f"{client['median_feedback_ms']:.1f} | {server['requests']} / {client['requests']} |"
+            f"| {rtt} | {server['median_feedback_ms']:.3f} | "
+            f"{client['median_feedback_ms']:.3f} | {delta:.3f} | "
+            f"{server['requests']} / {client['requests']} |"
         )
     lines += [
         "",
-        "Với lỗi định dạng, local validation phản hồi trong thời gian xử lý JavaScript và không "
-        "gửi request. Server validation cần một round-trip nên thời gian tăng theo RTT. Dữ liệu "
-        "hợp lệ hoặc email trùng vẫn cần server trong cả hai chế độ.",
+        "Dữ liệu hợp lệ (201) và email trùng (409) vẫn cần server trong cả hai chế độ. "
+        "Local validation chỉ rút ngắn phản hồi cho lỗi định dạng; không làm mạng nhanh hơn "
+        "hay thay thế quyết định nghiệp vụ tại server.",
         "",
-        "## Liên hệ 8 giả định sai",
+        "## Toàn bộ 24 nhóm đo",
         "",
-        "- **Latency is zero:** kiểm chứng trực tiếp bằng chênh lệch khi RTT tăng.",
-        "- **Bandwidth is infinite / Transport cost is zero:** local validation tránh request "
-        "và body không cần thiết cho lỗi định dạng.",
-        "- **The network is reliable:** UI xử lý lỗi kết nối; local validation vẫn phát hiện "
-        "lỗi định dạng nhưng không đảm bảo đăng ký được khi mạng hỏng.",
-        "- **The network is secure / homogeneous / topology does not change / one administrator:** "
-        "không được giải quyết bởi validation; cần cơ chế riêng.",
+        "```text",
+        render_table(summary),
+        "```",
         "",
-        "Đây là mô phỏng localhost, không đại diện cho packet loss, jitter, TLS handshake hoặc "
-        "WAN bandwidth. Byte đo là body, không gồm header/TLS và chi phí tải JavaScript ban đầu. "
-        "feedback_ms đo đến cập nhật DOM, chưa tính lúc trình duyệt hoàn tất paint.",
+        "## Liên hệ 8 giả định sai của Peter Deutsch",
+        "",
+        "| Giả định sai | Mức tác động của local validation | Giải thích |",
+        "|---|---|---|",
+        *(f"| {name} | {impact} | {explanation} |" for name, impact, explanation in FALLACIES),
+        "",
+        "## Giới hạn",
+        "",
+        "Mô phỏng localhost không đại diện cho WAN thực, packet loss, jitter, TLS hoặc giới hạn "
+        "băng thông. Byte là body UTF-8 được gửi/nhận, không gồm header, TLS, health check, "
+        "reset hay tải module ban đầu. Thời gian và byte tải module được loại khỏi từng lượt; "
+        "chúng vẫn là chi phí khởi tạo thực tế. Số đo CLI không so sánh trực tiếp với số đo DOM "
+        "của phiên bản trình duyệt trước đây.",
     ]
     return "\n".join(lines) + "\n"
 
 
-def render_html(summary: list[dict[str, Any]]) -> str:
-    cards = []
-    for scenario in SCENARIOS:
-        lines = [f'      <article class="card"><strong>{scenario}</strong>']
-        for rtt in RTTS:
-            pair = [row for row in summary if row["scenario"] == scenario and row["rtt"] == rtt]
-            maximum = max(1, *(row["median_feedback_ms"] for row in pair))
-            lines.append(f"        <div><small>{rtt} ms</small>")
-            for row in pair:
-                width = max(2, min(100, row["median_feedback_ms"] / maximum * 100))
-                lines += [
-                    f"          <div><small>{row['mode']}: {row['median_feedback_ms']:.1f} ms "
-                    f"({row['requests']} req)</small>",
-                    f'            <div class="bar {row["mode"]}" style="width:{width:.2f}%"></div>',
-                    "          </div>",
-                ]
-            lines.append("        </div>")
-        lines.append("      </article>")
-        cards.append("\n".join(lines))
-    table_rows = []
-    for row in summary:
-        cells = (
-            f"{row['rtt']} ms",
-            row["scenario"],
-            row["mode"],
-            row["n"],
-            f"{row['median_feedback_ms']:.1f}",
-            f"{row['p95_feedback_ms']:.1f}",
-            row["requests"],
-            row["request_body_bytes"],
-            row["response_body_bytes"],
-            row["outcomes"],
-        )
-        table_rows.append(
-            "        <tr>\n"
-            + "\n".join(f"          <td>{html.escape(str(cell))}</td>" for cell in cells)
-            + "\n        </tr>"
-        )
-    return (
-        """<!doctype html>
-<!-- Bao cao benchmark Python/FastAPI; co the mo truc tiep trong trinh duyet. -->
-<html lang="vi">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Latency Hiding Benchmark</title>
-    <style>
-      body { font: 15px system-ui; background: #091423; color: #eaf4ff; margin: 32px; }
-      main { max-width: 1200px; margin: auto; }
-      h1 { color: #63d9ed; }
-      p { color: #a9bad0; }
-      .chart { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 14px; }
-      .card { border: 1px solid #2a4668; border-radius: 12px; padding: 14px;
-        background: #10223a; }
-      .bar { height: 12px; background: #63d9ed; border-radius: 5px; margin: 5px 0 12px; }
-      .bar.client { background: #a3edbb; }
-      .table-scroll { overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
-      th, td { border-bottom: 1px solid #263d58; padding: 7px; text-align: left; }
-      th { color: #ffd38a; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Latency Hiding · Benchmark</h1>
-      <p>Backend Python/FastAPI. Median feedback theo round-trip mô phỏng.
-        Local validation giữ lỗi định dạng ở trình duyệt; server validation chờ response.</p>
-      <section class="chart" id="chart">
-"""
-        + "\n".join(cards)
-        + """
-      </section>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>RTT</th><th>Tình huống</th><th>Mode</th><th>n</th><th>Median ms</th>
-              <th>P95 ms</th><th>Requests</th><th>Request bytes</th><th>Response bytes</th>
-              <th>Outcome</th></tr>
-          </thead>
-          <tbody id="rows">
-"""
-        + "\n".join(table_rows)
-        + """
-          </tbody>
-        </table>
-      </div>
-    </main>
-  </body>
-</html>
-"""
-    )
-
-
-def write_reports(rows: list[dict[str, Any]], output_dir: Path, iterations: int) -> None:
+def write_reports(
+    rows: list[dict[str, Any]], output_dir: Path, iterations: int
+) -> list[dict[str, Any]]:
+    summary = summarize(rows)
     output_dir.mkdir(parents=True, exist_ok=True)
     with (output_dir / "benchmark.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    summary = summarize(rows)
     (output_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (output_dir / "analysis.md").write_text(
         render_analysis(summary, len(rows), iterations), encoding="utf-8"
     )
-    (output_dir / "report.html").write_text(render_html(summary), encoding="utf-8")
+    return summary

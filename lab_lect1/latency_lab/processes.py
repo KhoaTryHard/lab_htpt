@@ -1,4 +1,4 @@
-"""Own and clean up the two single-process services, including on Windows."""
+"""Khoi dong va don tien trinh may chu, proxy sau khi do."""
 
 import os
 import socket
@@ -10,6 +10,26 @@ from types import TracebackType
 import httpx
 
 from latency_lab.server import ROOT
+
+
+def stop_process(child: subprocess.Popen) -> None:
+    """Dung cay tien trinh con, ke ca trinh khoi chay moi truong ao tren Windows."""
+    if child.poll() is None:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/PID", str(child.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                timeout=10,
+            )
+        else:
+            child.terminate()
+    try:
+        child.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.wait(timeout=5)
 
 
 class LabServices:
@@ -35,10 +55,15 @@ class LabServices:
     def __enter__(self) -> "LabServices":
         if self.server_port == self.proxy_port:
             raise ValueError("SERVER_PORT and PROXY_PORT must differ")
-        # Fail early instead of accidentally using an unrelated service on an occupied port.
+        if any(not 1 <= port <= 65535 for port in (self.server_port, self.proxy_port)):
+            raise ValueError("Service ports must be between 1 and 65535")
+        # Kiem tra cong de tranh ket noi nham dich vu khac dang lang nghe.
         for port in (self.server_port, self.proxy_port):
             with socket.socket() as probe:
-                probe.bind(("127.0.0.1", port))
+                try:
+                    probe.bind(("127.0.0.1", port))
+                except OSError as error:
+                    raise RuntimeError(f"Port {port} is unavailable: {error}") from error
         env = {
             **os.environ,
             "SERVER_PORT": str(self.server_port),
@@ -74,23 +99,7 @@ class LabServices:
 
     def stop(self) -> None:
         for child in reversed(self.children):
-            if child.poll() is None:
-                if os.name == "nt":
-                    # Windows venv python.exe may launch another interpreter process.
-                    subprocess.run(
-                        ["taskkill", "/PID", str(child.pid), "/T", "/F"],
-                        stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL,
-                        check=False,
-                    )
-                else:
-                    child.terminate()
-        for child in self.children:
-            try:
-                child.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                child.kill()
-                child.wait(timeout=5)
+            stop_process(child)
         self.children.clear()
 
     def __exit__(

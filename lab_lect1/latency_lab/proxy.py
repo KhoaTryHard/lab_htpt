@@ -1,4 +1,4 @@
-"""HTTP proxy adding half the simulated RTT before request and response."""
+"""Proxy HTTP them nua do tre khu hoi (RTT) vao moi chieu truyen."""
 
 import asyncio
 import math
@@ -32,7 +32,7 @@ def parse_rtt(raw: str | float) -> float:
 def forward_headers(headers: httpx.Headers | dict, *, response: bool = False) -> dict[str, str]:
     blocked = HOP_HEADERS | {"host", "content-length"}
     blocked |= {part.strip().lower() for part in headers.get("connection", "").split(",")}
-    # HTTPX decodes compressed response bodies before returning .content.
+    # HTTPX da giai nen noi dung phan hoi nen can bo header content-encoding.
     if response:
         blocked |= {"content-encoding"}
     return {key: value for key, value in headers.items() if key.lower() not in blocked}

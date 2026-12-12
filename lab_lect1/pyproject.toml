@@ -1,12 +1,11 @@
 [project]
 name = "latency-hiding-lab"
 version = "2.0.0"
-description = "Lect01: client/server latency hiding with Python and FastAPI."
+description = "Lect01: CLI latency hiding with a JavaScript client and Python services."
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115,<1",
   "httpx>=0.28,<1",
-  "playwright>=1.55,<2",
   "uvicorn>=0.34,<1",
 ]
 
