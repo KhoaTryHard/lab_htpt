@@ -1,4 +1,5 @@
-# Kiem thu quy tac clock va so sanh vector cua bo mo phong.
+"""Tests for logical-clock updates and vector comparisons."""
+
 import unittest
 
 from logical_clock_simulator.core import (

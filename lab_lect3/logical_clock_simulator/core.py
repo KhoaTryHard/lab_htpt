@@ -1,4 +1,3 @@
-# Cai dat quy tac Lamport, vector clock va phat hien quan he dong thoi.
 """Pure logical-clock mechanics used by the worker threads and tests.
 
 The engine deliberately owns one mutable clock state.  A simulator creates one
@@ -7,9 +6,9 @@ engine per worker, so no clock state is shared between processes.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Iterable, Optional
 
 PROCESS_COUNT = 3
 Vector = tuple[int, ...]
@@ -22,7 +21,7 @@ class VectorRelation(str, Enum):
     CONCURRENT = "CONCURRENT"
 
 
-def _as_vector(values: Iterable[int], *, size: Optional[int] = None) -> Vector:
+def _as_vector(values: Iterable[int], *, size: int | None = None) -> Vector:
     result = tuple(int(value) for value in values)
     if size is not None and len(result) != size:
         raise ValueError(f"vector must have length {size}, got {len(result)}")
@@ -97,21 +96,29 @@ class EventRecord:
     lamport_after: int
     vector_before: Vector
     vector_after: Vector
-    peer: Optional[int] = None
-    message_id: Optional[str] = None
-    message_lamport: Optional[int] = None
-    message_vector: Optional[Vector] = None
-    relation: Optional[VectorRelation] = None
+    peer: int | None = None
+    message_id: str | None = None
+    message_lamport: int | None = None
+    message_vector: Vector | None = None
+    relation: VectorRelation | None = None
     conflict: bool = False
     skipped: bool = False
 
     def __post_init__(self) -> None:
         if not 0 <= self.pid < PROCESS_COUNT:
             raise ValueError("invalid event process id")
-        object.__setattr__(self, "vector_before", _as_vector(self.vector_before, size=PROCESS_COUNT))
-        object.__setattr__(self, "vector_after", _as_vector(self.vector_after, size=PROCESS_COUNT))
+        object.__setattr__(
+            self, "vector_before", _as_vector(self.vector_before, size=PROCESS_COUNT)
+        )
+        object.__setattr__(
+            self, "vector_after", _as_vector(self.vector_after, size=PROCESS_COUNT)
+        )
         if self.message_vector is not None:
-            object.__setattr__(self, "message_vector", _as_vector(self.message_vector, size=PROCESS_COUNT))
+            object.__setattr__(
+                self,
+                "message_vector",
+                _as_vector(self.message_vector, size=PROCESS_COUNT),
+            )
 
     def to_dict(self) -> dict:
         return {
@@ -125,7 +132,9 @@ class EventRecord:
             "peer": self.peer,
             "message_id": self.message_id,
             "message_lamport": self.message_lamport,
-            "message_vector": list(self.message_vector) if self.message_vector is not None else None,
+            "message_vector": list(self.message_vector)
+            if self.message_vector is not None
+            else None,
             "relation": self.relation.value if self.relation is not None else None,
             "conflict": self.conflict,
             "skipped": self.skipped,
@@ -135,7 +144,7 @@ class EventRecord:
 class ClockEngine:
     """Apply Lamport and vector-clock rules for one process."""
 
-    def __init__(self, pid: int, state: Optional[ClockState] = None) -> None:
+    def __init__(self, pid: int, state: ClockState | None = None) -> None:
         if not 0 <= pid < PROCESS_COUNT:
             raise ValueError("pid must be 0, 1, or 2")
         self.pid = pid
@@ -160,7 +169,9 @@ class ClockEngine:
             vector_after=after_v,
         )
 
-    def send(self, event_id: str, target: int, message_id: str) -> tuple[Message, EventRecord]:
+    def send(
+        self, event_id: str, target: int, message_id: str
+    ) -> tuple[Message, EventRecord]:
         if not 0 <= target < PROCESS_COUNT or target == self.pid:
             raise ValueError("send target must be another valid process")
         before_l, before_v, after_l, after_v = self._local_increment()
@@ -188,13 +199,18 @@ class ClockEngine:
 
     def receive(self, event_id: str, message: Message) -> EventRecord:
         if message.receiver != self.pid:
-            raise ValueError(f"message {message.message_id} targets P{message.receiver}, not P{self.pid}")
+            raise ValueError(
+                f"message {message.message_id} targets P{message.receiver}, not P{self.pid}"
+            )
         before_l, before_v = self.state.snapshot()
         relation = compare_vectors(before_v, message.vector)
         conflict = relation is VectorRelation.CONCURRENT
 
         self.state.lamport = max(self.state.lamport, message.lamport) + 1
-        self.state.vector = [max(local, incoming) for local, incoming in zip(self.state.vector, message.vector)]
+        self.state.vector = [
+            max(local, incoming)
+            for local, incoming in zip(self.state.vector, message.vector)
+        ]
         self.state.vector[self.pid] += 1
         after_l, after_v = self.state.snapshot()
         return EventRecord(

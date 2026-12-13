@@ -2,33 +2,48 @@
 
 Đây là bài lab mô phỏng đồng hồ logic cho môn Hệ thống phân tán. Chương trình chạy ba worker thread `P0`, `P1`, `P2`, mỗi worker sở hữu một Lamport clock và một vector clock kích thước 3. Worker chỉ giao tiếp bằng `queue.Queue`; không có clock dùng chung giữa các worker.
 
+## Yêu cầu
+
+- Python 3.10 trở lên.
+- Chương trình và bộ test chỉ dùng thư viện chuẩn Python, không cần cài thêm package.
+
 ## Chạy chương trình
 
-Từ thư mục dự án:
+Mở terminal tại thư mục `lab_lect3`, rồi chạy:
 
 ```powershell
 python -m logical_clock_simulator --mode demo --output-dir output-demo
 python -m logical_clock_simulator --mode random --steps 30 --seed 42 --output-dir output-random
-python -m unittest discover -s tests -v
 ```
 
-Mỗi lần chạy ghi `events.log`, `events.jsonl` và `summary.json` vào thư mục output. Chế độ `demo` dùng sáu lệnh xác định để đối chiếu rubric. Chế độ `random` cho mỗi worker thực hiện số lượt thử được chỉ định; một lần RECEIVE khi inbox rỗng chỉ ghi `RECV SKIPPED` và không tăng clock.
+Chế độ `demo` thực hiện sáu sự kiện cố định để kiểm tra từng bước. Chế độ `random` cho mỗi worker thực hiện `--steps` lượt chọn ngẫu nhiên giữa LOCAL, SEND và RECEIVE. RECEIVE khi inbox rỗng chỉ ghi `RECV SKIPPED` và không tăng clock. Khi kết thúc các lượt ngẫu nhiên, worker nhận hết message còn trong inbox rồi dừng.
+
+Chạy `python -m logical_clock_simulator` không có tham số sẽ dùng chế độ `random`, 30 lượt mỗi worker, seed 42, khoảng nghỉ 10 ms giữa các lượt và thư mục `output/`. Dùng `--help` để xem toàn bộ tùy chọn. Seed cố định chuỗi lựa chọn của từng worker; thứ tự chạy giữa các thread và kết quả random có thể khác giữa các lần chạy.
+
+Mỗi lần chạy tạo ba file trong thư mục output đã chọn:
+
+| File | Nội dung |
+| --- | --- |
+| `events.log` | Log văn bản giống phần hiển thị trên terminal, kèm cảnh báo conflict. |
+| `events.jsonl` | Một bản ghi cho mỗi sự kiện, chứa clock trước/sau và timestamp của message. |
+| `summary.json` | Số lượng sự kiện, conflict, clock cuối và trạng thái worker. |
+
+Các thư mục output mặc định được Git bỏ qua và có thể tạo lại bằng các lệnh trên.
 
 ## Kiến trúc
 
 ```text
-                 command queues (main -> worker)
-       ┌──────────────┬──────────────┬──────────────┐
-       ▼              ▼              ▼
-    Worker P0       Worker P1       Worker P2
-    L0, V0          L1, V1          L2, V2
-       │ inbox 0       │ inbox 1       │ inbox 2
-       └───────────────┴───────────────┴──────────────┐
-                                                       ▼
-                                      output queue (worker -> main)
+Main --command--> Queue 0 --> [Worker P0 | L0, V0] --+
+     --command--> Queue 1 --> [Worker P1 | L1, V1] --+--events/status--+
+     --command--> Queue 2 --> [Worker P2 | L2, V2] --+                |
+                                                                  v
+Main <---------------------------------------------------- Output queue
+
+Worker Pi --SEND--> Inbox j --RECEIVE--> Worker Pj  (i != j)
+                   j = 0, 1, 2
 ```
 
-Main gửi command qua ba queue điều khiển và nhận event/status qua một output queue. Message dữ liệu đi vào inbox của worker đích. Khi mọi random command hoàn tất, main yêu cầu từng worker drain inbox rồi mới gửi STOP.
+Main gửi command qua queue điều khiển tương ứng của từng worker. Khi SEND, worker đặt message vào inbox của worker đích; ví dụ P0 gửi P1 thì ghi vào inbox 1, P1 đọc inbox 1 khi RECEIVE. Event và status đi qua output queue chung về main để ghi log. Mỗi worker tự cập nhật clock riêng; main không sửa clock của worker.
 
 ## Quy tắc clock
 
@@ -50,8 +65,23 @@ Ví dụ demo có các trạng thái chính:
 [P2] RECV MSG fr P1 | Lamport: 5 | Vector: [2, 2, 2]
 ```
 
-## Đối chiếu rubric
+## Kiểm thử
 
-`core.py` chứa quy tắc Lamport, merge vector và bốn quan hệ `BEFORE`, `AFTER`, `EQUAL`, `CONCURRENT`. `simulator.py` chứng minh ba thread thật, queue message-passing, drain/stop có giới hạn thời gian và log text/JSONL. `tests/test_core.py` kiểm tra từng công thức; `tests/test_simulator.py` kiểm tra demo, conflict, drain, vòng đời worker và file log.
+```powershell
+python -m unittest discover -s tests -v
+```
 
-Giá trị `[2, 2, 0]` ở message P1 -> P2 là chủ ý: SEND là một event nên phải tăng vector của P1 từ `[2, 1, 0]`. Một ví dụ trên slide rút gọn bước này; mã nguồn tuân theo quy tắc chính thức trong bài giảng và giáo trình.
+Bộ test kiểm tra công thức Lamport/vector, bốn quan hệ vector, kết quả demo, phát hiện conflict, nhận message đúng một lần, giải phóng bộ đệm status, dừng worker và xuất log. Chạy random với nhiều seed được kiểm tra theo bất biến clock thay vì một thứ tự thread cố định.
+
+## Đối chiếu yêu cầu bài lab
+
+| Tiêu chí | Phần triển khai |
+| --- | --- |
+| Lamport clock (25%) | `core.py`: LOCAL/SEND tăng 1; RECEIVE lấy `max` rồi tăng 1. |
+| Vector clock (35%) | `core.py`: tăng thành phần cục bộ, gửi bản sao vector, merge từng thành phần khi nhận. |
+| Phát hiện concurrency (20%) | `compare_vectors` và `ClockEngine.receive`: so sánh trước merge; `simulator.py` tự ghi cảnh báo. |
+| Chất lượng code và log (20%) | Ba worker giao tiếp qua queue, clock độc lập, log văn bản và JSONL, bộ kiểm thử tự động. |
+
+`logical_clock_simulator/` chứa mã nguồn, `tests/` chứa kiểm thử. `cli.py` xử lý tham số dòng lệnh; `__main__.py` cho phép chạy bằng `python -m logical_clock_simulator`.
+
+Giá trị `[2, 2, 0]` ở message P1 -> P2 là chủ ý: SEND là một event nên phải tăng vector của P1 từ `[2, 1, 0]`. Ví dụ log ở slide 54 không thể hiện bước SEND này; mã nguồn áp dụng quy tắc tăng trước khi gửi tại slide 38.

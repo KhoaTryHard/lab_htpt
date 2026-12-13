@@ -1,4 +1,3 @@
-# Quan ly ba worker, queue message va log cua bo mo phong.
 """Threaded three-process simulator and structured logging."""
 
 from __future__ import annotations
@@ -10,16 +9,16 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Optional, TextIO
+from typing import Any, TextIO
 
-from .core import ClockEngine, EventRecord, Message, VectorRelation
+from .core import PROCESS_COUNT, ClockEngine, EventRecord, Message
 
 
 @dataclass(frozen=True)
 class Command:
     command_id: str
     kind: str
-    target: Optional[int] = None
+    target: int | None = None
     steps: int = 0
     delay_seconds: float = 0.0
 
@@ -29,10 +28,10 @@ class WorkerOutput:
     worker_id: int
     command_id: str
     output_type: str
-    event: Optional[EventRecord] = None
-    phase: Optional[str] = None
+    event: EventRecord | None = None
+    phase: str | None = None
     payload: dict[str, Any] = field(default_factory=dict)
-    error: Optional[str] = None
+    error: str | None = None
 
 
 class Worker(threading.Thread):
@@ -66,7 +65,12 @@ class Worker(threading.Thread):
 
     def _event(self, command_id: str, event: EventRecord) -> None:
         self.output_queue.put(
-            WorkerOutput(worker_id=self.pid, command_id=command_id, output_type="event", event=event)
+            WorkerOutput(
+                worker_id=self.pid,
+                command_id=command_id,
+                output_type="event",
+                event=event,
+            )
         )
 
     def _status(self, command_id: str, phase: str, **payload: Any) -> None:
@@ -95,7 +99,9 @@ class Worker(threading.Thread):
         self._event(command_id, self.engine.local(self._next_event_id()))
 
     def _perform_send(self, command_id: str, target: int) -> None:
-        message, event = self.engine.send(self._next_event_id(), target, self._next_message_id())
+        message, event = self.engine.send(
+            self._next_event_id(), target, self._next_message_id()
+        )
         # The trace is published before the message becomes visible to the receiver.
         self._event(command_id, event)
         self.inboxes[target].put(message)
@@ -108,7 +114,9 @@ class Worker(threading.Thread):
             return
         self._event(command_id, self.engine.receive(self._next_event_id(), message))
 
-    def _perform_random(self, command_id: str, steps: int, delay_seconds: float) -> None:
+    def _perform_random(
+        self, command_id: str, steps: int, delay_seconds: float
+    ) -> None:
         if steps < 0:
             raise ValueError("steps must be non-negative")
         for _ in range(steps):
@@ -147,10 +155,14 @@ class Worker(threading.Thread):
         elif command.kind == "RECEIVE":
             self._perform_receive(command.command_id)
         elif command.kind == "RUN_RANDOM":
-            self._perform_random(command.command_id, command.steps, command.delay_seconds)
+            self._perform_random(
+                command.command_id, command.steps, command.delay_seconds
+            )
         elif command.kind == "DRAIN":
             drained = self._drain(command.command_id)
-            self._status(command.command_id, "drained", drained=drained, **self._clock_payload())
+            self._status(
+                command.command_id, "drained", drained=drained, **self._clock_payload()
+            )
             return True
         elif command.kind == "STOP":
             self._status(command.command_id, "stopped", **self._clock_payload())
@@ -165,7 +177,8 @@ class Worker(threading.Thread):
             command = self.command_queue.get()
             try:
                 keep_running = self._run_command(command)
-            except Exception as error:  # report failures to the manager, never silently lose them
+            except Exception as error:
+                # Report failures so the manager can stop the workers cleanly.
                 self._error(command.command_id, error)
                 keep_running = True
             if not keep_running:
@@ -175,13 +188,17 @@ class Worker(threading.Thread):
 def format_event(event: EventRecord) -> list[str]:
     vector = list(event.vector_after)
     if event.event_type == "LOCAL":
-        return [f"[P{event.pid}] LOCAL EVENT   | Lamport: {event.lamport_after} | Vector: {vector}"]
+        return [
+            f"[P{event.pid}] LOCAL EVENT   | Lamport: {event.lamport_after} | Vector: {vector}"
+        ]
     if event.event_type == "SEND":
         return [
             f"[P{event.pid}] SEND MSG to P{event.peer} | Lamport: {event.lamport_after} | Vector: {vector}"
         ]
     if event.event_type == "RECV_SKIPPED":
-        return [f"[P{event.pid}] RECV SKIPPED   | Lamport: {event.lamport_after} | Vector: {vector}"]
+        return [
+            f"[P{event.pid}] RECV SKIPPED   | Lamport: {event.lamport_after} | Vector: {vector}"
+        ]
     lines: list[str] = []
     if event.conflict:
         lines.append(
@@ -203,7 +220,7 @@ class Simulator:
         seed: int = 42,
         timeout_seconds: float = 30.0,
         console: bool = True,
-        stream: Optional[TextIO] = None,
+        stream: TextIO | None = None,
     ) -> None:
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
@@ -211,17 +228,21 @@ class Simulator:
         self.timeout_seconds = timeout_seconds
         self.console = console
         self.stream = stream
-        self.inboxes: list[queue.Queue[Message]] = [queue.Queue() for _ in range(3)]
-        self.command_queues: list[queue.Queue[Command]] = [queue.Queue() for _ in range(3)]
+        self.inboxes: list[queue.Queue[Message]] = [
+            queue.Queue() for _ in range(PROCESS_COUNT)
+        ]
+        self.command_queues: list[queue.Queue[Command]] = [
+            queue.Queue() for _ in range(PROCESS_COUNT)
+        ]
         self.output_queue: queue.Queue[WorkerOutput] = queue.Queue()
         self.workers = [
             Worker(pid, self.command_queues[pid], self.inboxes, self.output_queue, seed)
-            for pid in range(3)
+            for pid in range(PROCESS_COUNT)
         ]
         self.events: list[EventRecord] = []
         self.log_lines: list[str] = []
         self.final_clocks: dict[int, dict[str, Any]] = {}
-        self._pending: dict[str, list[WorkerOutput]] = {}
+        self._pending: dict[str, WorkerOutput] = {}
         self._command_number = 0
         self.started = False
         self.stopped = False
@@ -237,12 +258,26 @@ class Simulator:
         self._command_number += 1
         return f"cmd-{self._command_number}"
 
-    def _dispatch(self, pid: int, kind: str, *, target: Optional[int] = None, steps: int = 0, delay_seconds: float = 0.0) -> str:
+    def _dispatch(
+        self,
+        pid: int,
+        kind: str,
+        *,
+        target: int | None = None,
+        steps: int = 0,
+        delay_seconds: float = 0.0,
+    ) -> str:
         if not self.started:
             raise RuntimeError("simulator has not been started")
         command_id = self._next_command_id()
         self.command_queues[pid].put(
-            Command(command_id, kind, target=target, steps=steps, delay_seconds=delay_seconds)
+            Command(
+                command_id,
+                kind,
+                target=target,
+                steps=steps,
+                delay_seconds=delay_seconds,
+            )
         )
         return command_id
 
@@ -252,31 +287,17 @@ class Simulator:
             lines = format_event(output.event)
             self.log_lines.extend(lines)
             if self.console:
-                destination = self.stream
                 for line in lines:
-                    if destination is None:
-                        print(line)
-                    else:
-                        print(line, file=destination)
+                    print(line, file=self.stream)
         elif output.output_type == "status" and output.phase in {"drained", "stopped"}:
             self.final_clocks[output.worker_id] = {
                 "lamport": output.payload.get("lamport"),
                 "vector": output.payload.get("vector"),
             }
 
-    def _pending_status(self, command_id: str) -> Optional[WorkerOutput]:
-        entries = self._pending.get(command_id, [])
-        for index, output in enumerate(entries):
-            if output.output_type == "status":
-                entries.pop(index)
-                if not entries:
-                    self._pending.pop(command_id, None)
-                return output
-        return None
-
     def _wait_for(self, command_id: str) -> WorkerOutput:
         deadline = time.monotonic() + self.timeout_seconds
-        pending = self._pending_status(command_id)
+        pending = self._pending.pop(command_id, None)
         if pending is not None:
             if pending.phase == "error":
                 raise RuntimeError(pending.error or "worker command failed")
@@ -290,13 +311,14 @@ class Simulator:
             except queue.Empty as error:
                 raise TimeoutError(f"timed out waiting for {command_id}") from error
             self._record_output(output)
-            if output.command_id != command_id:
-                self._pending.setdefault(output.command_id, []).append(output)
+            if output.output_type != "status":
                 continue
-            if output.output_type == "status":
-                if output.phase == "error":
-                    raise RuntimeError(output.error or "worker command failed")
-                return output
+            if output.command_id != command_id:
+                self._pending[output.command_id] = output
+                continue
+            if output.phase == "error":
+                raise RuntimeError(output.error or "worker command failed")
+            return output
 
     def _dispatch_wait(self, pid: int, kind: str, **kwargs: Any) -> WorkerOutput:
         return self._wait_for(self._dispatch(pid, kind, **kwargs))
@@ -323,8 +345,10 @@ class Simulator:
         self.start()
         try:
             commands = [
-                self._dispatch(pid, "RUN_RANDOM", steps=steps, delay_seconds=delay_ms / 1000.0)
-                for pid in range(3)
+                self._dispatch(
+                    pid, "RUN_RANDOM", steps=steps, delay_seconds=delay_ms / 1000.0
+                )
+                for pid in range(PROCESS_COUNT)
             ]
             for command_id in commands:
                 self._wait_for(command_id)
@@ -334,7 +358,7 @@ class Simulator:
         return self.summary()
 
     def drain(self) -> None:
-        commands = [self._dispatch(pid, "DRAIN") for pid in range(3)]
+        commands = [self._dispatch(pid, "DRAIN") for pid in range(PROCESS_COUNT)]
         for command_id in commands:
             self._wait_for(command_id)
 
@@ -343,7 +367,7 @@ class Simulator:
             return
         errors: list[Exception] = []
         try:
-            commands = [self._dispatch(pid, "STOP") for pid in range(3)]
+            commands = [self._dispatch(pid, "STOP") for pid in range(PROCESS_COUNT)]
             for command_id in commands:
                 try:
                     self._wait_for(command_id)
@@ -367,18 +391,24 @@ class Simulator:
             "event_count": len(self.events),
             "counts": counts,
             "conflicts": counts["CONFLICT"],
-            "final_clocks": {str(pid): self.final_clocks.get(pid) for pid in range(3)},
+            "final_clocks": {
+                str(pid): self.final_clocks.get(pid) for pid in range(PROCESS_COUNT)
+            },
             "workers_alive": [worker.is_alive() for worker in self.workers],
         }
 
     def write_outputs(self, output_dir: str | Path) -> Path:
         destination = Path(output_dir)
         destination.mkdir(parents=True, exist_ok=True)
-        (destination / "events.log").write_text("\n".join(self.log_lines) + ("\n" if self.log_lines else ""), encoding="utf-8")
+        (destination / "events.log").write_text(
+            "\n".join(self.log_lines) + ("\n" if self.log_lines else ""),
+            encoding="utf-8",
+        )
         with (destination / "events.jsonl").open("w", encoding="utf-8") as handle:
             for event in self.events:
                 handle.write(json.dumps(event.to_dict(), ensure_ascii=False) + "\n")
         (destination / "summary.json").write_text(
-            json.dumps(self.summary(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(self.summary(), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
         )
         return destination
