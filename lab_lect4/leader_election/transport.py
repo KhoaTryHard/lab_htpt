@@ -1,9 +1,14 @@
-from dataclasses import dataclass, field
+# Quan ly socket TCP khong chan va selector rieng cua moi node.
+# Xu ly connect, doc ghi tung phan, gioi han frame va deadline ket noi.
+# Dung Message va decode tu protocol.py, tra thong diep ve node.py qua callback.
+# tests/test_transport.py kiem tra frame, timeout va partial write.
+
 import errno
 import selectors
 import socket
 import time
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
 from .protocol import MAX_FRAME, Message, ProtocolError, decode
 
@@ -46,12 +51,25 @@ class Transport:
     def send(self, address, message: Message, callback: SendCallback):
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.setblocking(False)
-        connection = Connection(sock, time.monotonic() + self.timeout,
-                                outgoing=True, payload=message.encode(), callback=callback)
+        connection = Connection(
+            sock,
+            time.monotonic() + self.timeout,
+            outgoing=True,
+            payload=message.encode(),
+            callback=callback,
+        )
         try:
             status = sock.connect_ex(address)
-            pending = {0, errno.EINPROGRESS, errno.EWOULDBLOCK, errno.EALREADY,
-                       errno.EINTR, 10035, 10036, 10037}
+            pending = {
+                0,
+                errno.EINPROGRESS,
+                errno.EWOULDBLOCK,
+                errno.EALREADY,
+                errno.EINTR,
+                10035,
+                10036,
+                10037,
+            }
             if status not in pending:
                 sock.close()
                 callback(False, f"connect error {status}")
@@ -89,7 +107,7 @@ class Transport:
         if error:
             self._finish(connection, False, f"socket error {error}")
             return
-        count = connection.sock.send(connection.payload[connection.offset:])
+        count = connection.sock.send(connection.payload[connection.offset :])
         if not count:
             self._finish(connection, False, "connection closed while sending")
             return
@@ -112,7 +130,7 @@ class Transport:
                 self._finish(connection)
             return
         frame = bytes(connection.buffer[:split])
-        extra = connection.buffer[split + 1:]
+        extra = connection.buffer[split + 1 :]
         self._finish(connection)
         try:
             if extra:

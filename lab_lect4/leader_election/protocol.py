@@ -1,5 +1,10 @@
-from dataclasses import dataclass, replace
+# Dinh nghia thong diep ELECTION, COORDINATOR va HEARTBEAT theo JSON.
+# Kiem tra frame, tich luy ID, chon leader lon nhat va xac dinh successor.
+# node.py dung logic bau cu; transport.py dung encode va decode khi truyen TCP.
+# tests/test_protocol.py kiem tra cac quy tac giao thuc nay.
+
 import json
+from dataclasses import dataclass, replace
 
 MAX_FRAME = 8192
 RoundId = tuple[int, int]
@@ -21,8 +26,11 @@ class Message:
     def as_dict(self) -> dict:
         result = {"type": self.type, "sender_id": self.sender_id}
         if self.type != "HEARTBEAT":
-            result.update(origin_id=self.origin_id, election_id=self.election_id,
-                          participants=self.participants)
+            result.update(
+                origin_id=self.origin_id,
+                election_id=self.election_id,
+                participants=self.participants,
+            )
         if self.leader_id is not None:
             result["leader_id"] = self.leader_id
         return result
@@ -61,14 +69,23 @@ def decode(data: bytes, members: tuple[int, ...]) -> Message:
     participants = value.get("participants")
     if not valid_id(origin):
         raise ProtocolError("Invalid origin")
-    if (not isinstance(round_id, list) or len(round_id) != 2
-            or type(round_id[0]) is not int or round_id[0] != origin
-            or type(round_id[1]) is not int or round_id[1] < 1):
+    if (
+        not isinstance(round_id, list)
+        or len(round_id) != 2
+        or type(round_id[0]) is not int
+        or round_id[0] != origin
+        or type(round_id[1]) is not int
+        or round_id[1] < 1
+    ):
         raise ProtocolError("Invalid election ID")
-    if (not isinstance(participants, list) or not participants
-            or not all(valid_id(item) for item in participants)
-            or len(set(participants)) != len(participants)
-            or participants[0] != origin or sender not in participants):
+    if (
+        not isinstance(participants, list)
+        or not participants
+        or not all(valid_id(item) for item in participants)
+        or len(set(participants)) != len(participants)
+        or participants[0] != origin
+        or sender not in participants
+    ):
         raise ProtocolError("Invalid participant list")
     if kind == "COORDINATOR" and (not valid_id(leader) or leader != max(participants)):
         raise ProtocolError("Coordinator must be the highest participant")
@@ -82,15 +99,19 @@ def advance_election(message: Message, node_id: int) -> Message:
     if message.type != "ELECTION":
         raise ProtocolError("Expected ELECTION")
     if node_id == message.origin_id:
-        return replace(message, type="COORDINATOR", sender_id=node_id,
-                       leader_id=max(message.participants))
+        return replace(
+            message,
+            type="COORDINATOR",
+            sender_id=node_id,
+            leader_id=max(message.participants),
+        )
     if node_id in message.participants:
         raise ProtocolError("Election revisited a non-origin node")
-    return replace(message, sender_id=node_id,
-                   participants=message.participants + (node_id,))
+    return replace(
+        message, sender_id=node_id, participants=message.participants + (node_id,)
+    )
 
 
 def successors(node_id: int, members: tuple[int, ...]) -> tuple[int, ...]:
     index = members.index(node_id)
-    return members[index + 1:] + members[:index]
-
+    return members[index + 1 :] + members[:index]

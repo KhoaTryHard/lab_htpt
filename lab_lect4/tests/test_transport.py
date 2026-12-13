@@ -1,3 +1,8 @@
+# Kiem thu TCP va deadline trong leader_election/transport.py.
+# Dung Message tu protocol.py de tao frame va socket that de gui du lieu.
+# Kiem tra frame chia nho, frame sai, qua dai va ghi du lieu tung phan.
+# Duoc unittest discover hoac tools/verify.py nap de chay kiem thu.
+
 import socket
 import time
 import unittest
@@ -11,8 +16,13 @@ class TransportTests(unittest.TestCase):
     def setUp(self):
         self.received = []
         self.invalid = []
-        self.transport = Transport(("127.0.0.1", 0), (1, 2, 3, 4, 5), 0.2,
-                                   self.received.append, self.invalid.append)
+        self.transport = Transport(
+            ("127.0.0.1", 0),
+            (1, 2, 3, 4, 5),
+            0.2,
+            self.received.append,
+            self.invalid.append,
+        )
         self.address = self.transport.listener.getsockname()
         self.clients = []
 
@@ -69,8 +79,9 @@ class TransportTests(unittest.TestCase):
         sock = Mock(spec=socket.socket)
         sock.getsockopt.return_value = 0
         sock.send.side_effect = [3, 2, 5]
-        connection = Connection(sock, time.monotonic() + 1, outgoing=True,
-                                payload=b"0123456789")
+        connection = Connection(
+            sock, time.monotonic() + 1, outgoing=True, payload=b"0123456789"
+        )
         original = self.transport._finish
         finished = Mock()
         self.transport._finish = finished
@@ -83,8 +94,10 @@ class TransportTests(unittest.TestCase):
             finished.assert_not_called()
             self.transport._write(connection)
             finished.assert_called_once_with(connection, True)
-            self.assertEqual([call.args[0] for call in sock.send.call_args_list],
-                             [b"0123456789", b"3456789", b"56789"])
+            self.assertEqual(
+                [call.args[0] for call in sock.send.call_args_list],
+                [b"0123456789", b"3456789", b"56789"],
+            )
         finally:
             self.transport._finish = original
 
