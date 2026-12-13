@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-output-demo/
-output-random/
+.ruff_cache/
+/output/
+/output-demo/
+/output-random/
