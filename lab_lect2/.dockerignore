@@ -2,7 +2,13 @@ __pycache__/
 *.py[cod]
 .client-data-*/
 .pytest_cache/
+.ruff_cache/
 tests/
 data/
 *.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 *.log
+reports/
+tmp/
+.github/modernize/

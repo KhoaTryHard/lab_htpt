@@ -3,7 +3,13 @@ from __future__ import annotations
 
 import unittest
 
-from dht_lab.chord import NodeRef, build_finger_table, hash_id, in_open_closed, successor_for
+from dht_lab.chord import (
+    NodeRef,
+    build_finger_table,
+    hash_id,
+    in_open_closed,
+    successor_for,
+)
 
 
 class ChordMathTests(unittest.TestCase):
@@ -33,7 +39,7 @@ class ChordMathTests(unittest.TestCase):
         self.assertEqual(fingers[3]["node"]["name"], "n12")
 
     def test_hash_is_stable(self) -> None:
-        self.assertEqual(hash_id("node:alpha", 32), hash_id("node:alpha", 32))
+        self.assertEqual(hash_id("node:alpha", 32), 3767103060)
         self.assertNotEqual(hash_id("node:alpha", 32), hash_id("node:beta", 32))
 
 

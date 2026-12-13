@@ -1,15 +1,10 @@
-# Cung cap client ket noi seed node de goi RPC DHT.
-"""External client helpers for the Mini-DHT.
-
-The client is deliberately not a Chord participant. It has no listening
-socket, storage database, predecessor or successor state; it sends RPCs to
-one of the configured seed endpoints and lets the node perform the lookup.
-"""
+"""Client ngoai vong Chord, gui RPC qua node seed de tra cuu va truyen tin."""
 
 from __future__ import annotations
 
 import asyncio
 import contextlib
+import math
 import time
 import uuid
 from typing import Any, Iterable
@@ -20,7 +15,7 @@ from .protocol import read_message, write_message
 
 
 def endpoint_ref(value: str, default_port: int = 7000) -> NodeRef:
-    """Parse ``host:port`` or ``name@host:port`` into a seed endpoint."""
+    """Phan tich host:port hoac name@host:port thanh endpoint cua node seed."""
 
     value = value.strip()
     if not value:
@@ -43,15 +38,16 @@ def endpoint_ref(value: str, default_port: int = 7000) -> NodeRef:
 def parse_endpoints(value: str | None, default_port: int = 7000) -> list[NodeRef]:
     if not value:
         return []
-    return [endpoint_ref(item, default_port) for item in value.split(",") if item.strip()]
+    return [
+        endpoint_ref(item, default_port) for item in value.split(",") if item.strip()
+    ]
 
 
 class DhtClient:
-    """A seed-based client that never joins the Chord ring."""
+    """Client truy cap DHT qua seed, khong tham gia dinh tuyen trong vong."""
 
-    def __init__(self, seeds: Iterable[NodeRef], bits: int = 32) -> None:
+    def __init__(self, seeds: Iterable[NodeRef]) -> None:
         self.seeds = list(seeds)
-        self.bits = bits
         if not self.seeds:
             raise ValueError("at least one seed is required")
         self._started = False
@@ -66,12 +62,14 @@ class DhtClient:
             if remaining <= 0:
                 break
             try:
-                await self.rpc(seed, {"op": "PING"}, timeout=remaining)
+                await self.rpc(seed, {"op": "PING"}, timeout=min(0.5, remaining))
                 self._started = True
                 return
             except Exception as exc:
                 last_error = exc
-        raise RemoteError("NO_BOOTSTRAP", f"none of the seed endpoints responded: {last_error}")
+        raise RemoteError(
+            "NO_BOOTSTRAP", f"none of the seed endpoints responded: {last_error}"
+        )
 
     async def stop(self) -> None:
         self._started = False
@@ -83,11 +81,13 @@ class DhtClient:
         request["request_id"] = request.get("request_id") or uuid.uuid4().hex
         deadline = time.monotonic() + timeout
         reader, writer = await asyncio.wait_for(
-            asyncio.open_connection(ref.host, ref.port), timeout=max(0.001, deadline - time.monotonic())
+            asyncio.open_connection(ref.host, ref.port),
+            timeout=min(REQUEST_TIMEOUT, max(0.001, deadline - time.monotonic())),
         )
         try:
             await asyncio.wait_for(
-                write_message(writer, request), timeout=max(0.001, deadline - time.monotonic())
+                write_message(writer, request),
+                timeout=max(0.001, deadline - time.monotonic()),
             )
             response = await asyncio.wait_for(
                 read_message(reader), timeout=max(0.001, deadline - time.monotonic())
@@ -103,10 +103,18 @@ class DhtClient:
                 str(details.get("message", "unknown error")),
             )
         if response.get("request_id") != request["request_id"]:
-            raise RemoteError("PROTOCOL_ERROR", "response request_id does not match request")
+            raise RemoteError(
+                "PROTOCOL_ERROR", "response request_id does not match request"
+            )
+        response["rpc_count"] = 1 + int(response.get("_rpc_count", 0))
         return response
 
-    async def _call_seeds(self, request: dict[str, Any], deadline: float = REQUEST_TIMEOUT) -> dict[str, Any]:
+    async def _call_seeds(
+        self,
+        request: dict[str, Any],
+        deadline: float = REQUEST_TIMEOUT,
+        response_timeout: float = REQUEST_TIMEOUT,
+    ) -> dict[str, Any]:
         end = time.monotonic() + deadline
         last_error: Exception | None = None
         for seed in self.seeds:
@@ -114,10 +122,24 @@ class DhtClient:
             if remaining <= 0:
                 break
             try:
-                return await self.rpc(seed, request, timeout=min(REQUEST_TIMEOUT, remaining))
+                return await self.rpc(
+                    seed, request, timeout=min(response_timeout, remaining)
+                )
             except (OSError, asyncio.TimeoutError, RemoteError) as exc:
+                if isinstance(exc, RemoteError) and exc.code in {
+                    "BAD_REQUEST",
+                    "MESSAGE_CONFLICT",
+                    "RECIPIENT_MISMATCH",
+                    "RECORD_CONFLICT",
+                    "NOT_FOUND",
+                }:
+                    raise
                 last_error = exc
-        raise RemoteError("REQUEST_FAILED", str(last_error or "request deadline exceeded"))
+        if isinstance(last_error, RemoteError):
+            raise last_error
+        raise RemoteError(
+            "REQUEST_FAILED", str(last_error or "request deadline exceeded")
+        )
 
     async def lookup(self, name: str) -> dict[str, Any]:
         return await self._call_seeds({"op": "RESOLVE", "name": name})
@@ -142,6 +164,8 @@ class DhtClient:
         message_id: str | None = None,
         deadline: float = 30.0,
     ) -> dict[str, Any]:
+        if not math.isfinite(deadline) or deadline <= 0:
+            raise ValueError("deadline must be finite and positive")
         message_id = message_id or uuid.uuid4().hex
         end = time.monotonic() + deadline
         last_error: Exception | None = None
@@ -158,11 +182,21 @@ class DhtClient:
                 "deadline": remaining,
             }
             try:
-                response = await self._call_seeds(request, deadline=remaining)
+                response = await self._call_seeds(
+                    request,
+                    deadline=remaining,
+                    response_timeout=remaining,
+                )
                 response.setdefault("message_id", message_id)
                 response["client_attempts"] = attempts
                 return response
             except (OSError, asyncio.TimeoutError, RemoteError) as exc:
+                if isinstance(exc, RemoteError) and exc.code in {
+                    "BAD_REQUEST",
+                    "MESSAGE_CONFLICT",
+                    "RECIPIENT_MISMATCH",
+                }:
+                    raise
                 last_error = exc
                 remaining = end - time.monotonic()
                 if remaining <= 0:
@@ -178,22 +212,3 @@ class DhtClient:
 
     async def messages(self) -> dict[str, Any]:
         return await self._call_seeds({"op": "LIST_MESSAGES"})
-
-
-async def run_client(operation: str, seeds: Iterable[NodeRef], **kwargs: Any) -> dict[str, Any]:
-    client = DhtClient(seeds)
-    await client.start()
-    try:
-        if operation == "lookup":
-            return await client.lookup(kwargs["name"])
-        if operation == "register":
-            return await client.register(**kwargs)
-        if operation == "send":
-            return await client.send(**kwargs)
-        if operation == "status":
-            return await client.status()
-        if operation == "messages":
-            return await client.messages()
-        raise ValueError(f"unsupported client operation {operation!r}")
-    finally:
-        await client.stop()
