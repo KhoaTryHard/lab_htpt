@@ -1,0 +1,196 @@
+   0.000s [P2] READY: TCP listener ('127.0.0.1', 55001)
+   0.000s [P1] READY: TCP listener ('127.0.0.1', 55000)
+   0.000s [P4] READY: TCP listener ('127.0.0.1', 55003)
+   0.000s [P3] READY: TCP listener ('127.0.0.1', 55002)
+   0.000s [P5] READY: TCP listener ('127.0.0.1', 55004)
+   0.000s [P1] ELECTION_START: bootstrap | round=P1:1 ids=[1]
+   0.000s [P1] SEND: ELECTION -> P2 | round=P1:1 ids=[1]
+   0.000s [P2] RECV: ELECTION <- P1 | round=P1:1 ids=[1]
+   0.000s [P2] SEND: ELECTION -> P3 | round=P1:1 ids=[1, 2]
+   0.000s [P3] RECV: ELECTION <- P2 | round=P1:1 ids=[1, 2]
+   0.000s [P3] SEND: ELECTION -> P4 | round=P1:1 ids=[1, 2, 3]
+   0.000s [P4] RECV: ELECTION <- P3 | round=P1:1 ids=[1, 2, 3]
+   0.000s [P5] RECV: ELECTION <- P4 | round=P1:1 ids=[1, 2, 3, 4]
+   0.000s [P4] SEND: ELECTION -> P5 | round=P1:1 ids=[1, 2, 3, 4]
+   0.000s [P5] SEND: ELECTION -> P1 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.000s [P1] RECV: ELECTION <- P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P1] LEADER_ACCEPTED: Leader is P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P1] ELECTION_COLLECTED: Collected [1, 2, 3, 4, 5]; winner P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P2] RECV: COORDINATOR <- P1 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P1] SEND: COORDINATOR -> P2 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P2] LEADER_ACCEPTED: Leader is P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P3] RECV: COORDINATOR <- P2 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P2] SEND: COORDINATOR -> P3 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P3] LEADER_ACCEPTED: Leader is P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P3] SEND: COORDINATOR -> P4 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P4] RECV: COORDINATOR <- P3 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P4] LEADER_ACCEPTED: Leader is P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P4] SEND: COORDINATOR -> P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P5] RECV: COORDINATOR <- P4 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P5] LEADER_ACCEPTED: Leader is P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P5] HEARTBEAT_SEND: HEARTBEAT -> P4
+   0.016s [P4] RECV: HEARTBEAT <- P5
+   0.016s [P5] HEARTBEAT_SEND: HEARTBEAT -> P1
+   0.016s [P1] RECV: HEARTBEAT <- P5
+   0.016s [P5] HEARTBEAT_SEND: HEARTBEAT -> P2
+   0.016s [P2] RECV: HEARTBEAT <- P5
+   0.016s [P3] RECV: HEARTBEAT <- P5
+   0.016s [P5] HEARTBEAT_SEND: HEARTBEAT -> P3
+   0.016s [P5] SEND: COORDINATOR -> P1 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P1] RECV: COORDINATOR <- P5 | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [P1] ROUND_COMPLETE: COORDINATOR returned to origin | round=P1:1 ids=[1, 2, 3, 4, 5]
+   0.016s [SYSTEM] BOOTSTRAP_COMPLETE: All nodes agree on P5; initial circuits drained
+   0.047s [P5] STOPPED: Thread exited; all sockets closed
+   0.047s [SYSTEM] CRASH: Active leader P5 terminated; no peer notification
+   2.016s [P3] FAILURE_TIMEOUT: No heartbeat from P5
+   2.016s [P1] FAILURE_TIMEOUT: No heartbeat from P5
+   2.016s [P1] ELECTION_START: heartbeat-timeout | round=P1:2 ids=[1]
+   2.016s [P3] ELECTION_START: heartbeat-timeout | round=P3:1 ids=[3]
+   2.016s [P2] FAILURE_TIMEOUT: No heartbeat from P5
+   2.016s [P2] ELECTION_START: heartbeat-timeout | round=P2:1 ids=[2]
+   2.016s [P4] FAILURE_TIMEOUT: No heartbeat from P5
+   2.016s [P2] SEND: ELECTION -> P3 | round=P2:1 ids=[2]
+   2.016s [P3] SEND: ELECTION -> P4 | round=P3:1 ids=[3]
+   2.016s [P4] ELECTION_START: heartbeat-timeout | round=P4:1 ids=[4]
+   2.016s [P1] SEND: ELECTION -> P2 | round=P1:2 ids=[1]
+   2.016s [P2] RECV: ELECTION <- P1 | round=P1:2 ids=[1]
+   2.016s [P3] RECV: ELECTION <- P2 | round=P2:1 ids=[2]
+   2.016s [P4] RECV: ELECTION <- P3 | round=P3:1 ids=[3]
+   2.016s [P2] SEND: ELECTION -> P3 | round=P1:2 ids=[1, 2]
+   2.016s [P3] SEND: ELECTION -> P4 | round=P2:1 ids=[2, 3]
+   2.016s [P4] RECV: ELECTION <- P3 | round=P2:1 ids=[2, 3]
+   2.016s [P3] RECV: ELECTION <- P2 | round=P1:2 ids=[1, 2]
+   2.016s [P3] SEND: ELECTION -> P4 | round=P1:2 ids=[1, 2, 3]
+   2.016s [P4] RECV: ELECTION <- P3 | round=P1:2 ids=[1, 2, 3]
+   2.422s [P4] SEND_FAILED: ELECTION -> P5 (socket deadline expired) | round=P4:1 ids=[4]
+   2.422s [P4] BYPASS: Skip P5; try next ring member | round=P4:1
+   2.422s [P4] SEND_FAILED: ELECTION -> P5 (socket deadline expired) | round=P3:1 ids=[3, 4]
+   2.422s [P4] BYPASS: Skip P5; try next ring member | round=P3:1
+   2.422s [P4] SEND_FAILED: ELECTION -> P5 (socket deadline expired) | round=P2:1 ids=[2, 3, 4]
+   2.422s [P4] BYPASS: Skip P5; try next ring member | round=P2:1
+   2.422s [P4] SEND_FAILED: ELECTION -> P5 (socket deadline expired) | round=P1:2 ids=[1, 2, 3, 4]
+   2.422s [P4] BYPASS: Skip P5; try next ring member | round=P1:2
+   2.422s [P4] SEND: ELECTION -> P1 | round=P3:1 ids=[3, 4]
+   2.422s [P1] RECV: ELECTION <- P4 | round=P3:1 ids=[3, 4]
+   2.422s [P4] SEND: ELECTION -> P1 | round=P4:1 ids=[4]
+   2.422s [P4] SEND: ELECTION -> P1 | round=P2:1 ids=[2, 3, 4]
+   2.422s [P4] SEND: ELECTION -> P1 | round=P1:2 ids=[1, 2, 3, 4]
+   2.422s [P1] RECV: ELECTION <- P4 | round=P2:1 ids=[2, 3, 4]
+   2.422s [P1] RECV: ELECTION <- P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.422s [P1] LEADER_ACCEPTED: Leader is P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.422s [P1] ELECTION_COLLECTED: Collected [1, 2, 3, 4]; winner P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.422s [P1] RECV: ELECTION <- P4 | round=P4:1 ids=[4]
+   2.437s [P2] RECV: ELECTION <- P1 | round=P3:1 ids=[3, 4, 1]
+   2.437s [P1] SEND: ELECTION -> P2 | round=P3:1 ids=[3, 4, 1]
+   2.437s [P1] SEND: ELECTION -> P2 | round=P4:1 ids=[4, 1]
+   2.437s [P1] SEND: ELECTION -> P2 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P2] RECV: ELECTION <- P1 | round=P4:1 ids=[4, 1]
+   2.437s [P1] SEND: COORDINATOR -> P2 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P2] RECV: ELECTION <- P1 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P2] LEADER_ACCEPTED: Leader is P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P2] ELECTION_COLLECTED: Collected [2, 3, 4, 1]; winner P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P2] SEND: ELECTION -> P3 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P3] RECV: ELECTION <- P2 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P3] LEADER_ACCEPTED: Leader is P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P3] ELECTION_COLLECTED: Collected [3, 4, 1, 2]; winner P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P2] RECV: COORDINATOR <- P1 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P2] LEADER_ACCEPTED: Leader is P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P3] SEND: COORDINATOR -> P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P2] SEND: COORDINATOR -> P3 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P4] RECV: COORDINATOR <- P3 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P2] SEND: ELECTION -> P3 | round=P4:1 ids=[4, 1, 2]
+   2.437s [P3] RECV: COORDINATOR <- P2 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P4] LEADER_ACCEPTED: Leader is P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.437s [P3] LEADER_ACCEPTED: Leader is P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P2] SEND: COORDINATOR -> P3 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P3] RECV: ELECTION <- P2 | round=P4:1 ids=[4, 1, 2]
+   2.437s [P3] SEND: COORDINATOR -> P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P3] RECV: COORDINATOR <- P2 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P2] RECV: HEARTBEAT <- P4
+   2.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P2
+   2.437s [P3] LEADER_ACCEPTED: Leader is P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P3
+   2.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P1
+   2.437s [P1] RECV: HEARTBEAT <- P4
+   2.437s [P4] RECV: COORDINATOR <- P3 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P4] LEADER_ACCEPTED: Leader is P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.437s [P3] SEND: ELECTION -> P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.437s [P3] SEND: COORDINATOR -> P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P3] RECV: HEARTBEAT <- P4
+   2.437s [P4] RECV: ELECTION <- P3 | round=P4:1 ids=[4, 1, 2, 3]
+   2.437s [P4] LEADER_ACCEPTED: Leader is P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.437s [P4] ELECTION_COLLECTED: Collected [4, 1, 2, 3]; winner P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.437s [P4] RECV: COORDINATOR <- P3 | round=P1:2 ids=[1, 2, 3, 4]
+   2.437s [P4] LEADER_ACCEPTED: Leader is P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.859s [P4] SEND_FAILED: COORDINATOR -> P5 (socket deadline expired) | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P4] BYPASS: Skip P5; try next ring member | round=P3:1
+   2.859s [P4] HEARTBEAT_FAILED: HEARTBEAT -> P5
+   2.859s [P4] SEND_FAILED: COORDINATOR -> P5 (socket deadline expired) | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P4] BYPASS: Skip P5; try next ring member | round=P2:1
+   2.859s [P4] SEND_FAILED: COORDINATOR -> P5 (socket deadline expired) | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P4] BYPASS: Skip P5; try next ring member | round=P4:1
+   2.859s [P4] SEND_FAILED: COORDINATOR -> P5 (socket deadline expired) | round=P1:2 ids=[1, 2, 3, 4]
+   2.859s [P4] BYPASS: Skip P5; try next ring member | round=P1:2
+   2.859s [P4] SEND: COORDINATOR -> P1 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P1] RECV: COORDINATOR <- P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P4] SEND: COORDINATOR -> P1 | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P1] LEADER_ACCEPTED: Leader is P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P4] SEND: COORDINATOR -> P1 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P4] SEND: COORDINATOR -> P1 | round=P1:2 ids=[1, 2, 3, 4]
+   2.859s [P1] RECV: COORDINATOR <- P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P1] LEADER_ACCEPTED: Leader is P4 | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P1] SEND: COORDINATOR -> P2 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P2] RECV: COORDINATOR <- P1 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P2] LEADER_ACCEPTED: Leader is P4 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P1] RECV: COORDINATOR <- P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P1] LEADER_ACCEPTED: Leader is P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P2] SEND: COORDINATOR -> P3 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P1] RECV: COORDINATOR <- P4 | round=P1:2 ids=[1, 2, 3, 4]
+   2.859s [P3] RECV: COORDINATOR <- P2 | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P3] ROUND_COMPLETE: COORDINATOR returned to origin | round=P3:1 ids=[3, 4, 1, 2]
+   2.859s [P1] ROUND_COMPLETE: COORDINATOR returned to origin | round=P1:2 ids=[1, 2, 3, 4]
+   2.859s [P2] RECV: COORDINATOR <- P1 | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P1] SEND: COORDINATOR -> P2 | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P2] ROUND_COMPLETE: COORDINATOR returned to origin | round=P2:1 ids=[2, 3, 4, 1]
+   2.859s [P1] SEND: COORDINATOR -> P2 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P2] RECV: COORDINATOR <- P1 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P2] LEADER_ACCEPTED: Leader is P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P2] SEND: COORDINATOR -> P3 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P3] RECV: COORDINATOR <- P2 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P3] LEADER_ACCEPTED: Leader is P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P3] SEND: COORDINATOR -> P4 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P4] RECV: COORDINATOR <- P3 | round=P4:1 ids=[4, 1, 2, 3]
+   2.859s [P4] ROUND_COMPLETE: COORDINATOR returned to origin | round=P4:1 ids=[4, 1, 2, 3]
+   2.953s [P4] HEARTBEAT_SEND: HEARTBEAT -> P2
+   2.953s [P2] RECV: HEARTBEAT <- P4
+   2.953s [P3] RECV: HEARTBEAT <- P4
+   2.953s [P4] HEARTBEAT_SEND: HEARTBEAT -> P3
+   2.953s [P1] RECV: HEARTBEAT <- P4
+   2.953s [P4] HEARTBEAT_SEND: HEARTBEAT -> P1
+   3.375s [P4] HEARTBEAT_FAILED: HEARTBEAT -> P5
+   3.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P1
+   3.437s [P1] RECV: HEARTBEAT <- P4
+   3.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P3
+   3.437s [P3] RECV: HEARTBEAT <- P4
+   3.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P2
+   3.437s [P2] RECV: HEARTBEAT <- P4
+   3.844s [P4] HEARTBEAT_FAILED: HEARTBEAT -> P5
+   3.937s [P4] HEARTBEAT_SEND: HEARTBEAT -> P1
+   3.937s [P1] RECV: HEARTBEAT <- P4
+   3.937s [P4] HEARTBEAT_SEND: HEARTBEAT -> P3
+   3.937s [P3] RECV: HEARTBEAT <- P4
+   3.937s [P2] RECV: HEARTBEAT <- P4
+   3.937s [P4] HEARTBEAT_SEND: HEARTBEAT -> P2
+   4.344s [P4] HEARTBEAT_FAILED: HEARTBEAT -> P5
+   4.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P1
+   4.437s [P1] RECV: HEARTBEAT <- P4
+   4.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P3
+   4.437s [P3] RECV: HEARTBEAT <- P4
+   4.437s [P2] RECV: HEARTBEAT <- P4
+   4.437s [P4] HEARTBEAT_SEND: HEARTBEAT -> P2
+   4.844s [P4] HEARTBEAT_FAILED: HEARTBEAT -> P5
+   4.875s [SYSTEM] PASS: P4 stable for 2.0s; leaders={1: 4, 2: 4, 3: 4, 4: 4}
+   4.875s [P3] STOPPED: Thread exited; all sockets closed
+   4.875s [P1] STOPPED: Thread exited; all sockets closed
+   4.875s [P2] STOPPED: Thread exited; all sockets closed
+   4.875s [P4] STOPPED: Thread exited; all sockets closed

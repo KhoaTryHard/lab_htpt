@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 tmp/
 
+# Trace mau can ban giao, cac log chay thu van duoc bo qua.
+!/output/trace.log
+

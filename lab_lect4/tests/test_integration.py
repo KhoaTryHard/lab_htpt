@@ -1,17 +1,26 @@
+# Kiem thu phoi hop Node, Cluster va Trace trong package leader_election.
+# Chay socket that de xac nhan P5 dung, timeout tu dong va bau lai P4.
+# Kiem tra nhieu initiator, watchdog, cong ban va don thread khi ngat.
+# Duoc unittest discover hoac tools/verify.py nap de chay kiem thu.
+
 import socket
-from pathlib import Path
 import tempfile
 import threading
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from leader_election.node import Config, Node
-from leader_election.runner import Cluster, run_demo
+from leader_election.runner import Cluster, build_addresses, run_demo
 from leader_election.trace import Trace, election_counts
 
-FAST = Config(heartbeat_interval=0.05, failure_timeout=0.25,
-              socket_timeout=0.1, election_timeout=2)
+FAST = Config(
+    heartbeat_interval=0.05,
+    failure_timeout=0.25,
+    socket_timeout=0.1,
+    election_timeout=2,
+)
 
 
 def free_addresses():
@@ -28,6 +37,22 @@ def free_addresses():
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_address_range_includes_both_valid_boundaries(self):
+        for base_port in (1024, 55000, 65531):
+            with self.subTest(base_port=base_port):
+                self.assertEqual(
+                    build_addresses(base_port),
+                    {
+                        node_id: ("127.0.0.1", base_port + node_id - 1)
+                        for node_id in range(1, 6)
+                    },
+                )
+
+    def test_address_range_rejects_reserved_or_overflowing_ports(self):
+        for base_port in (0, 1023, 65532, 65535):
+            with self.subTest(base_port=base_port), self.assertRaises(ValueError):
+                build_addresses(base_port)
+
     def setUp(self):
         self.trace = Trace(console=False)
         self.cluster = None
@@ -38,7 +63,9 @@ class IntegrationTests(unittest.TestCase):
         self.trace.close()
 
     def start_cluster(self, config=FAST, node_class=Node, addresses=None):
-        self.cluster = Cluster(addresses or free_addresses(), self.trace, config, node_class)
+        self.cluster = Cluster(
+            addresses or free_addresses(), self.trace, config, node_class
+        )
         self.cluster.start()
         return self.cluster.wait_bootstrap()
 
@@ -55,19 +82,47 @@ class IntegrationTests(unittest.TestCase):
             with self.subTest(iteration=iteration):
                 trace = Trace(console=False)
                 try:
-                    result = run_demo(addresses, trace, FAST, stability_window=0.25, failover_timeout=5)
+                    result = run_demo(
+                        addresses,
+                        trace,
+                        FAST,
+                        stability_window=0.25,
+                        failover_timeout=5,
+                    )
                     self.assertTrue(result.passed, result.reason)
                     self.assertEqual(result.leaders, {1: 4, 2: 4, 3: 4, 4: 4})
                     records = trace.snapshot()
-                    stopped = next(i for i, r in enumerate(records) if r["node"] == 5 and r["event"] == "STOPPED")
-                    crashed = next(i for i, r in enumerate(records) if r["event"] == "CRASH")
+                    stopped = next(
+                        i
+                        for i, r in enumerate(records)
+                        if r["node"] == 5 and r["event"] == "STOPPED"
+                    )
+                    crashed = next(
+                        i for i, r in enumerate(records) if r["event"] == "CRASH"
+                    )
                     self.assertLess(stopped, crashed)
-                    self.assertFalse(any(r["node"] == 5 for r in records[crashed + 1:]))
-                    self.assertTrue(any(r["event"] == "FAILURE_TIMEOUT" for r in records[crashed + 1:]))
-                    self.assertTrue(any(r["node"] == 4 and r["event"] == "BYPASS" and
-                                        r["destination"] == 5 for r in records))
+                    self.assertFalse(
+                        any(r["node"] == 5 for r in records[crashed + 1 :])
+                    )
+                    self.assertTrue(
+                        any(
+                            r["event"] == "FAILURE_TIMEOUT"
+                            for r in records[crashed + 1 :]
+                        )
+                    )
+                    self.assertTrue(
+                        any(
+                            r["node"] == 4
+                            and r["event"] == "BYPASS"
+                            and r["destination"] == 5
+                            for r in records
+                        )
+                    )
                     for record in records:
-                        if record["event"] == "ROUND_COMPLETE" and record["leader_id"] == 4:
+                        if (
+                            record["event"] == "ROUND_COMPLETE"
+                            and record["leader_id"] == 4
+                        ):
                             self.assertEqual(set(record["participants"]), {1, 2, 3, 4})
                             key = f"P{record['election_id'][0]}:{record['election_id'][1]}"
                             self.assertEqual(election_counts(records)[key], 8)
@@ -86,14 +141,22 @@ class IntegrationTests(unittest.TestCase):
         self.start_cluster(node_class=ConcurrentNode)
         self.cluster.crash(5)
         states = self.cluster.wait_for(
-            lambda views: all(views[node]["leader_id"] == 4 and not views[node]["active_rounds"]
-                              and any(round_id != (1, 1) for round_id in views[node]["completed"])
-                              for node in range(1, 5)), 6, "Concurrent rounds did not all finish")
+            lambda views: all(
+                views[node]["leader_id"] == 4
+                and not views[node]["active_rounds"]
+                and any(round_id != (1, 1) for round_id in views[node]["completed"])
+                for node in range(1, 5)
+            ),
+            6,
+            "Concurrent rounds did not all finish",
+        )
         self.assertFalse(self.cluster.nodes[5].is_alive())
         for node in range(1, 5):
             self.assertEqual(states[node]["timeouts"], 1)
         records = self.trace.snapshot()
-        rounds = [r for r in records if r["event"] == "ROUND_COMPLETE" and r["leader_id"] == 4]
+        rounds = [
+            r for r in records if r["event"] == "ROUND_COMPLETE" and r["leader_id"] == 4
+        ]
         self.assertEqual({r["node"] for r in rounds}, {1, 2, 3, 4})
         self.assertEqual(len(rounds), 4)
         counts = election_counts(records)
@@ -108,8 +171,12 @@ class IntegrationTests(unittest.TestCase):
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
             states = self.cluster.snapshots()
-            self.assertTrue(all(state["running"] and not state["error"]
-                                and state["leader_id"] == 5 for state in states.values()))
+            self.assertTrue(
+                all(
+                    state["running"] and not state["error"] and state["leader_id"] == 5
+                    for state in states.values()
+                )
+            )
             time.sleep(0.05)
         records = self.trace.snapshot()
         self.assertEqual(len([r for r in records if r["event"] == "ELECTION_START"]), 1)
@@ -124,10 +191,28 @@ class IntegrationTests(unittest.TestCase):
             sock.sendall(b"X" * 9000)
         deadline = time.monotonic() + 2
         while time.monotonic() < deadline:
-            if len([r for r in self.trace.snapshot() if r["node"] == 2 and r["event"] == "INVALID"]) >= 2:
+            if (
+                len(
+                    [
+                        r
+                        for r in self.trace.snapshot()
+                        if r["node"] == 2 and r["event"] == "INVALID"
+                    ]
+                )
+                >= 2
+            ):
                 break
             time.sleep(0.02)
-        self.assertEqual(len([r for r in self.trace.snapshot() if r["node"] == 2 and r["event"] == "INVALID"]), 2)
+        self.assertEqual(
+            len(
+                [
+                    r
+                    for r in self.trace.snapshot()
+                    if r["node"] == 2 and r["event"] == "INVALID"
+                ]
+            ),
+            2,
+        )
         self.assertTrue(self.cluster.nodes[2].is_alive())
         self.assertEqual(self.cluster.nodes[2].snapshot()["leader_id"], 5)
 
@@ -139,7 +224,9 @@ class IntegrationTests(unittest.TestCase):
             self.cluster = Cluster(addresses, self.trace, FAST)
             with self.assertRaisesRegex(RuntimeError, "P3"):
                 self.cluster.start()
-            self.assertTrue(all(not node.is_alive() for node in self.cluster.nodes.values()))
+            self.assertTrue(
+                all(not node.is_alive() for node in self.cluster.nodes.values())
+            )
 
     def test_election_watchdog_retries_with_new_round_id(self):
         class DropFirstElection(Node):
@@ -149,13 +236,24 @@ class IntegrationTests(unittest.TestCase):
                 super()._forward(message)
 
         retry_config = Config(0.05, 0.25, 0.1, 0.5)
-        self.cluster = Cluster(free_addresses(), self.trace, retry_config, DropFirstElection)
+        self.cluster = Cluster(
+            free_addresses(), self.trace, retry_config, DropFirstElection
+        )
         self.cluster.start()
-        states = self.cluster.wait_for(lambda views: all(v["leader_id"] == 5 and not v["active_rounds"]
-                                                        for v in views.values()), 4, "Retry election failed")
+        states = self.cluster.wait_for(
+            lambda views: all(
+                v["leader_id"] == 5 and not v["active_rounds"] for v in views.values()
+            ),
+            4,
+            "Retry election failed",
+        )
         self.assertIn((1, 2), states[1]["completed"])
-        self.assertTrue(any(r["event"] == "ELECTION_TIMEOUT" and r["election_id"] == (1, 1)
-                            for r in self.trace.snapshot()))
+        self.assertTrue(
+            any(
+                r["event"] == "ELECTION_TIMEOUT" and r["election_id"] == (1, 1)
+                for r in self.trace.snapshot()
+            )
+        )
 
     def test_keyboard_interrupt_cleans_up_threads_and_cli_returns_130(self):
         from leader_election.__main__ import main
@@ -163,7 +261,10 @@ class IntegrationTests(unittest.TestCase):
         before = {thread.ident for thread in threading.enumerate()}
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(Cluster, "wait_bootstrap", side_effect=KeyboardInterrupt):
-                self.assertEqual(main(["--quiet", "--base-port", "55300", "--log-dir", directory]), 130)
+                self.assertEqual(
+                    main(["--quiet", "--base-port", "55300", "--log-dir", directory]),
+                    130,
+                )
             text = (Path(directory) / "trace.log").read_text(encoding="utf-8")
             self.assertIn("INTERRUPTED", text)
             self.assertEqual(text.count("STOPPED:"), 5)

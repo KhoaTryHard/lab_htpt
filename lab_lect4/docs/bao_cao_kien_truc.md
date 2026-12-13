@@ -35,7 +35,7 @@ Ví dụ vòng do P2 khởi xướng đi P2-P3-P4-P1-P2, thu [2,3,4,1], chọn P
 ## 6. Kiểm thử và kết quả
 {{evidence}}
 
-Unittest kiểm tra tích lũy ID/max, origin và vòng đồng thời; TCP thật, bypass P5; frame phân mảnh/sai/quá dài và partial write; watchdog retry; 10 giây hoạt động khỏe không bầu lại; rollback khi cổng bận; ngắt chương trình đóng thread; chạy lại cùng cổng. Kiểm thử bốn initiator đồng bộ hóa tại thời điểm timeout và yêu cầu cả bốn vòng COORDINATOR hoàn tất, mỗi vòng chọn P4.
+Unittest kiểm tra tích lũy ID/max, origin và vòng đồng thời; biên dải cổng; TCP thật, bypass P5; frame phân mảnh/sai/quá dài và partial write; watchdog retry; 10 giây hoạt động khỏe không bầu lại; rollback khi cổng bận; ngắt chương trình đóng thread; chạy lại cùng cổng. Kiểm thử bốn initiator đồng bộ hóa tại thời điểm timeout và yêu cầu cả bốn vòng COORDINATOR hoàn tất, mỗi vòng chọn P4.
 
 PASS yêu cầu P5 đã dừng, có timeout tự động, P1-P4 còn chạy, đều nhận P4 và các vòng đang tham gia hoàn tất liên tục ít nhất hai giây, trong giới hạn 15 giây sau crash. Các kiểm thử so sánh sự kiện và quan hệ nhân quả thay vì một thứ tự dòng log cố định.
 

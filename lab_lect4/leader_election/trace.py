@@ -1,8 +1,13 @@
-from datetime import datetime, timezone
+# Ghi su kien nguyen dong an toan khi nhieu thread cung hoat dong.
+# Xuat console, trace.log va trace.jsonl; dem frame bau cu da nhan.
+# node.py va runner.py ghi su kien qua doi tuong Trace duoc truyen vao.
+# tools/build_report.py doc log va summary de tao bao cao hai trang.
+
 import json
-from pathlib import Path
 import threading
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
 
 class Trace:
@@ -23,9 +28,14 @@ class Trace:
     def emit(self, node: int | None, event: str, detail: str, **fields):
         with self.lock:
             elapsed = time.monotonic() - self.started
-            record = {"time_utc": datetime.now(timezone.utc).isoformat(),
-                      "elapsed": round(elapsed, 6), "node": node,
-                      "event": event, "detail": detail, **fields}
+            record = {
+                "time_utc": datetime.now(timezone.utc).isoformat(),
+                "elapsed": round(elapsed, 6),
+                "node": node,
+                "event": event,
+                "detail": detail,
+                **fields,
+            }
             self.records.append(record)
             label = "SYSTEM" if node is None else f"P{node}"
             line = f"{elapsed:8.3f}s [{label}] {event}: {detail}"
@@ -58,9 +68,11 @@ def election_counts(records: list[dict]) -> dict[str, int]:
     """Count actual received protocol frames, excluding heartbeat and failed sends."""
     counts = {}
     for record in records:
-        if record["event"] == "RECV" and record.get("message_type") in ("ELECTION", "COORDINATOR"):
+        if record["event"] == "RECV" and record.get("message_type") in (
+            "ELECTION",
+            "COORDINATOR",
+        ):
             origin, counter = record["election_id"]
             key = f"P{origin}:{counter}"
             counts[key] = counts.get(key, 0) + 1
     return counts
-
