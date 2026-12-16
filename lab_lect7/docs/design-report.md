@@ -144,16 +144,28 @@ python -m session_proxy_lab demo --scenario all
 python -m unittest discover -s tests -v
 ```
 
-Lệnh đầu chạy ba kịch bản phù hợp để trình bày trực tiếp: trace slide 38, MR có
-đối chứng và wait/recovery. all chạy đủ tám kịch bản. Chỉ in PASS sau các assertion
-trên RPC thật. Mỗi kịch bản có cụm riêng để không phụ thuộc dữ liệu lần chạy trước.
+Lệnh đầu chạy ba phần: trace RYW slide 38, MR có đối chứng và chờ đồng bộ tại S3.
+Output mở đầu bằng kiến trúc CLIENT -> PROXY -> S1/S2/S3 và ý nghĩa hai vector.
+Tiêu đề/mục tiêu xuất hiện trước khi mở cụm; chỉ báo sẵn sàng sau khi cả bốn node
+phản hồi PING. Bảy bước RYW giữ tiếng Anh để đối chiếu slide, phần giải thích dùng
+tiếng Việt không dấu. Mỗi phần có cụm mới và kết luận PASS/FAIL riêng.
+
+MR hiện V_write=(0,0,0) của reader để phân biệt lịch sử đọc với write của chính
+client. S3 trì hoãn propagation 500 ms khi read đã bị chặn; kiểm tra read chưa hoàn
+tất rồi mới REPLICATE qua TCP. Deadline là 3 giây; thời gian chờ đo bằng đồng hồ
+monotonic. Chế độ wait không có proxy fetch.
+
+Vector, value, nguồn fetch và thời gian in ra lấy từ bằng chứng RPC. Trace diễn giải
+được in sau khi kiểm chứng, còn JSONL từng node ghi sự kiện trong lúc thực thi.
+Cuối demo có bảng ba kết quả, thông báo đóng cụm và một đường dẫn bằng chứng.
+all vẫn chạy đủ tám kịch bản; --quiet chỉ trả JSON và mã thoát lỗi được giữ nguyên.
 
 | Kịch bản | Quan sát bắt buộc |
 |---|---|
 | slide38 | W1 tại S1; V_write=(1,0,0); S2 từ (0,0,0) fetch W1 rồi trả Alice |
 | monotonic-reads | S1 có v2, S2 có v1; none đọc v1, MR cập nhật S2 rồi đọc v2 |
 | combined | V_read=(1,0,0), V_write=(0,1,0); S3 phải đạt (1,1,0) |
-| wait-recovery | Quan sát request đang chờ khi S2 cũ; chỉ hoàn tất sau REPLICATE |
+| wait-recovery | S3 giữ (0,0,0) ít nhất 500 ms khi read chờ; chỉ hoàn tất sau REPLICATE |
 | timeout | Hết hạn tại S2 chưa đồng bộ; session vector giữ nguyên |
 | alternate-source | S1 dừng; S3 cung cấp W1 cho S2 |
 | session-isolation | Hai session có lịch sử riêng; write cũ đến muộn không ghi đè write mới |
@@ -165,12 +177,9 @@ CLI. Kết quả thực chạy được ghi trong docs/verification.json, kèm S
 và tests để nhận diện phiên bản kiểm chứng. Trace minh họa nằm trong tài liệu
 sample-traces.md; log đầy đủ lưu dưới runs/ của từng lần chạy.
 
-Kết quả kiểm chứng ngày 16/12/2026 trên Python 3.12.10: **51/51 kiểm thử pass**,
-**8/8 demo pass**, cả tám cụm đều cleanup thành công. Ruff check, Ruff format
---check và kiểm tra cú pháp đều đạt. Đã chủ động gây lỗi assertion để xác nhận demo
-trả FAIL và đóng cụm; mô phỏng KeyboardInterrupt trả mã 130, bốn node ghi stopped
-và mọi cổng đã đóng. Thời gian bộ test lần ghi nhận là 33,219 giây; con số này phụ
-thuộc máy, không phải tiêu chí đúng/sai của thuật toán.
+Kết quả: **56/56 test và 8/8 demo đạt**, gồm kiểm tra output khớp response, header
+trước startup, S3 chờ thực tế, JSON và lỗi không báo PASS. Chi tiết, hash source
+và kết quả lint/cú pháp lưu trong docs/verification.json.
 
 ## 7. Vòng đời, đóng gói và giới hạn
 
@@ -185,10 +194,7 @@ PDF và công cụ tạo lại. Không chứa cache, log cũ, dependency cục b
 slide. SHA256SUMS.json trong ZIP cho phép kiểm tra toàn vẹn. Bản giải nén được
 chạy lại demo và test trong một thư mục độc lập trước khi bàn giao.
 
-Giả định: một proxy duy nhất, membership S1/S2/S3 cố định, peer tin cậy, dữ liệu
-trong RAM, mạng có thể chậm hoặc node ngừng phục vụ. Proxy không cung cấp durable
-recovery, authentication, delete, garbage collection hoặc cơ chế chống split-brain.
-Restart bắt đầu dữ liệu mới; để chạy lại cần tạo cả cụm mới. Logical version phụ
-thuộc một proxy còn sống; không dùng nhiều proxy hoặc restart riêng proxy vào
-cụm cũ. Đây là simulator cho session consistency, không phải hệ cơ sở dữ liệu
-sẵn sàng vận hành thực tế.
+Giả định: một proxy duy nhất, ba replica cố định, peer tin cậy, dữ liệu trong RAM.
+Mạng có thể chậm hoặc node ngừng phục vụ. Restart bắt đầu dữ liệu mới nên phải
+tạo lại cả cụm; không có durable recovery hay nhiều proxy. Đây là simulator cho
+session consistency trong phạm vi đề thực hành.

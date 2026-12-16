@@ -6,8 +6,10 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
+from .config import NODES
 from .harness import Cluster, require
 from .model import dominates, vector
+from .presentation import PARTS, trace_lines
 
 
 def setup(cluster: Cluster, name: str = "client", mode: str = "both") -> dict:
@@ -72,20 +74,10 @@ def slide38(cluster: Cluster) -> dict:
         any(f["source"] == "S1" and f["ids"] == [["S1", 1]] for f in reply["fetched"]),
         "Missing actual write-set fetch from S1",
     )
-    trace = [
-        "[CLIENT] Write W1 (Profile Name = 'Alice') -> Sent to Server S1",
-        f"[S1] Write ACK | Client V_write updated to {tuple(ack['V_write'])}",
-        f"[SYSTEM] Routing Client Read R1 to Server S2... S2 Clock = {tuple(stale['vector'])}",
-        "[PROXY] Validation Failed! S2 does not dominate Client V_write (1, 0, 0)",
-        "[PROXY] Fetching missing Write Set W1 from S1 -> Applying to S2...",
-        f"[S2] State Updated to {tuple(reply['vector'])} | Read R1 Executed -> Returns {reply['record']['value']!r}",
-        "[CLIENT] Read-Your-Writes Guarantee Preserved!",
-    ]
     return {
         "write": ack,
         "stale_vector": stale["vector"],
         "read": reply,
-        "console_trace": trace,
     }
 
 
@@ -105,16 +97,15 @@ def monotonic_reads(cluster: Cluster) -> dict:
         protected["vector_before"] == [1, 0, 0] and protected["required"] == [2, 0, 0],
         "MR must enforce the earlier observed vector",
     )
+    require(
+        first["V_write"] == [0, 0, 0] and protected["V_write"] == [0, 0, 0],
+        "MR reader must be different from writer",
+    )
+    require(protected["fetched"], "MR must actually fetch missing writes")
     return {
         "first": first,
         "unprotected_read": baseline,
         "protected_read": protected,
-        "console_trace": [
-            "[MR] S1 -> reader: Alice v2; V_read = (2, 0, 0)",
-            "[BASELINE none] S2 -> Alice v1 (du lieu cu)",
-            "[PROXY] S2 (1,0,0) < V_read (2,0,0): fetch W2",
-            "[MR] S2 -> reader: Alice v2; bao dam khong doc lui",
-        ],
     }
 
 
@@ -130,22 +121,24 @@ def combined(cluster: Cluster) -> dict:
 
 
 def wait_recovery(cluster: Cluster) -> dict:
-    write(cluster)
+    ack = write(cluster)
     operation_id = uuid.uuid4().hex
+    hold_seconds = 0.5
 
     async def exercise() -> dict:
+        loop = asyncio.get_running_loop()
+        started = loop.time()
         task = asyncio.create_task(
             cluster.acall(
                 "PROXY",
                 "READ",
                 session="client",
-                server="S2",
+                server="S3",
                 key="profile_name",
                 recovery="wait",
                 request_id=operation_id,
             )
         )
-        loop = asyncio.get_running_loop()
         deadline = loop.time() + 1
         try:
             while not any(
@@ -155,22 +148,27 @@ def wait_recovery(cluster: Cluster) -> dict:
                 require(loop.time() < deadline, "No actual session stall observed")
                 await asyncio.sleep(0.01)
             require(not task.done(), "Read returned before replication")
-            before = await cluster.acall("S2", "STATUS")
-            require(before["vector"] == [0, 0, 0], "S2 is not stale during wait")
-            replicated = await cluster.acall("S2", "REPLICATE")
+            await asyncio.sleep(hold_seconds)
+            require(not task.done(), "Read completed during propagation delay")
+            before = await cluster.acall("S3", "STATUS")
+            require(before["vector"] == [0, 0, 0], "S3 is not stale during wait")
+            blocked_ms = (loop.time() - started) * 1000
+            replicated = await cluster.acall("S3", "REPLICATE")
             reply = await task
+            waited_ms = (loop.time() - started) * 1000
             require(reply["ok"], f"Wait recovery failed: {reply}")
             expect_value(reply, "Alice")
             require(not reply["fetched"], "Wait recovery must not perform proxy fetch")
             return {
+                "write": ack,
                 "read": reply,
+                "stale_vector": before["vector"],
+                "hold_ms": round(hold_seconds * 1000),
+                "blocked_ms": blocked_ms,
+                "waited_ms": waited_ms,
                 "checked_stall_before_replication": True,
+                "still_waiting_after_delay": True,
                 "replicated": replicated,
-                "console_trace": [
-                    "[WAIT] S2 (0,0,0): read dang cho, chua tra du lieu",
-                    "[SYSTEM] Cho phep replication W1 tu S1 sang S2",
-                    "[S2] (1,0,0): tra Alice sau khi du session history",
-                ],
             }
         finally:
             if not task.done():
@@ -292,18 +290,38 @@ def run_demo(
         raise ValueError("output-dir must be new or empty; old evidence is preserved")
     directory.mkdir(parents=True, exist_ok=True)
     summary = {"passed": True, "output_dir": str(directory), "scenarios": {}}
-    for name in selected:
+    if not quiet:
+        print("LAB 7 - CLIENT-CENTRIC SESSION PROXY", flush=True)
+        print("CLIENT -> PROXY -> S1 / S2 / S3 | 4 tien trinh TCP", flush=True)
+        print("V_read: lich su da doc | V_write: lich su write da duoc ACK", flush=True)
+    for index, name in enumerate(selected, start=1):
+        title, conclusion = PARTS[name]
+        if not quiet:
+            print(f"\n=== PHAN {index}/{len(selected)}: {title} ===", flush=True)
+            print(f"Muc tieu: {conclusion}", flush=True)
         cluster = Cluster(
             directory / name,
             replication=name == "background-replication",
             replication_delay=1.0 if name == "background-replication" else 0.3,
+            operation_timeout=3.0 if name == "wait-recovery" else 1.5,
         )
         try:
             with cluster:
+                nodes_ready = {
+                    node: cluster.call(node, "PING")["ready"] for node in NODES
+                }
+                require(all(nodes_ready.values()), "Cluster is not ready")
+                if not quiet:
+                    print(
+                        "[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).",
+                        flush=True,
+                    )
                 evidence = SCENARIOS[name](cluster)
+                evidence["console_trace"] = trace_lines(name, evidence)
             result = {
                 "passed": True,
                 "cleanup_verified": cluster.cleanup_verified,
+                "nodes_ready": nodes_ready,
                 "evidence": evidence,
             }
         except (
@@ -323,11 +341,10 @@ def run_demo(
             summary["passed"] = False
         summary["scenarios"][name] = result
         if not quiet:
-            print(f"\n=== {name} ===", flush=True)
             for line in result.get("evidence", {}).get("console_trace", []):
                 print(line, flush=True)
             print(
-                f"{'PASS' if result['passed'] else 'FAIL'} | cleanup={result['cleanup_verified']}",
+                f"PASS - {conclusion}" if result["passed"] else f"FAIL - {title}",
                 flush=True,
             )
             if not result["passed"]:
@@ -336,8 +353,15 @@ def run_demo(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     if not quiet:
-        print(
-            f"\nKet qua: {'PASS' if summary['passed'] else 'FAIL'} | {len(selected)} kich ban"
-        )
+        print("\nKET QUA", flush=True)
+        for name, result in summary["scenarios"].items():
+            print(
+                f"{'PASS' if result['passed'] else 'FAIL':4} | {PARTS[name][0]}",
+                flush=True,
+            )
+        if all(item["cleanup_verified"] for item in summary["scenarios"].values()):
+            print("Da dong cac tien trinh va giai phong cong.", flush=True)
+        else:
+            print("FAIL - Chua dong duoc toan bo cum; xem chan doan.", flush=True)
         print(f"Bang chung: {directory}")
     return summary

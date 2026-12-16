@@ -19,6 +19,7 @@ class ScenarioTests(unittest.TestCase):
                 Path(directory),
                 replication=name == "background-replication",
                 replication_delay=1.0,
+                operation_timeout=3.0 if name == "wait-recovery" else 1.5,
             )
             with cluster:
                 evidence = SCENARIOS[name](cluster)
