@@ -1,4 +1,5 @@
-"""Bounded newline-framed JSON RPC over TCP; no shared-memory transport."""
+"""Dinh nghia RPC JSON qua TCP, dong khung bang xuong dong va kiem tra du lieu 2PC.
+Dung PARTICIPANTS tu config.py; cung cap ham cho nodes.py, cli.py, harness.py, state.py va wal.py."""
 
 import asyncio
 import hashlib
@@ -15,8 +16,13 @@ class ProtocolError(ValueError):
 
 
 def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False)
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
 
 
 def transaction_id(value):
@@ -30,8 +36,11 @@ def fingerprint(value):
 
 
 def validate_fingerprint(value):
-    if (not isinstance(value, str) or len(value) != 64
-            or any(c not in "0123456789abcdef" for c in value)):
+    if (
+        not isinstance(value, str)
+        or len(value) != 64
+        or any(c not in "0123456789abcdef" for c in value)
+    ):
         raise ProtocolError("Invalid transaction fingerprint")
     return value
 
@@ -50,10 +59,19 @@ def normalize_operations(operations):
             if not isinstance(item, dict) or set(item) != {"op", "key", "value"}:
                 raise ProtocolError("Each operation needs op, key, value")
             key = item["key"]
-            if item["op"] != "SET" or not isinstance(key, str) or not key or len(key) > 256:
-                raise ProtocolError("Only SET with a nonempty key (max 256 characters) is supported")
+            if (
+                item["op"] != "SET"
+                or not isinstance(key, str)
+                or not key
+                or len(key) > 256
+            ):
+                raise ProtocolError(
+                    "Only SET with a nonempty key (max 256 characters) is supported"
+                )
             if type(item["value"]) is not int or key in keys:
-                raise ProtocolError("SET needs an integer value and unique keys per participant")
+                raise ProtocolError(
+                    "SET needs an integer value and unique keys per participant"
+                )
             keys.add(key)
             normalized.append(dict(item))
         result[node] = normalized
@@ -85,8 +103,11 @@ async def read_message(reader):
         message = json.loads(raw.decode("utf-8"))
     except (ValueError, UnicodeError) as exc:
         raise ProtocolError("Invalid UTF-8 JSON") from exc
-    if (not isinstance(message, dict) or not isinstance(message.get("type"), str)
-            or not isinstance(message.get("sender"), str)):
+    if (
+        not isinstance(message, dict)
+        or not isinstance(message.get("type"), str)
+        or not isinstance(message.get("sender"), str)
+    ):
         raise ProtocolError("Message must contain type and sender")
     return message
 
@@ -104,4 +125,5 @@ async def request(address, message, timeout=2.0):
                 await writer.wait_closed()
             except OSError:
                 pass
+
     return await asyncio.wait_for(exchange(), timeout)

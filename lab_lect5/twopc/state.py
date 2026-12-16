@@ -1,10 +1,17 @@
-"""Pure validation and state transitions, also used to validate WAL replay."""
+"""Quan ly trang thai giao dich, dieu kien commit va tai lap du lieu/khoa tu WAL.
+Dung config.py, protocol.py va loi tu wal.py; cung cap xu ly trang thai cho nodes.py."""
 
 from dataclasses import dataclass, field
 
 from .config import PARTICIPANTS
-from .protocol import (DECISIONS, ProtocolError, fingerprint, normalize_operations,
-                       transaction_id, validate_fingerprint)
+from .protocol import (
+    DECISIONS,
+    ProtocolError,
+    fingerprint,
+    normalize_operations,
+    transaction_id,
+    validate_fingerprint,
+)
 from .wal import LogCorruption
 
 
@@ -21,11 +28,17 @@ class CoordinatorTx:
     reason: str | None = None
 
     def status(self):
-        return {"tx_id": self.tx_id, "state": self.state, "decision": self.decision,
-                "completed": self.done, "fingerprint": self.fingerprint,
-                "votes": dict(self.votes), "acked": sorted(self.acks),
-                "missing_acks": [] if self.done else sorted(set(PARTICIPANTS) - self.acks),
-                "reason": self.reason}
+        return {
+            "tx_id": self.tx_id,
+            "state": self.state,
+            "decision": self.decision,
+            "completed": self.done,
+            "fingerprint": self.fingerprint,
+            "votes": dict(self.votes),
+            "acked": sorted(self.acks),
+            "missing_acks": [] if self.done else sorted(set(PARTICIPANTS) - self.acks),
+            "reason": self.reason,
+        }
 
 
 @dataclass
@@ -38,13 +51,19 @@ class ParticipantTx:
     decision: str | None = None
 
     def status(self):
-        return {"tx_id": self.tx_id, "state": self.state, "vote": self.vote,
-                "decision": self.decision, "fingerprint": self.fingerprint}
+        return {
+            "tx_id": self.tx_id,
+            "state": self.state,
+            "vote": self.vote,
+            "decision": self.decision,
+            "fingerprint": self.fingerprint,
+        }
 
 
 def can_commit(votes):
     return set(votes) == set(PARTICIPANTS) and all(
-        votes[node] == "VOTE_COMMIT" for node in PARTICIPANTS)
+        votes[node] == "VOTE_COMMIT" for node in PARTICIPANTS
+    )
 
 
 def replay_coordinator(records):
@@ -57,21 +76,33 @@ def replay_coordinator(records):
             if event == "START_2PC":
                 ops = normalize_operations(data["operations"])
                 fp = fingerprint(ops)
-                if tx or data["fingerprint"] != fp or data["participants"] != list(PARTICIPANTS):
+                if (
+                    tx
+                    or data["fingerprint"] != fp
+                    or data["participants"] != list(PARTICIPANTS)
+                ):
                     raise ValueError("Invalid/duplicate START_2PC")
                 if any(not old.done for old in transactions.values()):
                     raise ValueError("Overlapping coordinator transactions")
                 transactions[tx_id] = CoordinatorTx(tx_id, ops, fp)
             elif event in DECISIONS:
-                if not tx or tx.state != "WAIT" or data["fingerprint"] != tx.fingerprint:
+                if (
+                    not tx
+                    or tx.state != "WAIT"
+                    or data["fingerprint"] != tx.fingerprint
+                ):
                     raise ValueError("Invalid/contradictory coordinator decision")
                 tx.decision = event
                 tx.state = "COMMIT" if event == "GLOBAL_COMMIT" else "ABORT"
                 tx.reason = data.get("reason")
                 tx.votes = data.get("votes", {})
-                if not isinstance(tx.votes, dict) or not set(tx.votes) <= set(PARTICIPANTS):
+                if not isinstance(tx.votes, dict) or not set(tx.votes) <= set(
+                    PARTICIPANTS
+                ):
                     raise ValueError("Invalid saved votes")
-                if any(v not in {"VOTE_COMMIT", "VOTE_ABORT"} for v in tx.votes.values()):
+                if any(
+                    v not in {"VOTE_COMMIT", "VOTE_ABORT"} for v in tx.votes.values()
+                ):
                     raise ValueError("Invalid saved vote type")
                 if event == "GLOBAL_COMMIT" and not can_commit(tx.votes):
                     raise ValueError("Durable COMMIT lacks all three votes")

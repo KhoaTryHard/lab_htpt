@@ -1,7 +1,17 @@
+"""Kiem thu dong khung TCP, JSON loi, gioi han kich thuoc va het thoi gian cho.
+Dung cac ham trong twopc/protocol.py de kiem tra truyen nhan thong diep."""
+
 import asyncio
 import unittest
 
-from twopc.protocol import MAX_FRAME, ProtocolError, encode, envelope, read_message, request
+from twopc.protocol import (
+    MAX_FRAME,
+    ProtocolError,
+    encode,
+    envelope,
+    read_message,
+    request,
+)
 
 
 class FramingTests(unittest.IsolatedAsyncioTestCase):
@@ -38,7 +48,7 @@ class FramingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response["text"], "phục hồi")
 
     async def test_incomplete_invalid_and_oversized_frames(self):
-        for raw in (b'{"type":"PING","sender":"CLIENT"}', b'[]\n', b'bad\n', b'\xff\n'):
+        for raw in (b'{"type":"PING","sender":"CLIENT"}', b"[]\n", b"bad\n", b"\xff\n"):
             with self.subTest(raw=raw):
                 reader = asyncio.StreamReader()
                 reader.feed_data(raw)
@@ -65,7 +75,11 @@ class FramingTests(unittest.IsolatedAsyncioTestCase):
         server = await asyncio.start_server(connection, "127.0.0.1", 0)
         async with server:
             with self.assertRaises(TimeoutError):
-                await request(server.sockets[0].getsockname()[:2], envelope("PING", "CLIENT"), 0.05)
+                await request(
+                    server.sockets[0].getsockname()[:2],
+                    envelope("PING", "CLIENT"),
+                    0.05,
+                )
             await asyncio.wait_for(disconnected.wait(), 1)
 
 

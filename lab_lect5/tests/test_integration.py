@@ -1,3 +1,6 @@
+"""Kiem thu 2PC qua TCP va tien trinh that: commit, abort, tiem loi va phuc hoi.
+Dung Cluster/kich ban tu twopc/harness.py, ket hop config.py, nodes.py va protocol.py."""
+
 import asyncio
 import json
 import subprocess
@@ -6,7 +9,7 @@ import tempfile
 import unittest
 
 from twopc.config import PARTICIPANTS
-from twopc.harness import Cluster, PROJECT_ROOT, SCENARIOS, exercise, sample_operations
+from twopc.harness import PROJECT_ROOT, SCENARIOS, Cluster, exercise, sample_operations
 from twopc.nodes import STORAGE_EXIT
 from twopc.protocol import envelope, fingerprint, request
 
@@ -19,8 +22,13 @@ class ProcessTests(unittest.TestCase):
         self.addCleanup(self.cluster.close)
 
     def send(self, node, message):
-        return asyncio.run(request(self.cluster.config.address(node), message,
-                                   self.cluster.config.request_timeout))
+        return asyncio.run(
+            request(
+                self.cluster.config.address(node),
+                message,
+                self.cluster.config.request_timeout,
+            )
+        )
 
     def test_idempotency_busy_validation_and_opposite_decision(self):
         c = self.cluster
@@ -36,7 +44,9 @@ class ProcessTests(unittest.TestCase):
         self.assertTrue(c.submit()["completed"])
         fp = fingerprint(sample_operations())
         for node in PARTICIPANTS:
-            response = self.send(node, envelope("GLOBAL_ABORT", "COORD", "101", fingerprint=fp))
+            response = self.send(
+                node, envelope("GLOBAL_ABORT", "COORD", "101", fingerprint=fp)
+            )
             self.assertEqual(response["type"], "ACK")
             self.assertEqual(len(c.wal_records(node)), before[node])
         c.restart("P3")
@@ -44,35 +54,65 @@ class ProcessTests(unittest.TestCase):
         c.verify("GLOBAL_COMMIT", (11, 21, 31), "102")
         for node in PARTICIPANTS:
             count = len(c.wal_records(node))
-            response = self.send(node, envelope("GLOBAL_ABORT", "COORD", "102",
-                                                fingerprint=fingerprint(sample_operations(1))))
+            response = self.send(
+                node,
+                envelope(
+                    "GLOBAL_ABORT",
+                    "COORD",
+                    "102",
+                    fingerprint=fingerprint(sample_operations(1)),
+                ),
+            )
             self.assertEqual(response["type"], "ERROR")
             self.assertEqual(len(c.wal_records(node)), count)
-        self.assertEqual(c.rpc("COORD", "SUBMIT", "bad", operations={})["type"], "ERROR")
+        self.assertEqual(c.submit("bad", operations={})["type"], "ERROR")
         # An unrecognized participant or mismatched decision cannot satisfy ACK.
-        self.assertEqual(self.send("COORD", envelope("ACK", "P4", "102",
-                                                    fingerprint=fp, decision="GLOBAL_COMMIT"))["type"], "ERROR")
+        self.assertEqual(
+            self.send(
+                "COORD",
+                envelope("ACK", "P4", "102", fingerprint=fp, decision="GLOBAL_COMMIT"),
+            )["type"],
+            "ERROR",
+        )
 
     def test_local_lock_conflict_unknown_abort_and_late_prepare(self):
         c = self.cluster
         c.start_all()
         ops, fp = sample_operations(), fingerprint(sample_operations())
-        prepare = envelope("VOTE_REQUEST", "COORD", "manual", operations=ops, fingerprint=fp)
+        prepare = envelope(
+            "VOTE_REQUEST", "COORD", "manual", operations=ops, fingerprint=fp
+        )
         self.assertEqual(self.send("P1", prepare)["type"], "VOTE_COMMIT")
         self.assertEqual(self.send("P1", prepare)["type"], "VOTE_COMMIT")
         self.assertEqual(c.rpc("P1", "GET", key="x")["value"], 0)
-        conflict = envelope("VOTE_REQUEST", "COORD", "conflict", operations=ops, fingerprint=fp)
+        conflict = envelope(
+            "VOTE_REQUEST", "COORD", "conflict", operations=ops, fingerprint=fp
+        )
         self.assertEqual(self.send("P1", conflict)["type"], "VOTE_ABORT")
         self.assertEqual(c.status("P1", "manual")["locks"], {"x": "manual"})
-        self.assertEqual(self.send("P1", envelope("GLOBAL_ABORT", "COORD", "manual",
-                                                 fingerprint=fp))["type"], "ACK")
+        self.assertEqual(
+            self.send(
+                "P1", envelope("GLOBAL_ABORT", "COORD", "manual", fingerprint=fp)
+            )["type"],
+            "ACK",
+        )
         self.assertEqual(self.send("P1", prepare)["type"], "VOTE_ABORT")
         self.assertEqual(c.status("P1", "manual")["locks"], {})
-        self.assertEqual(self.send("P2", envelope("GLOBAL_COMMIT", "COORD", "unknown",
-                                                 fingerprint=fp))["type"], "ERROR")
-        self.assertEqual(self.send("P2", envelope("GLOBAL_ABORT", "COORD", "unknown",
-                                                 fingerprint=fp))["type"], "ACK")
-        late = envelope("VOTE_REQUEST", "COORD", "unknown", operations=ops, fingerprint=fp)
+        self.assertEqual(
+            self.send(
+                "P2", envelope("GLOBAL_COMMIT", "COORD", "unknown", fingerprint=fp)
+            )["type"],
+            "ERROR",
+        )
+        self.assertEqual(
+            self.send(
+                "P2", envelope("GLOBAL_ABORT", "COORD", "unknown", fingerprint=fp)
+            )["type"],
+            "ACK",
+        )
+        late = envelope(
+            "VOTE_REQUEST", "COORD", "unknown", operations=ops, fingerprint=fp
+        )
         self.assertEqual(self.send("P2", late)["type"], "VOTE_ABORT")
 
     def test_crash_in_init_then_recovery_aborts(self):
@@ -92,7 +132,9 @@ class ProcessTests(unittest.TestCase):
         except (OSError, TimeoutError, ValueError):
             pass
         c.crashed("COORD")
-        self.assertEqual([r["event"] for r in c.wal_records("COORD")], ["META", "START_2PC"])
+        self.assertEqual(
+            [r["event"] for r in c.wal_records("COORD")], ["META", "START_2PC"]
+        )
         c.start("COORD")
         c.verify("GLOBAL_ABORT", (0, 0, 0))
 
@@ -105,8 +147,15 @@ class ProcessTests(unittest.TestCase):
         def command(*args):
             return subprocess.run(
                 [sys.executable, "-m", "twopc", *args, "--config", str(c.config_path)],
-                cwd=PROJECT_ROOT, capture_output=True, text=True, encoding="utf-8", timeout=20,
-                creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+                cwd=PROJECT_ROOT,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=20,
+                creationflags=subprocess.CREATE_NO_WINDOW
+                if sys.platform == "win32"
+                else 0,
+            )
 
         result = command("submit", "--tx-id", "101", "--file", str(transaction))
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -116,7 +165,9 @@ class ProcessTests(unittest.TestCase):
         result = command("get", "--node", "P2", "--key", "x")
         self.assertEqual(json.loads(result.stdout)["value"], 20)
         c.stop("COORD")
-        result = command("submit", "--tx-id", "new", "--file", str(transaction), "--wait", "0")
+        result = command(
+            "submit", "--tx-id", "new", "--file", str(transaction), "--wait", "0"
+        )
         self.assertEqual(result.returncode, 2)
         self.assertEqual(json.loads(result.stdout)["type"], "UNCONFIRMED")
 
@@ -139,14 +190,27 @@ asyncio.run(node.serve())
         c.outputs["P1"] = stream
         c.processes["P1"] = subprocess.Popen(
             [sys.executable, "-u", "-c", script, str(c.config_path)],
-            cwd=PROJECT_ROOT, stdout=stream, stderr=subprocess.STDOUT,
-            creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+            cwd=PROJECT_ROOT,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+            creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
+        )
         c.wait(lambda: c.ping("P1"), "fault-injected server listen")
         ops = sample_operations()
         with self.assertRaises((OSError, TimeoutError, ValueError)):
-            self.send("P1", envelope("VOTE_REQUEST", "COORD", "101",
-                                     operations=ops, fingerprint=fingerprint(ops)))
-        c.wait(lambda: c.processes["P1"].poll() is not None, "storage-failed server exit")
+            self.send(
+                "P1",
+                envelope(
+                    "VOTE_REQUEST",
+                    "COORD",
+                    "101",
+                    operations=ops,
+                    fingerprint=fingerprint(ops),
+                ),
+            )
+        c.wait(
+            lambda: c.processes["P1"].poll() is not None, "storage-failed server exit"
+        )
         self.assertEqual(c.processes["P1"].returncode, STORAGE_EXIT)
         self.assertNotIn("VOTE_COMMIT", [r["event"] for r in c.wal_records("P1")])
 
@@ -156,18 +220,27 @@ def scenario_test(name):
         exercise(self.cluster, name)
         # Each participant has one durable global decision for transaction 101.
         for node in PARTICIPANTS:
-            finals = [r for r in self.cluster.wal_records(node)
-                      if r["tx_id"] == "101" and r["event"] in {"GLOBAL_COMMIT", "GLOBAL_ABORT"}]
+            finals = [
+                r
+                for r in self.cluster.wal_records(node)
+                if r["tx_id"] == "101"
+                and r["event"] in {"GLOBAL_COMMIT", "GLOBAL_ABORT"}
+            ]
             self.assertEqual(len(finals), 1)
         if name in {"participant-ready-crash", "participant-decision-crash"}:
             self.assertIn("RECOVER", self.cluster.log("P1"))
         if name == "lost-ack":
             self.assertIn("FAILPOINT drop_ack", self.cluster.log("P1"))
+
     return test
 
 
 for scenario in SCENARIOS:
-    setattr(ProcessTests, "test_scenario_" + scenario.replace("-", "_"), scenario_test(scenario))
+    setattr(
+        ProcessTests,
+        "test_scenario_" + scenario.replace("-", "_"),
+        scenario_test(scenario),
+    )
 
 
 if __name__ == "__main__":
