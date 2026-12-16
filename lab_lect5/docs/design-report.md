@@ -105,6 +105,33 @@ Client STATUS phân biệt `decision` và `completed`. Một giao dịch có th�
 bền vững trong khi một participant còn READY; coordinator tiếp tục phát quyết định.
 Không thông báo hoàn tất toàn cụm cho tới khi có đủ ACK và END_2PC bền vững.
 
+### Output phục vụ trình bày
+
+`python -m twopc demo` mặc định chạy nhóm `lab`: commit thành công, P3 vote abort
+do khóa xung đột, và coordinator crash/recovery. Mỗi kịch bản tự mở cụm riêng, chọn
+cổng và đóng toàn bộ tiến trình. Các kịch bản bổ sung vẫn có thể chọn bằng CLI.
+
+`trace.py` đóng dấu `perf_counter_ns()` tại lúc node/harness ghi sự kiện. Harness
+ghép log theo thời gian trên cùng máy, kể cả log được nối thêm sau restart. Đồng hồ
+này chỉ dùng cho trình bày, không tham gia quyết định 2PC; không áp dụng cách ghép
+này cho các máy có đồng hồ độc lập. Thứ tự giữa participant có thể thay đổi.
+
+Màn hình ẩn timestamp, LISTEN, đường dẫn từng node và INIT riêng lẻ để làm rõ hai pha.
+WAL và stdout đầy đủ vẫn được giữ. Không in “đã gửi/nhận ACK” khi chỉ mới xử lý
+quyết định; dòng ACK được ghi tại coordinator khi nhận và kiểm tra thông điệp.
+Các failpoint mất phiếu/ACK vì vậy không tạo bằng chứng phản hồi thành công giả.
+
+Trong lúc coordinator chết, harness đọc STATUS/GET của từng participant và in
+READY, chủ sở hữu khóa, giá trị committed. Quan sát tiếp tục qua hạn chờ phiếu;
+sau đó restart coordinator với WAL cũ. Dòng hoàn tất chỉ xuất hiện khi coordinator
+báo completed, đúng tập ACK P1/P2/P3, có END_2PC trong WAL, mọi participant có cùng
+quyết định và STATUS/GET xác nhận dữ liệu/khóa đúng.
+
+`results.json` lưu bằng chứng kiểm chứng theo kịch bản và `tx_id`; mỗi kịch bản có
+`trace.txt` đã ghép, stdout riêng từng node và WAL. `--quiet` vẫn chỉ trả JSON với
+`results`/`output_dir`, bổ sung `transactions` cho các bằng chứng này. Với kịch bản
+nhiều giao dịch, mỗi dòng tổng kết là ảnh chụp lúc kiểm chứng giao dịch tương ứng.
+
 ## 4. Stable storage và phục hồi
 
 Mỗi WAL là JSON Lines với các trường `seq`, `event`, `tx_id`, `data`. Số thứ tự phải
@@ -175,6 +202,8 @@ Unit test kiểm tra fsync trước thay đổi state/store, WAL bị lỗi, đu
 replay READY/INIT/COMMIT, metadata, transition mâu thuẫn, vote thiếu và validation.
 TCP test kiểm tra frame chia nhỏ, UTF-8, frame quá lớn, thiếu newline và đóng kết
 nối sau timeout. Integration test chạy cụm thật trên cổng riêng và WAL tạm riêng.
+Test trình bày chạy CLI thật, đối chiếu kết quả với WAL replay, kiểm tra thứ tự
+ACK/END/hoàn tất, READY trước restart, JSON khi mất ACK và mã thoát khi demo lỗi.
 
 Các integration scenario gồm commit, lock abort, mất vote, mất ACK, crash trong
 INIT/READY, crash coordinator trước quyết định/sau quyết định/sau gửi một node,
@@ -199,20 +228,21 @@ sau recovery và khi mạng hoạt động, quyết định cuối được phá
 
 ### Kết quả xác minh thực tế
 
-Môi trường xác minh: Windows, Python 3.11.15, thư viện chuẩn. Bộ test hiện có **36
-ca**: 16 integration test, 3 TCP framing test và 17 WAL/state test.
+Môi trường xác minh: Windows, Python 3.11.15, thư viện chuẩn. Bộ test hiện có **40
+ca**: 16 integration test, 3 TCP framing test, 17 WAL/state test và 4 test trình bày.
 
 | Lần xác minh | Kết quả |
 |---|---|
-| `python -m unittest discover -s tests -v` trước khi bổ sung ca nhiều key | 35 test, OK |
-| `python -m unittest tests.test_storage_and_state -v` sau khi bổ sung ca nhiều key và hoàn thiện STATUS UNKNOWN | 17 test, OK |
-| CLI demo `all-commit` | GLOBAL_COMMIT, completed=true |
-| CLI demo `vote-abort` | GLOBAL_ABORT, completed=true |
-| CLI demo `coordinator-wait-crash` | Giữ READY khi coordinator chết; recovery GLOBAL_ABORT, completed=true |
+| `python -m unittest discover -s tests -v` | 40 test, OK |
+| `python -m twopc demo` | Ba demo COMMIT/ABORT/recovery đều đạt, đủ 3/3 ACK |
+| Trace và kết quả của lệnh mặc định | Thứ tự sự kiện qua restart đúng; dữ liệu/khóa khớp STATUS/GET và WAL replay |
+| `lost-ack --quiet` trong kiểm thử CLI | JSON hợp lệ, không nhân đôi quyết định/ACK; kết quả GLOBAL_COMMIT |
+| `python -m twopc demo --scenario all --quiet` | Đủ 10 kịch bản đạt; restart-all báo riêng các giao dịch 101/102/103 |
 
-Các lần kiểm thử bao phủ đủ 36 ca khác nhau của phiên bản bàn giao. Test nhiều key
-chứng minh dữ liệu từ giao dịch commit trước vẫn còn sau một giao dịch abort và
-replay; phản hồi STATUS cho giao dịch chưa biết vẫn giữ tx_id được yêu cầu.
+Ba demo chính cho kết quả x=10/20/30 khi commit và x=0/0/0 khi abort/recovery;
+mọi khóa giao dịch được giải phóng. Test nhiều key chứng minh dữ liệu từ giao dịch
+commit trước vẫn còn sau abort và replay. Các ca lỗi vẫn bảo toàn thứ tự fsync và
+không thông báo thành công khi chưa đủ bằng chứng.
 
 ## 6. Giới hạn và kết luận thiết kế
 

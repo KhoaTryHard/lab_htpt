@@ -1,5 +1,5 @@
 """Trien khai coordinator va participant TCP; ghi WAL/chuyen trang thai khong xen await.
-Dung config.py, protocol.py, state.py va wal.py; duoc cli.py khoi chay."""
+Dung config.py, protocol.py, state.py, wal.py va trace.py; duoc cli.py khoi chay."""
 
 import asyncio
 import os
@@ -10,6 +10,7 @@ from .protocol import (DECISIONS, MAX_FRAME, ProtocolError, encode, envelope,
                        transaction_id, validate_fingerprint)
 from .state import (CoordinatorTx, apply_participant_record, can_commit,
                     replay_coordinator, replay_participant)
+from .trace import write_trace
 from .wal import LogCorruption, StorageError, WAL
 
 CRASH_EXIT = 86
@@ -54,11 +55,11 @@ class Node:
             raise LogCorruption("WAL metadata does not match node/configuration")
 
     def trace(self, text):
-        print(f"[{self.node_id}] {text}", flush=True)
+        write_trace(self.node_id, text)
 
     def crash(self, point, tx_id):
         if self.faults.once(point, tx_id):
-            self.trace(f"Tx {tx_id} FAILPOINT {point} -> process crash (exit {CRASH_EXIT})")
+            self.trace(f"Tx {tx_id} FAILPOINT {point} -> tien trinh dung (exit {CRASH_EXIT})")
             os._exit(CRASH_EXIT)
 
     def fatal(self, exc):
@@ -126,9 +127,10 @@ class Coordinator(Node):
         self.transactions = replay_coordinator(self.wal.records[1:])
         for tx in self.transactions.values():
             if tx.state == "WAIT":
+                self.trace(f"Tx {tx.tx_id} RECOVER WAIT: WAL co START_2PC, chua co quyet dinh")
                 self.decide(tx, "GLOBAL_ABORT", "recovery_without_decision", inject=False)
             if not tx.done:
-                self.trace(f"Tx {tx.tx_id} RECOVER {tx.state}; retransmit durable decision")
+                self.trace(f"Tx {tx.tx_id} RECOVER {tx.state}: phat lai quyet dinh tu WAL")
 
     def start_background(self):
         for tx in self.transactions.values():
@@ -164,7 +166,7 @@ class Coordinator(Node):
                             participants=list(PARTICIPANTS))
             tx = CoordinatorTx(tx_id, ops, fp)
             self.transactions[tx_id] = tx
-            self.trace(f"Tx {tx_id} Started -> Log START_2PC (fsync)")
+            self.trace(f"Tx {tx_id} Bat dau -> Log START_2PC (fsync) -> WAIT")
             self.crash("after_start", tx_id)
             self.spawn(self.drive(tx))
             return self.status(tx_id)
@@ -194,7 +196,12 @@ class Coordinator(Node):
                         reason=reason, votes=dict(tx.votes))
         tx.decision, tx.reason = decision, reason
         tx.state = "COMMIT" if decision == "GLOBAL_COMMIT" else "ABORT"
-        self.trace(f"Tx {tx.tx_id} Log {decision} (fsync); reason={reason}")
+        reasons = {"all_three_voted_commit": "du 3 phieu COMMIT",
+                   "vote_timeout": "het han cho phieu",
+                   "recovery_without_decision": "phuc hoi khi chua co quyet dinh"}
+        explanation = (f"{reason.split(':', 1)[1]} bo phieu ABORT"
+                       if reason.startswith("vote_abort:") else reasons.get(reason, reason))
+        self.trace(f"Tx {tx.tx_id} Log {decision} (fsync) -> {tx.state}; {explanation}")
         if inject:
             self.crash("after_decision", tx.tx_id)
 
@@ -210,7 +217,7 @@ class Coordinator(Node):
                         and result.get("fingerprint") == tx.fingerprint
                         and result.get("type") in {"VOTE_COMMIT", "VOTE_ABORT"}):
                     return participant, result["type"]
-                self.trace(f"Tx {tx.tx_id} Reject invalid vote from {participant}")
+                self.trace(f"Tx {tx.tx_id} Tu choi phieu khong hop le tu {participant}")
             except NETWORK_ERRORS:
                 pass
             remaining = deadline - asyncio.get_running_loop().time()
@@ -219,7 +226,7 @@ class Coordinator(Node):
         return participant, None
 
     async def voting(self, tx):
-        self.trace(f"Tx {tx.tx_id} Multicast VOTE_REQUEST")
+        self.trace(f"Tx {tx.tx_id} PHA 1: Multicast VOTE_REQUEST")
         deadline = asyncio.get_running_loop().time() + self.config.vote_timeout
         pending = {asyncio.create_task(self.collect_vote(tx, p, deadline)) for p in PARTICIPANTS}
         try:
@@ -229,7 +236,7 @@ class Coordinator(Node):
                     participant, vote = task.result()
                     if vote:
                         tx.votes[participant] = vote
-                        self.trace(f"Tx {tx.tx_id} Recv {vote} from {participant}")
+                        self.trace(f"Tx {tx.tx_id} Nhan {vote} tu {participant}")
                     if vote == "VOTE_ABORT":
                         self.decide(tx, "GLOBAL_ABORT", f"vote_abort:{participant}")
                         return
@@ -253,11 +260,13 @@ class Coordinator(Node):
             raise ProtocolError("Invalid ACK identity, transaction or decision")
         if tx.done:
             return
-        tx.acks.add(participant)
+        if participant not in tx.acks:
+            tx.acks.add(participant)
+            self.trace(f"Tx {tx_id} Nhan ACK tu {participant} ({len(tx.acks)}/3)")
         if tx.acks == set(PARTICIPANTS):
             self.wal.append("END_2PC", tx_id)
             tx.done = True
-            self.trace(f"Tx {tx_id} Log END_2PC (fsync) -> {tx.state} completed, all ACKs")
+            self.trace(f"Tx {tx_id} Log END_2PC (fsync) -> du 3/3 ACK")
 
     async def deliver(self, tx, participant):
         try:
@@ -273,7 +282,7 @@ class Coordinator(Node):
     async def drive(self, tx):
         if not tx.decision:
             await self.voting(tx)
-        self.trace(f"Tx {tx.tx_id} Multicast {tx.decision}")
+        self.trace(f"Tx {tx.tx_id} PHA 2: Multicast {tx.decision}")
         if self.faults.matches("after_first_decision", tx.tx_id):
             await self.deliver(tx, "P1")
             self.crash("after_first_decision", tx.tx_id)
@@ -295,14 +304,21 @@ class Participant(Node):
             if tx.state == "INIT":
                 self.record("VOTE_ABORT", tx.tx_id, fingerprint=tx.fingerprint,
                             reason="recovery_in_init")
-            self.trace(f"Tx {tx.tx_id} RECOVER {tx.state}")
+            self.trace(f"Tx {tx.tx_id} RECOVER {tx.state} tu WAL")
 
     def record(self, event, tx_id, **data):
         record = self.wal.append(event, tx_id, **data)
         if event in DECISIONS:
             self.crash("after_decision", tx_id)
         apply_participant_record(self.transactions, self.store, self.locks, record)
-        self.trace(f"Tx {tx_id} Log {event} (fsync)")
+        tx = self.transactions[tx_id]
+        detail = ""
+        if event == "VOTE_COMMIT":
+            detail = "; giu khoa, chua ap dung SET"
+        elif event in DECISIONS:
+            action = "ap dung SET" if event == "GLOBAL_COMMIT" else "huy cap nhat cho"
+            detail = f"; {action}, giai phong khoa"
+        self.trace(f"Tx {tx_id} Log {event} (fsync) -> {tx.state}{detail}")
 
     def start_background(self):
         self.spawn(self.resolve_ready())
@@ -324,14 +340,13 @@ class Participant(Node):
         self.crash("after_init", tx_id)
         conflict = any(op["key"] in self.locks or op["key"] in self.locked_keys for op in local_ops)
         if conflict:
-            self.trace(f"Tx {tx_id} Lock Conflict! -> VOTE_ABORT")
+            self.trace(f"Tx {tx_id} Xung dot khoa -> VOTE_ABORT")
             self.record("VOTE_ABORT", tx_id, fingerprint=fp, reason="lock_conflict")
             vote = "VOTE_ABORT"
         else:
             self.record("VOTE_COMMIT", tx_id, fingerprint=fp, operations=local_ops)
             self.crash("after_prepare", tx_id)
             vote = "VOTE_COMMIT"
-        self.trace(f"Tx {tx_id} Reply {vote}")
         return envelope(vote, self.node_id, tx_id, fingerprint=fp)
 
     def final_decision(self, tx_id, decision, fp):
@@ -346,8 +361,6 @@ class Participant(Node):
             if decision == "GLOBAL_COMMIT" and (not tx or tx.state != "READY"):
                 raise ProtocolError("GLOBAL_COMMIT without durable READY")
             self.record(decision, tx_id, fingerprint=fp)
-            action = "Apply SET" if decision == "GLOBAL_COMMIT" else "Rollback"
-            self.trace(f"Tx {tx_id} Recv {decision} -> {action} -> Reply ACK")
         return envelope("ACK", self.node_id, tx_id, fingerprint=fp, decision=decision)
 
     async def handle(self, message):
@@ -377,13 +390,13 @@ class Participant(Node):
             response = self.prepare(message)
             if self.faults.matches("omit_vote", tx_id):
                 if self.faults.once("omit_vote", tx_id):
-                    self.trace(f"Tx {tx_id} FAILPOINT omit_vote -> suppress all vote replies")
+                    self.trace(f"Tx {tx_id} FAILPOINT omit_vote -> khong tra phieu")
                 return None
             return response
         if kind in DECISIONS:
             response = self.final_decision(tx_id, kind, message.get("fingerprint"))
             if self.faults.once("drop_ack", tx_id):
-                self.trace(f"Tx {tx_id} FAILPOINT drop_ack -> suppress first ACK")
+                self.trace(f"Tx {tx_id} FAILPOINT drop_ack -> bo ACK dau tien")
                 return None
             return response
         raise ProtocolError(f"Unsupported participant message: {kind}")

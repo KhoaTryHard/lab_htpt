@@ -11,10 +11,23 @@ import uuid
 from pathlib import Path
 
 from .config import Config, PARTICIPANTS
-from .harness import Cluster, SCENARIOS, exercise
+from .harness import Cluster, LAB_SCENARIOS, SCENARIOS, exercise
 from .nodes import Coordinator, FAULT_POINTS, Faults, Participant
 from .protocol import ProtocolError, envelope, request
 from .wal import StorageError
+
+SCENARIO_TITLES = {
+    "all-commit": "COMMIT THANH CONG - ca 3 participant dong y",
+    "vote-abort": "ABORT DO XUNG DOT KHOA - P3 tu choi giao dich",
+    "coordinator-wait-crash": "CRASH VA RECOVERY - COORD dung truoc quyet dinh",
+    "vote-timeout": "TIMEOUT - P3 khong tra phieu",
+    "participant-ready-crash": "PARTICIPANT CRASH - P1 dung sau khi ghi VOTE_COMMIT",
+    "coordinator-commit-crash": "RECOVERY COMMIT - COORD da ghi GLOBAL_COMMIT",
+    "coordinator-partial-crash": "PHAT LAI QUYET DINH - COORD dung sau khi gui toi P1",
+    "participant-decision-crash": "REPLAY DU LIEU - P1 dung truoc khi ap dung SET",
+    "lost-ack": "MAT ACK - COORD gui lai quyet dinh",
+    "restart-all": "RESTART CUM - giu du lieu va chay giao dich moi",
+}
 
 
 def parser():
@@ -44,7 +57,8 @@ def parser():
     item.add_argument("--node", required=True, choices=PARTICIPANTS)
     item.add_argument("--key", required=True)
     item = commands.add_parser("demo")
-    item.add_argument("--scenario", choices=(*SCENARIOS, "all"), default="all-commit")
+    item.add_argument("--scenario", choices=("lab", *SCENARIOS, "all"), default="lab",
+                      help="Default: lab (commit, abort, crash/recovery)")
     item.add_argument("--output-dir", help="New empty directory for logs, WALs and demo config")
     item.add_argument("--quiet", action="store_true", help="Print only the result JSON")
     return root
@@ -88,9 +102,14 @@ def demo(args):
     if directory.exists() and any(directory.iterdir()):
         raise ValueError("Demo output directory must be new or empty (existing WALs are preserved)")
     directory.mkdir(parents=True, exist_ok=True)
-    scenarios = SCENARIOS if args.scenario == "all" else (args.scenario,)
+    scenarios = (LAB_SCENARIOS if args.scenario == "lab" else
+                 SCENARIOS if args.scenario == "all" else (args.scenario,))
     results = []
-    for name in scenarios:
+    if not args.quiet:
+        print("LAB 2PC: 1 COORD + 3 participant TCP; moi node co WAL rieng.", flush=True)
+    for index, name in enumerate(scenarios, 1):
+        if not args.quiet:
+            print(f"\n=== DEMO {index}/{len(scenarios)}: {SCENARIO_TITLES[name]} ===", flush=True)
         with Cluster(directory / name) as cluster:
             try:
                 result = exercise(cluster, name)
@@ -98,12 +117,28 @@ def demo(args):
                 print(cluster.diagnostics(), file=sys.stderr)
                 raise
         if not args.quiet:
-            print(f"\n=== {name}: per-node trace (no global clock ordering) ===")
-            print(cluster.diagnostics())
+            print("\n".join(cluster.timeline(compact=True)))
+        (cluster.directory / "trace.txt").write_text(
+            "\n".join(cluster.timeline()) + "\n", encoding="utf-8")
         results.append({"scenario": name, "passed": True,
                         "decision": result["decision"], "completed": result["completed"],
+                        "transactions": list(cluster.results.values()),
                         "artifacts": str(cluster.directory)})
-    return {"results": results, "output_dir": str(directory)}
+    report = {"results": results, "output_dir": str(directory)}
+    (directory / "results.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not args.quiet:
+        print("\n=== KET QUA KIEM CHUNG ===")
+        print(f"{'Kich ban / Tx':<38} {'Quyet dinh':<12} {'ACK':<5} {'x (P1/P2/P3)':<15} Ket qua")
+        for item in results:
+            for tx in item["transactions"]:
+                decision = "COMMIT" if tx["decision"] == "GLOBAL_COMMIT" else "ABORT"
+                values = "/".join(str(tx["values"][p]) for p in PARTICIPANTS)
+                label = f"{item['scenario']} / {tx['tx_id']}"
+                acks = f"{len(tx['acked'])}/3"
+                print(f"{label:<38} {decision:<12} {acks:<5} {values:<15} DAT")
+        print(f"\nLog va WAL: {directory}")
+    return report
 
 
 def main(argv=None):
@@ -128,7 +163,8 @@ def main(argv=None):
                 asyncio.run(node.serve())
                 return 0
             result = asyncio.run(client(args, config))
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.command != "demo" or args.quiet:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         if result.get("type") == "ERROR":
             return 1
         if result.get("type") == "UNCONFIRMED":

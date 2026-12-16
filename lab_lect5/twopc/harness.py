@@ -1,5 +1,5 @@
 """Quan ly cum tien trinh that, tiem loi va phuc hoi; cho co han theo trang thai.
-Dung config.py, protocol.py va khoi chay nodes.py qua CLI; phuc vu cli.py, test_integration.py."""
+Dung config.py, protocol.py, trace.py va nodes.py qua CLI; phuc vu cli.py va cac test."""
 
 import asyncio
 import json
@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .config import Config, PARTICIPANTS
 from .protocol import envelope, request
+from .trace import merge_traces, write_trace
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -49,6 +50,7 @@ class Cluster:
         self.config = Config.load(self.config_path)
         self.processes = {}
         self.outputs = {}
+        self.results = {}
 
     def __enter__(self):
         return self
@@ -64,12 +66,22 @@ class Cluster:
         return path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
 
     def diagnostics(self):
-        return "\n".join(f"--- {n} ---\n{self.log(n)}" for n in ("COORD", *PARTICIPANTS))
+        return "\n".join(f"--- {n} ---\n{self.log(n)}" for n in ("COORD", *PARTICIPANTS, "SYSTEM"))
+
+    def trace(self, message):
+        with self.output_path("SYSTEM").open("a", encoding="utf-8") as stream:
+            write_trace("SYSTEM", message, stream)
+
+    def timeline(self, *, compact=False):
+        return merge_traces((self.log(node) for node in ("COORD", *PARTICIPANTS, "SYSTEM")),
+                            compact=compact)
 
     def start(self, node, failpoints=(), locked_keys=(), tx_id="101"):
         old = self.processes.get(node)
         if old is not None and old.poll() is None:
             raise RuntimeError(f"{node} is already running")
+        if old is not None:
+            self.trace(f"Khoi dong lai {node}, giu nguyen WAL")
         previous_output = self.outputs.pop(node, None)
         if previous_output:
             previous_output.close()
@@ -177,12 +189,26 @@ class Cluster:
     def verify(self, decision, values, tx_id="101"):
         final = self.completed(tx_id)
         require(final["decision"] == decision, f"Wrong decision: {final}")
+        require(set(final["acked"]) == set(PARTICIPANTS), f"Missing ACKs: {final}")
+        require(any(r["tx_id"] == tx_id and r["event"] == "END_2PC"
+                    for r in self.wal_records("COORD")), "Missing durable END_2PC")
+        observed, locks = {}, {}
         for node, value in zip(PARTICIPANTS, values):
             status = self.status(node, tx_id)
             require(status["decision"] == decision, f"{node} disagrees: {status}")
             require(not status["locks"], f"{node} retained transaction locks")
-            require(self.rpc(node, "GET", key="x")["value"] == value,
+            result = self.rpc(node, "GET", key="x")
+            require(result["found"] and result["value"] == value,
                     f"{node} has incorrect committed value")
+            observed[node], locks[node] = result["value"], status["locks"]
+        evidence = {"tx_id": tx_id, "decision": final["decision"],
+                    "completed": final["completed"], "acked": final["acked"],
+                    "values": observed, "locks": locks, "wal_ended": True}
+        self.results[tx_id] = evidence
+        action = "COMMIT" if final["decision"] == "GLOBAL_COMMIT" else "ABORT"
+        data = ", ".join(f"{node}={value}" for node, value in observed.items())
+        self.trace(f"Tx {tx_id}: {action} hoan tat | ACK {len(final['acked'])}/3 | "
+                   f"x: {data} | Da giai phong khoa")
         return final
 
 
@@ -196,6 +222,7 @@ SCENARIOS = (
     "coordinator-wait-crash", "coordinator-commit-crash", "coordinator-partial-crash",
     "participant-decision-crash", "lost-ack", "restart-all",
 )
+LAB_SCENARIOS = ("all-commit", "vote-abort", "coordinator-wait-crash")
 
 
 def exercise(cluster, scenario):
@@ -243,14 +270,21 @@ def exercise(cluster, scenario):
         if scenario == "coordinator-wait-crash":
             # Observe READY across several retry periods and beyond the vote timeout.
             deadline = time.monotonic() + cluster.config.vote_timeout * 1.1
+            first = True
             while time.monotonic() < deadline:
                 for node in PARTICIPANTS:
                     status = cluster.status(node)
                     require(status["state"] == "READY" and status["locks"].get("x") == "101",
                             f"{node} failed to remain blocked: {status}")
-                    require(cluster.rpc(node, "GET", key="x")["value"] == 0,
+                    value = cluster.rpc(node, "GET", key="x")["value"]
+                    require(value == 0,
                             "Prepared data leaked through GET")
+                    if first:
+                        cluster.trace(f"Tx 101 STATUS {node}: {status['state']}, "
+                                      f"khoa x={status['locks']['x']}, GET x={value}; COORD da dung")
+                first = False
                 time.sleep(0.02)
+            cluster.trace("Tx 101 BLOCKING: cac node van READY va giu khoa sau han cho phieu")
         cluster.start("COORD")
     final = cluster.verify(expected, values)
     if scenario == "restart-all":

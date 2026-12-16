@@ -4,29 +4,39 @@ Mô phỏng Two-Phase Commit bằng **Python 3.11+, bốn tiến trình và TCP 
 Mỗi node có WAL riêng, ghi đồng bộ bằng `flush()` và `os.fsync()`; khởi động lại
 phục hồi cả giao dịch và dữ liệu key-value. Không có thư viện runtime bên ngoài.
 
-## Chạy nhanh
+## Trình bày lab bằng một lệnh
 
-Mở PowerShell tại thư mục dự án:
-
-```powershell
-python --version
-python -m twopc demo --scenario all-commit
-python -m twopc demo --scenario vote-abort
-python -m twopc demo --scenario coordinator-wait-crash
-python -m unittest discover -s tests -v
-```
-
-Mỗi demo tự khởi động COORD, P1, P2, P3; chọn bốn cổng khả dụng; xác nhận kết quả;
-đóng các tiến trình khi xong. WAL, cấu hình và trace được giữ trong một thư mục
-mới dưới `runs/`. Demo trả mã thoát khác 0 nếu kết quả không đạt.
+Mở PowerShell tại thư mục dự án, dùng Python 3.11 trở lên và chạy:
 
 ```powershell
-python -m twopc demo --scenario all --quiet
-python -m twopc demo --scenario participant-ready-crash --output-dir runs/demo-recovery
+python -m twopc demo
 ```
 
-`--output-dir` phải mới hoặc rỗng, để không ghi đè bằng chứng của lần chạy cũ.
-Trace được trình bày riêng từng node; thứ tự giữa các nhóm không phải thứ tự thời gian toàn cục.
+Chương trình tự chạy lần lượt ba demo, không cần mở thêm terminal hoặc nhập gì giữa chừng:
+
+| Demo | Dòng cần chỉ ra khi trình bày | Kết luận |
+|---|---|---|
+| **Commit thành công** | PHA 1: đủ ba VOTE_COMMIT; PHA 2: GLOBAL_COMMIT, ACK 3/3 | Cả cụm commit, `x` tại P1/P2/P3 là **10/20/30**. |
+| **Abort do xung đột khóa** | P3 xung đột khóa và VOTE_ABORT; COORD ghi GLOBAL_ABORT | Một phiếu abort làm cả cụm abort, `x` vẫn **0/0/0**; đúng tình huống slide 54. |
+| **Crash và recovery** | COORD crash; STATUS cho thấy READY, giữ khóa, GET x=0; restart giữ WAL | START_2PC chưa có quyết định nên recovery abort, đủ ACK và giải phóng khóa; theo slide 32. |
+
+Trong mỗi demo, bốn node chạy bằng tiến trình và TCP socket thật, có WAL riêng;
+chương trình tự chọn cổng, kiểm chứng kết quả rồi đóng các tiến trình. Các dòng
+`Log ... (fsync)` chứng minh thứ tự ghi bền vững trước chuyển trạng thái/phản hồi.
+ACK chỉ được in khi coordinator thực sự nhận được.
+
+Output dùng tiếng Việt không dấu và giữ từ khóa 2PC giống slide. Trace được ghép
+theo thời điểm phát sinh trên cùng máy; thứ tự P1/P2/P3 có thể thay đổi vì chạy đồng thời.
+Bảng cuối tổng hợp quyết định, ACK và dữ liệu đã đọc qua STATUS/GET. Chỉ báo hoàn tất
+khi có đủ ACK, END_2PC trong WAL và mọi participant có dữ liệu/khóa đúng.
+
+Một đường dẫn cuối màn hình trỏ đến thư mục mới trong `runs/`, gồm `results.json`
+và ba thư mục kịch bản. Mỗi kịch bản giữ cấu hình, WAL, log riêng của từng node,
+`SYSTEM.stdout.log` ghi quan sát của harness và `trace.txt` chứa timeline đầy đủ.
+Demo trả mã thoát khác 0 và in chẩn đoán nếu kiểm chứng thất bại.
+
+Xem [trace và lời trình bày mẫu](docs/sample-traces.md) hoặc
+[báo cáo thiết kế, đối chiếu rubric](docs/design-report.md) để nộp kèm source.
 
 ## Chạy thủ công trong năm terminal
 
@@ -132,6 +142,19 @@ nguyên bị một tác vụ bên ngoài giữ; danh sách `locks` trong STATUS 
 | `lost-ack` | ACK đầu tiên bị mất; retry vẫn hoàn tất |
 | `restart-all` | Commit, abort, restart cả cụm, rồi chạy giao dịch mới |
 
+Mặc định `--scenario lab` chạy nhóm ba demo trình bày ở đầu README. Các tình huống
+còn lại dùng để kiểm thử hoặc trả lời thêm khi giảng viên hỏi:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m twopc demo --scenario all --quiet
+python -m twopc demo --scenario participant-ready-crash --output-dir runs/demo-recovery
+```
+
+`--quiet` chỉ trả JSON, giữ các trường `results` và `output_dir`; mỗi kết quả có thêm
+`transactions` chứa bằng chứng theo `tx_id`. `--output-dir` phải mới hoặc rỗng để
+giữ nguyên WAL và bằng chứng của lần chạy trước.
+
 ## Cấu hình và cấu trúc
 
 `config.json` đặt địa chỉ COORD/P1/P2/P3, `data_dir`, dữ liệu ban đầu và các timeout.
@@ -149,6 +172,7 @@ twopc/
   wal.py, state.py           stable log, state machine và replay
   nodes.py                  coordinator và participant
   harness.py, cli.py         quản lý tiến trình, kịch bản và CLI
+  trace.py                  ghi timestamp và ghép timeline trên cùng máy
 tests/                      unit, TCP framing và integration test
 docs/design-report.md       báo cáo thiết kế, dẫn nguồn và rubric
 docs/sample-traces.md       trace minh họa commit, abort, recovery
