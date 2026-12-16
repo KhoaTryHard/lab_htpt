@@ -1,0 +1,15 @@
+{
+  "addresses": {
+    "PROXY": {"host": "127.0.0.1", "port": 57170},
+    "S1": {"host": "127.0.0.1", "port": 57171},
+    "S2": {"host": "127.0.0.1", "port": 57172},
+    "S3": {"host": "127.0.0.1", "port": 57173}
+  },
+  "output": "runs/manual/trace",
+  "replication": true,
+  "replication_delay": 1.0,
+  "operation_timeout": 2.0,
+  "peer_timeout": 0.3,
+  "sync_interval": 0.05,
+  "batch_size": 64
+}

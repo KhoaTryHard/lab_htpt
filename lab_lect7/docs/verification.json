@@ -1,0 +1,1169 @@
+{
+  "verified_at": "2026-12-16T23:06:00.710799+07:00",
+  "python": "3.12.10",
+  "repository": "https://github.com/KhoaTryHard/lab_htpt",
+  "branch": "version/20261216-224906-complete-lab7-session-proxy",
+  "unittest": {
+    "command": [
+      "python",
+      "-E",
+      "-S",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "passed": 51,
+    "total": 51,
+    "returncode": 0,
+    "seconds": 33.219
+  },
+  "demo": {
+    "command": [
+      "python",
+      "-E",
+      "-S",
+      "-B",
+      "-m",
+      "session_proxy_lab",
+      "demo",
+      "--scenario",
+      "all",
+      "--quiet"
+    ],
+    "passed": true,
+    "total_scenarios": 8,
+    "scenarios": {
+      "slide38": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "write": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "8a2ef4ee9a1c40e3808ac2c8a3588e6d",
+            "session": "client",
+            "server": "S1",
+            "session_before": {
+              "guarantees": "ryw",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "ryw",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "write": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "client",
+              "request_id": "8a2ef4ee9a1c40e3808ac2c8a3588e6d",
+              "key": "profile_name",
+              "value": "Alice"
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "stale_vector": [
+            0,
+            0,
+            0
+          ],
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "b1d2407ab4ac48b385c7ee2e636ec0d0",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "ryw",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                1,
+                0,
+                0
+              ]
+            },
+            "guarantees": "ryw",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "vector_before": [
+              0,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              0,
+              0
+            ],
+            "fetched": [
+              {
+                "source": "S1",
+                "target": "S2",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "client",
+              "request_id": "8a2ef4ee9a1c40e3808ac2c8a3588e6d",
+              "key": "profile_name",
+              "value": "Alice"
+            }
+          },
+          "console_trace": [
+            "[CLIENT] Write W1 (Profile Name = 'Alice') -> Sent to Server S1",
+            "[S1] Write ACK | Client V_write updated to (1, 0, 0)",
+            "[SYSTEM] Routing Client Read R1 to Server S2... S2 Clock = (0, 0, 0)",
+            "[PROXY] Validation Failed! S2 does not dominate Client V_write (1, 0, 0)",
+            "[PROXY] Fetching missing Write Set W1 from S1 -> Applying to S2...",
+            "[S2] State Updated to (1, 0, 0) | Read R1 Executed -> Returns 'Alice'",
+            "[CLIENT] Read-Your-Writes Guarantee Preserved!"
+          ]
+        }
+      },
+      "monotonic-reads": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "first": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "0f37d02af7f448168fc01808927db7fd",
+            "session": "reader",
+            "server": "S1",
+            "session_before": {
+              "guarantees": "mr",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "mr",
+            "V_read": [
+              2,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              0,
+              0
+            ],
+            "vector_before": [
+              2,
+              0,
+              0
+            ],
+            "required": [
+              0,
+              0,
+              0
+            ],
+            "fetched": [],
+            "ready": true,
+            "vector": [
+              2,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 2,
+              "version": 2,
+              "session": "writer",
+              "request_id": "8c4f475099974c579dd32021efb06900",
+              "key": "profile_name",
+              "value": "Alice v2"
+            }
+          },
+          "unprotected_read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "c10d7ac0421a4c0facf14db6629e4e71",
+            "session": "baseline",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "none",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "none",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              0,
+              0
+            ],
+            "vector_before": [
+              1,
+              0,
+              0
+            ],
+            "required": [
+              0,
+              0,
+              0
+            ],
+            "fetched": [],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "writer",
+              "request_id": "42df3e6c0d874590a55b29d7b1833ec5",
+              "key": "profile_name",
+              "value": "Alice v1"
+            }
+          },
+          "protected_read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "280f3f68cdbd4663880bb270ac0641ed",
+            "session": "reader",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "mr",
+              "V_read": [
+                2,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "mr",
+            "V_read": [
+              2,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              0,
+              0
+            ],
+            "vector_before": [
+              1,
+              0,
+              0
+            ],
+            "required": [
+              2,
+              0,
+              0
+            ],
+            "fetched": [
+              {
+                "source": "S1",
+                "target": "S2",
+                "ids": [
+                  [
+                    "S1",
+                    2
+                  ]
+                ]
+              }
+            ],
+            "ready": true,
+            "vector": [
+              2,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 2,
+              "version": 2,
+              "session": "writer",
+              "request_id": "8c4f475099974c579dd32021efb06900",
+              "key": "profile_name",
+              "value": "Alice v2"
+            }
+          },
+          "console_trace": [
+            "[MR] S1 -> reader: Alice v2; V_read = (2, 0, 0)",
+            "[BASELINE none] S2 -> Alice v1 (du lieu cu)",
+            "[PROXY] S2 (1,0,0) < V_read (2,0,0): fetch W2",
+            "[MR] S2 -> reader: Alice v2; bao dam khong doc lui"
+          ]
+        }
+      },
+      "combined": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "observed": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "9ff58e2203c044aead247707cb71be66",
+            "session": "client",
+            "server": "S1",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              0,
+              0
+            ],
+            "vector_before": [
+              1,
+              0,
+              0
+            ],
+            "required": [
+              0,
+              0,
+              0
+            ],
+            "fetched": [],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "writer",
+              "request_id": "4a7901cd35c54bd28e823cd039ccb564",
+              "key": "public",
+              "value": "observed"
+            }
+          },
+          "own_write": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "b644f7f0fde942fa9a6ad55d80a01fe3",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                1,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              1,
+              0
+            ],
+            "write": {
+              "origin": "S2",
+              "sequence": 1,
+              "version": 2,
+              "session": "client",
+              "request_id": "b644f7f0fde942fa9a6ad55d80a01fe3",
+              "key": "private",
+              "value": "own-write"
+            },
+            "vector": [
+              0,
+              1,
+              0
+            ]
+          },
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "7fb7bd63f4a34455aa9e1ea9a05b6fef",
+            "session": "client",
+            "server": "S3",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                1,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                1,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              1,
+              0
+            ],
+            "V_write": [
+              0,
+              1,
+              0
+            ],
+            "vector_before": [
+              0,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              1,
+              0
+            ],
+            "fetched": [
+              {
+                "source": "S1",
+                "target": "S3",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "source": "S2",
+                "target": "S3",
+                "ids": [
+                  [
+                    "S2",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "ready": true,
+            "vector": [
+              1,
+              1,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S2",
+              "sequence": 1,
+              "version": 2,
+              "session": "client",
+              "request_id": "b644f7f0fde942fa9a6ad55d80a01fe3",
+              "key": "private",
+              "value": "own-write"
+            }
+          }
+        }
+      },
+      "wait-recovery": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "a7ec6305cd804f3ebfb70e927e765727",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                1,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "vector_before": [
+              0,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              0,
+              0
+            ],
+            "fetched": [],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "client",
+              "request_id": "a0dde25fbade48c59fe3b57359b8bc26",
+              "key": "profile_name",
+              "value": "Alice"
+            }
+          },
+          "checked_stall_before_replication": true,
+          "replicated": {
+            "ok": true,
+            "node": "S2",
+            "request_id": "6a18285522fc4927856ea5e700a8750d",
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "console_trace": [
+            "[WAIT] S2 (0,0,0): read dang cho, chua tra du lieu",
+            "[SYSTEM] Cho phep replication W1 tu S1 sang S2",
+            "[S2] (1,0,0): tra Alice sau khi du session history"
+          ]
+        }
+      },
+      "timeout": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "failed_read": {
+            "ok": false,
+            "node": "PROXY",
+            "request_id": "84748f42385f43a9b7f23927cc992cc2",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                1,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              0,
+              0
+            ],
+            "vector": [
+              0,
+              0,
+              0
+            ],
+            "fetched": [],
+            "error": {
+              "code": "SESSION_NOT_READY",
+              "message": "Replica cannot satisfy session history before deadline"
+            }
+          },
+          "unchanged_session": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "5bf6cc0933844c60bdead3b964478fee",
+            "session": "client",
+            "guarantees": "both",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "alternate-source": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "de53f1892a9c4959abc1a7ed77c6af25",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                1,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "vector_before": [
+              0,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              0,
+              0
+            ],
+            "fetched": [
+              {
+                "source": "S3",
+                "target": "S2",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "client",
+              "request_id": "ba3b3683dc5146f0b0c2bf59bb74a1e8",
+              "key": "profile_name",
+              "value": "Alice"
+            }
+          },
+          "unavailable_origin": "S1"
+        }
+      },
+      "session-isolation": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "first_write": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "9e1a6be78f574f3f9132344643948efa",
+            "session": "owner",
+            "server": "S1",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "write": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "owner",
+              "request_id": "9e1a6be78f574f3f9132344643948efa",
+              "key": "profile_name",
+              "value": "Alice"
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "untouched_session": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "4ea04b6ece984f11b223ebc73a0046b1",
+            "session": "other",
+            "guarantees": "both",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              0,
+              0
+            ]
+          },
+          "second_write": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "2ef91696888843319ba0af93e086c201",
+            "session": "other",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              0,
+              0,
+              0
+            ],
+            "V_write": [
+              0,
+              1,
+              0
+            ],
+            "write": {
+              "origin": "S2",
+              "sequence": 1,
+              "version": 2,
+              "session": "other",
+              "request_id": "2ef91696888843319ba0af93e086c201",
+              "key": "profile_name",
+              "value": "Bob"
+            },
+            "vector": [
+              0,
+              1,
+              0
+            ]
+          },
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "be79f11b22304c0abdf82dffd2025449",
+            "session": "other",
+            "server": "S3",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                0,
+                1,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              1,
+              0
+            ],
+            "V_write": [
+              0,
+              1,
+              0
+            ],
+            "vector_before": [
+              0,
+              0,
+              0
+            ],
+            "required": [
+              0,
+              1,
+              0
+            ],
+            "fetched": [
+              {
+                "source": "S1",
+                "target": "S3",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "source": "S2",
+                "target": "S3",
+                "ids": [
+                  [
+                    "S2",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "ready": true,
+            "vector": [
+              1,
+              1,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S2",
+              "sequence": 1,
+              "version": 2,
+              "session": "other",
+              "request_id": "2ef91696888843319ba0af93e086c201",
+              "key": "profile_name",
+              "value": "Bob"
+            }
+          }
+        }
+      },
+      "background-replication": {
+        "passed": true,
+        "cleanup_verified": true,
+        "evidence": {
+          "initial_stale_vector": [
+            0,
+            0,
+            0
+          ],
+          "read": {
+            "ok": true,
+            "node": "PROXY",
+            "request_id": "f3782e5a210047c88378f74801a6dd72",
+            "session": "client",
+            "server": "S2",
+            "session_before": {
+              "guarantees": "both",
+              "V_read": [
+                0,
+                0,
+                0
+              ],
+              "V_write": [
+                1,
+                0,
+                0
+              ]
+            },
+            "guarantees": "both",
+            "V_read": [
+              1,
+              0,
+              0
+            ],
+            "V_write": [
+              1,
+              0,
+              0
+            ],
+            "vector_before": [
+              1,
+              0,
+              0
+            ],
+            "required": [
+              1,
+              0,
+              0
+            ],
+            "fetched": [],
+            "ready": true,
+            "vector": [
+              1,
+              0,
+              0
+            ],
+            "found": true,
+            "record": {
+              "origin": "S1",
+              "sequence": 1,
+              "version": 1,
+              "session": "client",
+              "request_id": "866036e0c21043dda7e47f190b3e37b4",
+              "key": "profile_name",
+              "value": "Alice"
+            }
+          },
+          "background_events": {
+            "S2": [
+              {
+                "node": "S2",
+                "event": "background_applied",
+                "monotonic_ns": 85595375000000,
+                "utc": "2026-12-16T16:04:29.473170+00:00",
+                "source": "S1",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ],
+                "vector": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "S3": [
+              {
+                "node": "S3",
+                "event": "background_applied",
+                "monotonic_ns": 85594859000000,
+                "utc": "2026-12-16T16:04:28.956182+00:00",
+                "source": "S1",
+                "ids": [
+                  [
+                    "S1",
+                    1
+                  ]
+                ],
+                "vector": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "ruff_check": {
+      "command": [
+        "ruff",
+        "check",
+        "session_proxy_lab",
+        "tests",
+        "tools"
+      ],
+      "passed": true
+    },
+    "ruff_format": {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "session_proxy_lab",
+        "tests",
+        "tools"
+      ],
+      "passed": true
+    },
+    "syntax": {
+      "passed": true,
+      "python_files": 17
+    }
+  },
+  "failure_cleanup": {
+    "assertion_failure": {
+      "passed": true,
+      "cleanup_verified": true,
+      "reported_passed": false
+    },
+    "keyboard_interrupt": {
+      "passed": true,
+      "exit_code": 130,
+      "all_nodes_stopped": true,
+      "all_ports_closed": true
+    }
+  },
+  "source_sha256": {
+    "session_proxy_lab/__init__.py": "9929ae90eb747825bdba28c854b7d3f6a868489e1b2b62a9ef1bd2699fe9316e",
+    "session_proxy_lab/__main__.py": "032e878780dfa4549b55d3f34ba7e3dddb7f11b9d450bf99adea26093c7c1329",
+    "session_proxy_lab/cli.py": "aa803c8be939a5c8e97e25c6e144b69c632d8c0e06ccaa0ad9d5eec677044282",
+    "session_proxy_lab/config.py": "08b26b80fe146291ec31ebb6c4c9bd3841909b4b6c59452d00ff2ef848cfa0b3",
+    "session_proxy_lab/harness.py": "a702542b105cca92e28ef629ce26d6ab839ffba27d0308fcffb480c0bb41ef60",
+    "session_proxy_lab/model.py": "d05b1d52e03528f8387cf6a473b4155db4c09f0943b8a2f8b191ec9b927be993",
+    "session_proxy_lab/protocol.py": "b84214949b14b12f5a81928ce5d707e9c7727757b4264e6dac9f3b6ef2186590",
+    "session_proxy_lab/scenarios.py": "ba2f6ca683c9e4a14c0fdec8d14b69202b7babc4cd6cadc516dd65d8712456b2",
+    "session_proxy_lab/service.py": "5fa9da8ad0dea916474f635ffff3686062d4a1d2f2391e06c10c2ce37d4c9b73",
+    "session_proxy_lab/trace.py": "9415b4c0f4ff0685b72400c289e887d7d60829b6b80573bc7524b56b2f027542",
+    "tests/__init__.py": "0ed4d4eb8df5264b60223d12d3cb1d6a4a46375c76c88483f58e61d57de5bd36",
+    "tests/test_config.py": "2932f469b706db599ff2258856d3b2105edebaed29e025ac8861f289f698efbc",
+    "tests/test_integration.py": "8c454ada811115982a81b71b9259428e69f8256d7036e7259c92caed7033c0a7",
+    "tests/test_model.py": "302fb711f57a8fc3f82be5e346595e69618b12e12156f2ef2a414c6036e17c07",
+    "tests/test_protocol.py": "7b041d3509f99fec535dacd99e6740e00f6f864e5442cbd4ad597a7f5160d9bf",
+    "tools/build_report.py": "adec9154c87aca3e7bce8a93d8a648b461100055225493e4381756770472da87",
+    "tools/package_submission.py": "a4576a381cd5be0545872127e2333ad4e9c8453501c0d157ee7475f9e47bce33"
+  },
+  "submission_extraction": {
+    "checksum_files": 26,
+    "default_demo": {
+      "passed": true,
+      "scenarios": 3,
+      "cleanup_verified": true,
+      "seconds": 8.687
+    },
+    "unittest": {
+      "passed": true,
+      "returncode": 0,
+      "seconds": 33.11,
+      "passed_tests": 51
+    }
+  },
+  "pdf_review": {
+    "pages": 4,
+    "unicode_extraction_passed": true,
+    "visual_review_passed": true,
+    "page_bounds_passed": true
+  }
+}

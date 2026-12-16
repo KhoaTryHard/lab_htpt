@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+runs/
+tmp/
+*.egg-info/
+build/
+/Lect07_consistency_models.pdf
+/Distributed systems principles and paradigms 2nd edition.pdf
+/output/*.zip

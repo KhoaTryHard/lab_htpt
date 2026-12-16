@@ -11,6 +11,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect3](lab_lect3/README.md) | Time and synchronization | Mô phỏng Lamport clock và vector clock |
 | [lab_lect4](lab_lect4/README.md) | Processes and coordination | Ring leader election, kiểm thử và báo cáo kiến trúc |
 | [lab_lect5](lab_lect5/) | Transactions and fault tolerance | Chỉ có tài liệu PDF; chưa có mã triển khai |
+| [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
 
@@ -85,6 +86,19 @@ Demo dùng cổng localhost 55000–55004 và tự kết thúc sau khi xác minh
 ### Lab 5 — Tài liệu
 
 Đọc slide `lab_lect5/Lect05_transactions_and_fault_tolerance.pdf`. Lab này chưa có chương trình hoặc bộ kiểm thử.
+
+### Lab 7 — Client-Centric Session Proxy
+
+```powershell
+Push-Location lab_lect7
+python -m session_proxy_lab
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+Demo tự khởi động và đóng bốn tiến trình TCP; chương trình chỉ dùng thư viện chuẩn
+Python 3.11+. Xem [hướng dẫn Lab 7](lab_lect7/README.md) để chạy đủ tám kịch bản,
+đọc báo cáo thiết kế và tạo gói ZIP nộp bài.
 
 ## Kiểm tra đã ghi nhận khi gom repo
 

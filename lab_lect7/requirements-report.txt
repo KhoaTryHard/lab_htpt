@@ -1,0 +1,2 @@
+# Chỉ cần để tạo lại PDF; chương trình và tests không cần package bên ngoài.
+reportlab==4.4.4
