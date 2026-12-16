@@ -1,4 +1,5 @@
-"""Synchronous WAL. A complete corrupt record is never silently skipped."""
+"""Ghi WAL dong bo bang flush/fsync, phuc hoi duoi ghi do va bao loi ban ghi hong.
+Dung canonical tu protocol.py; cung cap WAL cho nodes.py va loi log cho state.py."""
 
 import json
 import os
@@ -31,14 +32,21 @@ class WAL:
                         record = json.loads(line.decode("utf-8"))
                     except (ValueError, UnicodeError) as exc:
                         raise LogCorruption(f"Invalid WAL record {index}") from exc
-                    if (not isinstance(record, dict)
-                            or set(record) != {"seq", "event", "tx_id", "data"}
-                            or type(record["seq"]) is not int or record["seq"] != index
-                            or not isinstance(record["event"], str)
-                            or not isinstance(record["data"], dict)
-                            or (record["tx_id"] is not None
-                                and not isinstance(record["tx_id"], str))):
-                        raise LogCorruption(f"Invalid WAL structure/sequence at {index}")
+                    if (
+                        not isinstance(record, dict)
+                        or set(record) != {"seq", "event", "tx_id", "data"}
+                        or type(record["seq"]) is not int
+                        or record["seq"] != index
+                        or not isinstance(record["event"], str)
+                        or not isinstance(record["data"], dict)
+                        or (
+                            record["tx_id"] is not None
+                            and not isinstance(record["tx_id"], str)
+                        )
+                    ):
+                        raise LogCorruption(
+                            f"Invalid WAL structure/sequence at {index}"
+                        )
                     self.records.append(record)
                 if complete != len(raw):
                     stream.seek(complete)
@@ -50,9 +58,15 @@ class WAL:
 
     def append(self, event, tx_id=None, **data):
         if self.failed:
-            raise StorageError("WAL is poisoned after a failed append; restart required")
-        record = {"seq": len(self.records) + 1, "event": event,
-                  "tx_id": tx_id, "data": data}
+            raise StorageError(
+                "WAL is poisoned after a failed append; restart required"
+            )
+        record = {
+            "seq": len(self.records) + 1,
+            "event": event,
+            "tx_id": tx_id,
+            "data": data,
+        }
         raw = (canonical(record) + "\n").encode("utf-8")
         try:
             with self.path.open("ab") as stream:
