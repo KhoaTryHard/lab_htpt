@@ -1,4 +1,5 @@
-"""Configuration shared by CLI, servers and the process test harness."""
+"""Doc va kiem tra cau hinh dia chi node, thu muc WAL, du lieu va thoi gian cho.
+Cung cap Config cho cli.py, nodes.py, harness.py va PARTICIPANTS cho protocol.py, state.py."""
 
 import json
 from dataclasses import dataclass

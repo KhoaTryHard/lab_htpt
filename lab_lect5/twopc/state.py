@@ -1,4 +1,5 @@
-"""Pure validation and state transitions, also used to validate WAL replay."""
+"""Quan ly trang thai giao dich, dieu kien commit va tai lap du lieu/khoa tu WAL.
+Dung config.py, protocol.py va loi tu wal.py; cung cap xu ly trang thai cho nodes.py."""
 
 from dataclasses import dataclass, field
 

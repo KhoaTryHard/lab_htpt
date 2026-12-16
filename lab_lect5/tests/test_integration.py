@@ -1,3 +1,6 @@
+"""Kiem thu 2PC qua TCP va tien trinh that: commit, abort, tiem loi va phuc hoi.
+Dung Cluster/kich ban tu twopc/harness.py, ket hop config.py, nodes.py va protocol.py."""
+
 import asyncio
 import json
 import subprocess

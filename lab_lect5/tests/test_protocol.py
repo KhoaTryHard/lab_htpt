@@ -1,3 +1,6 @@
+"""Kiem thu dong khung TCP, JSON loi, gioi han kich thuoc va het thoi gian cho.
+Dung cac ham trong twopc/protocol.py de kiem tra truyen nhan thong diep."""
+
 import asyncio
 import unittest
 

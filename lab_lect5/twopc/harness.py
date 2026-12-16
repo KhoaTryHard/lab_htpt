@@ -1,8 +1,5 @@
-"""Real-process cluster control, shared by demos and integration tests.
-
-The harness may inspect logs as test evidence. Running nodes never read another
-node's files. Polls wait on observable conditions and always have deadlines.
-"""
+"""Quan ly cum tien trinh that, tiem loi va phuc hoi; cho co han theo trang thai.
+Dung config.py, protocol.py va khoi chay nodes.py qua CLI; phuc vu cli.py, test_integration.py."""
 
 import asyncio
 import json

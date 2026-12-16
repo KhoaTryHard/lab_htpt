@@ -1,4 +1,5 @@
-"""Synchronous WAL. A complete corrupt record is never silently skipped."""
+"""Ghi WAL dong bo bang flush/fsync, phuc hoi duoi ghi do va bao loi ban ghi hong.
+Dung canonical tu protocol.py; cung cap WAL cho nodes.py va loi log cho state.py."""
 
 import json
 import os

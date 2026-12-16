@@ -1,3 +1,6 @@
+"""Kiem thu WAL, thu tu fsync, chuyen trang thai va tai lap giao dich sau su co.
+Dung config.py, harness.py, nodes.py, protocol.py, state.py va wal.py trong goi twopc."""
+
 import asyncio
 import tempfile
 import unittest

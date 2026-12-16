@@ -1,4 +1,5 @@
-"""Bounded newline-framed JSON RPC over TCP; no shared-memory transport."""
+"""Dinh nghia RPC JSON qua TCP, dong khung bang xuong dong va kiem tra du lieu 2PC.
+Dung PARTICIPANTS tu config.py; cung cap ham cho nodes.py, cli.py, harness.py, state.py va wal.py."""
 
 import asyncio
 import hashlib

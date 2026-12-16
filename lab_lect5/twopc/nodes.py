@@ -1,6 +1,5 @@
-"""Async TCP servers. State/WAL sections contain no awaits and are serialized
-by the event loop; network waits never hold a state lock.
-"""
+"""Trien khai coordinator va participant TCP; ghi WAL/chuyen trang thai khong xen await.
+Dung config.py, protocol.py, state.py va wal.py; duoc cli.py khoi chay."""
 
 import asyncio
 import os

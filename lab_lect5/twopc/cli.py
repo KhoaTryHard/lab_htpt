@@ -1,4 +1,5 @@
-"""Command-line entry points for servers, clients and reproducible demos."""
+"""Xu ly lenh khoi dong server, gui giao dich va chay demo 2PC.
+Dung config.py, nodes.py, protocol.py, harness.py va wal.py; duoc __main__.py goi."""
 
 import argparse
 import asyncio
