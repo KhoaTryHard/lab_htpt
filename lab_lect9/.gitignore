@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.github/
+runs/
+tmp/
+*.egg-info/
+build/
+*.key
+/output/submission/
+/Distributed systems principles and paradigms 2nd edition.pdf

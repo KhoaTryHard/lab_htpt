@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-rpc-kdc-lab"
+version = "1.0.0"
+description = "Lect09: three TCP processes, Needham-Schroeder, AES-CBC and HMAC"
+requires-python = ">=3.12"
+dependencies = ["cryptography==50.0.2"]
+
+[project.scripts]
+secure-rpc = "secure_rpc_lab.cli:main"
+
+[tool.setuptools]
+packages = ["secure_rpc_lab"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
