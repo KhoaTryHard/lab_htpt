@@ -1,0 +1,1182 @@
+{
+  "verified_at": "2026-12-17T16:22:39.860889+07:00",
+  "python": "3.12.10",
+  "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
+  "branch": "version/20261217-160818-complete-lab8-gossip-quorum",
+  "base_commit": "7646ad3761e5bd08a9934dfa0c230783c31bd9c2",
+  "checks": {
+    "unittest": {
+      "passed": true,
+      "command": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-E",
+        "-S",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 300.235,
+      "output_sha256": "2dd2c3070b33dfbeb12da198ae33eab0441eb50ee084237c01645b1b42bd6ab7",
+      "total": 36,
+      "passed_tests": 36
+    },
+    "default_demo": {
+      "passed": true,
+      "command": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-E",
+        "-S",
+        "-B",
+        "-m",
+        "gossip_quorum_lab"
+      ],
+      "returncode": 0,
+      "seconds": 39.328,
+      "output_sha256": "e44019ccf4d20f25498034d7ee9be54b273dc95e3d5c822fb2c95ddf78e73d0f",
+      "scenarios": {
+        "slide38": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "push-pull": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "availability": {
+          "passed": true,
+          "cleanup_verified": true
+        }
+      },
+      "evidence": [
+        {
+          "scenario": "slide38",
+          "passed": true,
+          "evidence": {
+            "write": {
+              "node": "PROXY",
+              "request_id": "22a38a4ba3944f848dba8a8586355b5e",
+              "ok": true,
+              "key": "user1",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "Bob",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S3",
+                "S1",
+                "S2"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "stale_before_sync": [
+              "S4",
+              "S5"
+            ],
+            "sync": {
+              "node": "S3",
+              "request_id": "c875b25a8b534fc8bf37c17484d933ba",
+              "ok": true,
+              "peer": "S4",
+              "pulled": [],
+              "pushed": [
+                "user1"
+              ]
+            },
+            "delete": {
+              "node": "PROXY",
+              "request_id": "57ad580c142644baa934c3d147bad74b",
+              "ok": true,
+              "key": "user1",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": null,
+                "version_number": 2,
+                "is_tombstone": true
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S3",
+                "S1",
+                "S2"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "converged": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ]
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "push-pull",
+          "passed": true,
+          "evidence": {
+            "node": "S1",
+            "request_id": "5b52c2605ec848f3890961afae80a82a",
+            "ok": true,
+            "peer": "S5",
+            "pulled": [
+              "right0",
+              "right1",
+              "right2",
+              "right3",
+              "right4",
+              "right5",
+              "right6"
+            ],
+            "pushed": [
+              "left0",
+              "left1",
+              "left2",
+              "left3",
+              "left4",
+              "left5",
+              "left6"
+            ]
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "availability",
+          "passed": true,
+          "evidence": {
+            "two_failures": {
+              "write": {
+                "node": "PROXY",
+                "request_id": "1422efa5c895420cabe91c75f165876f",
+                "ok": true,
+                "key": "available",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "three-alive",
+                  "version_number": 1,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S2",
+                  "S1",
+                  "S3"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              "read": {
+                "node": "PROXY",
+                "request_id": "88f4bf17decc445dabfd27c5e71277c8",
+                "ok": true,
+                "key": "available",
+                "nr": 3,
+                "nw": 3,
+                "acknowledgements": 3,
+                "observed": {
+                  "S3": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  },
+                  "S1": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  },
+                  "S2": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  }
+                },
+                "found": true,
+                "value": "three-alive",
+                "record": {
+                  "value": "three-alive",
+                  "version_number": 1,
+                  "is_tombstone": false
+                }
+              }
+            },
+            "three_failures": {
+              "write": {
+                "node": "PROXY",
+                "request_id": "0624805225af44eab28dea7f15176a05",
+                "ok": false,
+                "phase": "vote",
+                "acknowledgements": 2,
+                "required": 3,
+                "uncertain": false,
+                "error": {
+                  "code": "QUORUM_UNAVAILABLE",
+                  "message": "not enough vote responses"
+                }
+              },
+              "read": {
+                "node": "PROXY",
+                "request_id": "9c577db024a3483792ed92389f2486e5",
+                "ok": false,
+                "phase": "read",
+                "acknowledgements": 2,
+                "required": 3,
+                "uncertain": false,
+                "error": {
+                  "code": "QUORUM_UNAVAILABLE",
+                  "message": "not enough read responses"
+                }
+              }
+            }
+          },
+          "cleanup_verified": true
+        }
+      ]
+    },
+    "all_demo": {
+      "passed": true,
+      "command": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-E",
+        "-S",
+        "-B",
+        "-m",
+        "gossip_quorum_lab",
+        "demo",
+        "--scenario",
+        "all"
+      ],
+      "returncode": 0,
+      "seconds": 110.766,
+      "output_sha256": "92b8015cd402dcdb89f7bd24d6d000efe4386550793d53230748d525a9a61d11",
+      "scenarios": {
+        "slide38": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "push-pull": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "tombstone": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "availability": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "rowa": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "background": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "retry-order": {
+          "passed": true,
+          "cleanup_verified": true
+        },
+        "uncertain-write": {
+          "passed": true,
+          "cleanup_verified": true
+        }
+      },
+      "evidence": [
+        {
+          "scenario": "slide38",
+          "passed": true,
+          "evidence": {
+            "write": {
+              "node": "PROXY",
+              "request_id": "a4e4a96588e7412e83e29cb2324db307",
+              "ok": true,
+              "key": "user1",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "Bob",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S2",
+                "S1",
+                "S3"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "stale_before_sync": [
+              "S4",
+              "S5"
+            ],
+            "sync": {
+              "node": "S3",
+              "request_id": "d908da7ad3b744a7a99868a51a6fab6a",
+              "ok": true,
+              "peer": "S4",
+              "pulled": [],
+              "pushed": [
+                "user1"
+              ]
+            },
+            "delete": {
+              "node": "PROXY",
+              "request_id": "ad549093555748a69ca0d94e94259a2c",
+              "ok": true,
+              "key": "user1",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": null,
+                "version_number": 2,
+                "is_tombstone": true
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "converged": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ]
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "push-pull",
+          "passed": true,
+          "evidence": {
+            "node": "S1",
+            "request_id": "2fe2678f8c8a4caa907502dede0c90a3",
+            "ok": true,
+            "peer": "S5",
+            "pulled": [
+              "right0",
+              "right1",
+              "right2",
+              "right3",
+              "right4",
+              "right5",
+              "right6"
+            ],
+            "pushed": [
+              "left0",
+              "left1",
+              "left2",
+              "left3",
+              "left4",
+              "left5",
+              "left6"
+            ]
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "tombstone",
+          "passed": true,
+          "evidence": {
+            "old": {
+              "node": "PROXY",
+              "request_id": "b9f0e92f4e344f00bd66412bbc3ea289",
+              "ok": true,
+              "key": "deleted",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "old",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "delete": {
+              "node": "PROXY",
+              "request_id": "08f2b7051bea4151961b0e7eaf09e2af",
+              "ok": true,
+              "key": "deleted",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": null,
+                "version_number": 2,
+                "is_tombstone": true
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S2",
+                "S1",
+                "S3"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "read": {
+              "node": "PROXY",
+              "request_id": "f454cea745464e079416f146ef7d22ae",
+              "ok": true,
+              "key": "deleted",
+              "nr": 3,
+              "nw": 3,
+              "acknowledgements": 3,
+              "observed": {
+                "S2": {
+                  "value": null,
+                  "version_number": 2,
+                  "is_tombstone": true
+                },
+                "S1": {
+                  "value": null,
+                  "version_number": 2,
+                  "is_tombstone": true
+                },
+                "S3": {
+                  "value": null,
+                  "version_number": 2,
+                  "is_tombstone": true
+                }
+              },
+              "found": false,
+              "value": null,
+              "record": {
+                "value": null,
+                "version_number": 2,
+                "is_tombstone": true
+              }
+            }
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "availability",
+          "passed": true,
+          "evidence": {
+            "two_failures": {
+              "write": {
+                "node": "PROXY",
+                "request_id": "b1e225bb04a743fca2335fbbf5607d28",
+                "ok": true,
+                "key": "available",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "three-alive",
+                  "version_number": 1,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S2",
+                  "S3",
+                  "S1"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              "read": {
+                "node": "PROXY",
+                "request_id": "863144adbab145409cc4506faca7bd18",
+                "ok": true,
+                "key": "available",
+                "nr": 3,
+                "nw": 3,
+                "acknowledgements": 3,
+                "observed": {
+                  "S1": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  },
+                  "S3": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  },
+                  "S2": {
+                    "value": "three-alive",
+                    "version_number": 1,
+                    "is_tombstone": false
+                  }
+                },
+                "found": true,
+                "value": "three-alive",
+                "record": {
+                  "value": "three-alive",
+                  "version_number": 1,
+                  "is_tombstone": false
+                }
+              }
+            },
+            "three_failures": {
+              "write": {
+                "node": "PROXY",
+                "request_id": "d4bd82f2397f426b9e38368affe67b36",
+                "ok": false,
+                "phase": "vote",
+                "acknowledgements": 2,
+                "required": 3,
+                "uncertain": false,
+                "error": {
+                  "code": "QUORUM_UNAVAILABLE",
+                  "message": "not enough vote responses"
+                }
+              },
+              "read": {
+                "node": "PROXY",
+                "request_id": "d9c6308eb0234361b3a146149b560359",
+                "ok": false,
+                "phase": "read",
+                "acknowledgements": 2,
+                "required": 3,
+                "uncertain": false,
+                "error": {
+                  "code": "QUORUM_UNAVAILABLE",
+                  "message": "not enough read responses"
+                }
+              }
+            }
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "rowa",
+          "passed": true,
+          "evidence": {
+            "write": {
+              "node": "PROXY",
+              "request_id": "db0e373e6e15446aa8f5a96beed14436",
+              "ok": true,
+              "key": "rowa",
+              "nr": 1,
+              "nw": 5,
+              "record": {
+                "value": "all-five",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3",
+                "S4",
+                "S5"
+              ],
+              "replicas": [
+                "S3",
+                "S2",
+                "S1",
+                "S5",
+                "S4"
+              ],
+              "acknowledgements": 5,
+              "required": 5,
+              "uncertain": false
+            },
+            "failed": {
+              "node": "PROXY",
+              "request_id": "c7883312efff44db9c1145b57564d461",
+              "ok": false,
+              "phase": "vote",
+              "acknowledgements": 4,
+              "required": 5,
+              "uncertain": false,
+              "error": {
+                "code": "QUORUM_UNAVAILABLE",
+                "message": "not enough vote responses"
+              }
+            },
+            "read": {
+              "node": "PROXY",
+              "request_id": "bb8a08e4f82648458e13caf2be7e8ff4",
+              "ok": true,
+              "key": "rowa",
+              "nr": 1,
+              "nw": 5,
+              "acknowledgements": 1,
+              "observed": {
+                "S1": {
+                  "value": "all-five",
+                  "version_number": 1,
+                  "is_tombstone": false
+                }
+              },
+              "found": true,
+              "value": "all-five",
+              "record": {
+                "value": "all-five",
+                "version_number": 1,
+                "is_tombstone": false
+              }
+            }
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "background",
+          "passed": true,
+          "evidence": {
+            "write": {
+              "node": "PROXY",
+              "request_id": "1c494b50dc9f4a33b6f7569f48b8b150",
+              "ok": true,
+              "key": "background",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "automatic",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "delete": {
+              "node": "PROXY",
+              "request_id": "20b7bc2d8c91432d987f830a8b3b5c16",
+              "ok": true,
+              "key": "background",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": null,
+                "version_number": 2,
+                "is_tombstone": true
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S3",
+                "S2"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "ticks": {
+              "S1": 5,
+              "S2": 4,
+              "S3": 3,
+              "S4": 3,
+              "S5": 2
+            }
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "retry-order",
+          "passed": true,
+          "evidence": {
+            "first": {
+              "node": "PROXY",
+              "request_id": "repeat",
+              "ok": true,
+              "key": "retry",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "first",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S2",
+                "S3",
+                "S1"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            },
+            "repeat": {
+              "node": "PROXY",
+              "request_id": "repeat",
+              "ok": true,
+              "key": "retry",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "first",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S2",
+                "S3",
+                "S1"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false,
+              "replayed": true
+            },
+            "conflict": {
+              "node": "PROXY",
+              "request_id": "repeat",
+              "ok": false,
+              "error": {
+                "code": "REQUEST_CONFLICT",
+                "message": "request ID reused with different payload"
+              }
+            },
+            "concurrent": [
+              {
+                "node": "PROXY",
+                "request_id": "59dfec6bef4140eb8ee9842f563d7271",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "0",
+                  "version_number": 2,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S1",
+                  "S3",
+                  "S2"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              {
+                "node": "PROXY",
+                "request_id": "b5f31d957c9f4e17af6b2145bf701045",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "1",
+                  "version_number": 4,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S2",
+                  "S1",
+                  "S3"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              {
+                "node": "PROXY",
+                "request_id": "c0019f2bfc234e179d6b3f2b4af0700a",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "2",
+                  "version_number": 3,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S1",
+                  "S3",
+                  "S2"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              {
+                "node": "PROXY",
+                "request_id": "155d21f7171c4b24ba390c361ce7f873",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "3",
+                  "version_number": 5,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S2",
+                  "S1",
+                  "S3"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              {
+                "node": "PROXY",
+                "request_id": "a8a80be1a7534942a73fce66e8437eb0",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "4",
+                  "version_number": 6,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S2",
+                  "S1",
+                  "S3"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              },
+              {
+                "node": "PROXY",
+                "request_id": "9a1fac4923424861bc15377734e93e34",
+                "ok": true,
+                "key": "concurrent",
+                "nr": 3,
+                "nw": 3,
+                "record": {
+                  "value": "5",
+                  "version_number": 7,
+                  "is_tombstone": false
+                },
+                "targets": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "replicas": [
+                  "S3",
+                  "S2",
+                  "S1"
+                ],
+                "acknowledgements": 3,
+                "required": 3,
+                "uncertain": false
+              }
+            ]
+          },
+          "cleanup_verified": true
+        },
+        {
+          "scenario": "uncertain-write",
+          "passed": true,
+          "evidence": {
+            "timeout": {
+              "node": "PROXY",
+              "request_id": "uncertain-id",
+              "ok": false,
+              "key": "uncertain",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "applied",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S2"
+              ],
+              "acknowledgements": 2,
+              "required": 3,
+              "uncertain": true,
+              "error": {
+                "code": "WRITE_UNCERTAIN",
+                "message": "write may be applied; retry same ID and payload"
+              }
+            },
+            "retry": {
+              "node": "PROXY",
+              "request_id": "uncertain-id",
+              "ok": true,
+              "key": "uncertain",
+              "nr": 3,
+              "nw": 3,
+              "record": {
+                "value": "applied",
+                "version_number": 1,
+                "is_tombstone": false
+              },
+              "targets": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "replicas": [
+                "S1",
+                "S3",
+                "S2"
+              ],
+              "acknowledgements": 3,
+              "required": 3,
+              "uncertain": false
+            }
+          },
+          "cleanup_verified": true
+        }
+      ]
+    },
+    "ruff": {
+      "passed": true,
+      "command": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "gossip_quorum_lab",
+        "tests",
+        "tools"
+      ],
+      "returncode": 0,
+      "seconds": 1.422,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "passed": true,
+      "command": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "gossip_quorum_lab",
+        "tests",
+        "tools"
+      ],
+      "returncode": 0,
+      "seconds": 0.89,
+      "output_sha256": "a0a0f191878d553ae2b88299d5ead34d7a6367937ff1bd9e304fb73059c83f8a"
+    }
+  },
+  "syntax": {
+    "passed": true
+  },
+  "quorum": {
+    "valid_policies": 12,
+    "tcp_read_write_subsets": 321
+  },
+  "source_hashes": {
+    "gossip_quorum_lab/__init__.py": "65d08e6fa2aba966ad5ea7d63c48024e77f6ada3282607731c892b83f730f35f",
+    "gossip_quorum_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "gossip_quorum_lab/cli.py": "c5302de26921d21a50d6a6a529b3382e524664b469553e0e4d81bbe34d2033d1",
+    "gossip_quorum_lab/config.py": "711dc274c22541a787b9d46930d0146c49b6a64cd96560b3eab5ba2643255589",
+    "gossip_quorum_lab/harness.py": "7dad3c2592e1e99e3937e0a8444f95e87e07050127b985eb5f562433ef3e6566",
+    "gossip_quorum_lab/model.py": "b9b3f2ad116bb921056e0a650d855aa14dd33c32aece9758aee5a804d0109d0c",
+    "gossip_quorum_lab/protocol.py": "9b0262cd1ee9c5e27d2a51161a3fbae1367acc1ce1463e3908cbe780d5e19e01",
+    "gossip_quorum_lab/proxy.py": "b43e1e6589e050a17bfb7e56fad142e6876d50d5c17b11f2b6a1af23cb05d601",
+    "gossip_quorum_lab/replica.py": "f35db9baa88a1f59057fc18ca1b25ae7ef0a40b392c2d6199515f04daacb806c",
+    "gossip_quorum_lab/scenarios.py": "e7ede26fc60a2c495a5114894bcc0397327ecb3123f0a61697ba4be224515639",
+    "gossip_quorum_lab/service.py": "a1df901a2e0841b74ae9f4a8798a6e7b293127817f7114c6aecabdcda7830097",
+    "gossip_quorum_lab/trace.py": "bf2fb272f497e42c738b142f470e516dc551e8ba1c6d426e2182b9c044a4b58b",
+    "tests/__init__.py": "abe466e14a6280c297e7bd648bfb5c7e66f555011163f63236e50ee8aec201ba",
+    "tests/test_integration.py": "b8965734d5ed7b7bdc4850e697382740374a1ff79a1e7a764a242f3d5e7d0cd9",
+    "tests/test_model.py": "b5fd51e77b22509eb147459bdb70e798b5c24b79556065e05b741a19966ebd4e",
+    "tests/test_protocol.py": "f06916830f72338c14a69480cce7cda040a3fb0d821d4ea83345ff203b4dc5aa",
+    "tools/build_report.py": "a071cee7dc3a496df50b227bcfbba12ae6c4413db1e4a2bdb4e459232a1db5cd",
+    "tools/package_submission.py": "7a640eb8233add730fd10d7996216f1bb32decb767ac3101b5a604ab38a54da9",
+    "tools/verify.py": "c391641c0d6ebd3d74295ac5fd2bd6a129d8cfd970eed075cdcfd007d2ff7623",
+    "config.json": "2e4bfcc78dcc1b91b179eab3e9254aedf394fa6ea4ff294c48540fe3aa9dc1ac",
+    "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
+    "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
+  },
+  "log_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect8\\runs\\final-verification",
+  "additional_python311": {
+    "passed": true,
+    "python": "3.11.15",
+    "gossip_without_proxy": true,
+    "measured_tick_intervals_seconds": {
+      "S1": [
+        2.609,
+        2.516,
+        2.0
+      ],
+      "S2": [
+        2.516,
+        2.031
+      ],
+      "S3": [
+        2.031
+      ],
+      "S4": [
+        2.0
+      ],
+      "S5": [
+        2.031
+      ]
+    },
+    "selected_peers": {
+      "S1": [
+        "S2",
+        "S3",
+        "S3",
+        "S4"
+      ],
+      "S2": [
+        "S4",
+        "S3",
+        "S3"
+      ],
+      "S3": [
+        "S5",
+        "S2"
+      ],
+      "S4": [
+        "S3",
+        "S2"
+      ],
+      "S5": [
+        "S3",
+        "S1"
+      ]
+    },
+    "cleanup_verified": true
+  },
+  "standalone": {
+    "passed": true,
+    "extracted_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect8\\tmp\\standalone-9558ff90c7804b0fb6214f878038426e\\lab_lect8",
+    "python": "3.12.10",
+    "pythonpath_removed": true,
+    "site_disabled": true,
+    "source_hashes_match": true,
+    "cleanup_verified": true,
+    "checks": {
+      "unittest": {
+        "passed": true,
+        "seconds": 328.89,
+        "returncode": 0,
+        "output_sha256": "a0e1afaa3ee1f0299d6bccf458e80c894123de485c141039372077ebe04d78b2",
+        "total": 36
+      },
+      "default_demo": {
+        "passed": true,
+        "seconds": 39.735,
+        "returncode": 0,
+        "output_sha256": "24ddebc13ef003b888ab47431057179bcec3fca67993f945eb095cf987a5ad24"
+      }
+    }
+  }
+}

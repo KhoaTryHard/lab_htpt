@@ -12,6 +12,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect4](lab_lect4/README.md) | Processes and coordination | Ring leader election, kiểm thử và báo cáo kiến trúc |
 | [lab_lect5](lab_lect5/) | Transactions and fault tolerance | Chỉ có tài liệu PDF; chưa có mã triển khai |
 | [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
+| [lab_lect8](lab_lect8/README.md) | Gossip và quorum | 5 replica TCP, Gifford voting, Push-Pull hai giây, tombstone, demo và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
 
@@ -99,6 +100,20 @@ Pop-Location
 Demo tự khởi động và đóng bốn tiến trình TCP; chương trình chỉ dùng thư viện chuẩn
 Python 3.11+. Xem [hướng dẫn Lab 7](lab_lect7/README.md) để chạy đủ tám kịch bản,
 đọc báo cáo thiết kế và tạo gói ZIP nộp bài.
+
+### Lab 8 — Gossip & Quorum Simulator
+
+```powershell
+Push-Location lab_lect8
+python -m gossip_quorum_lab
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+Python 3.11+, chỉ dùng thư viện chuẩn. Demo tự mở và đóng proxy cùng năm replica
+TCP; trình bày ghi Bob, Push-Pull, tombstone và quorum khi node crash. Xem
+[hướng dẫn Lab 8](lab_lect8/README.md) để chạy đủ tám kịch bản, đọc báo cáo PDF
+và chuẩn bị thư mục source để tự nén khi nộp bài.
 
 ## Kiểm tra đã ghi nhận khi gom repo
 

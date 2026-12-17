@@ -1,0 +1,18 @@
+{
+  "addresses": {
+    "PROXY": {"host": "127.0.0.1", "port": 58180},
+    "S1": {"host": "127.0.0.1", "port": 58181},
+    "S2": {"host": "127.0.0.1", "port": 58182},
+    "S3": {"host": "127.0.0.1", "port": 58183},
+    "S4": {"host": "127.0.0.1", "port": 58184},
+    "S5": {"host": "127.0.0.1", "port": 58185}
+  },
+  "nr": 3,
+  "nw": 3,
+  "gossip": true,
+  "gossip_interval": 2.0,
+  "peer_timeout": 0.6,
+  "operation_timeout": 2.0,
+  "batch_size": 16,
+  "output": "runs/manual/trace"
+}
