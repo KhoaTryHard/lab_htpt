@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-17T16:46:20.544031+00:00",
+  "python": "3.12.10",
+  "cryptography": "50.0.2",
+  "checks": {
+    "tests": {
+      "passed": true,
+      "total": 24
+    },
+    "lint": {
+      "passed": true
+    },
+    "format": {
+      "passed": true
+    },
+    "dependencies": {
+      "passed": true
+    },
+    "slide39": {
+      "passed": true,
+      "join_blocks": 3,
+      "leave_blocks": 6,
+      "cleanup": true
+    },
+    "all": {
+      "passed": true,
+      "join_blocks": 3,
+      "leave_blocks": 6,
+      "cleanup": true
+    }
+  },
+  "complexity": [
+    {
+      "N": 8,
+      "height": 3,
+      "join_blocks": 3,
+      "leave_blocks": 6,
+      "keys_per_member": 4
+    },
+    {
+      "N": 16,
+      "height": 4,
+      "join_blocks": 4,
+      "leave_blocks": 8,
+      "keys_per_member": 5
+    },
+    {
+      "N": 32,
+      "height": 5,
+      "join_blocks": 5,
+      "leave_blocks": 10,
+      "keys_per_member": 6
+    },
+    {
+      "N": 64,
+      "height": 6,
+      "join_blocks": 6,
+      "leave_blocks": 12,
+      "keys_per_member": 7
+    }
+  ],
+  "secret_scan": "passed",
+  "source_hashes": {
+    "pyproject.toml": "efb632d7250bb8e34a9ac1ea26cecff567ca9a904715425a497959e82051baf0",
+    "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+    "secure_group_lab/__init__.py": "947b87b2f8d1dfbc0fc6d2d4793dd52f8784573f775b6d6086f458137a39b2ac",
+    "secure_group_lab/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "secure_group_lab/cli.py": "cd8fd26116233a2cc50e42353617d3859144f49351a8b1062080c52bea56353c",
+    "secure_group_lab/client.py": "554febe5070d9dbd5dffa18ffb682fe74262546f819e5a0ef8466206fc8bfcc2",
+    "secure_group_lab/crypto.py": "82a320517e5e37ab9963b09c329b65c130c69cb38eafe5e1b0a0f7d7d0c6a4d5",
+    "secure_group_lab/demo.py": "b208d346d41858bb04d000e9fca72c9d4c739d8c822a71a7a5958123acce5647",
+    "secure_group_lab/harness.py": "678f2423fa43d1319e4bd7e25b9c0eadd776cdc51b4e6e840364925a843f2dd8",
+    "secure_group_lab/lkh.py": "30973126219910876cd2450685c456d6ccf0a6282efcf67718e0960073698237",
+    "secure_group_lab/policy.py": "4a439ed6602e25b4d917c5c69758a0bbbb986fb2e58f2c7c54a6028d7f654cab",
+    "secure_group_lab/presentation.py": "c5df0998470245d99167c57f47a9e4d3a3ae8c49ba34c5413473ad00454f61cb",
+    "secure_group_lab/protocol.py": "0ff79e4a9aa40eccc3a4977ed33feb50b190a69f48927f27f1b3c9a05180d93f",
+    "secure_group_lab/server.py": "862590c1753514a69065f58b6f0812a68b6f9e25b25cbab5b7ed5a4265dfbc6a",
+    "secure_group_lab/trace.py": "951c76f1d38ca8a37131d8f5342f6a1743b2e349e95c686eb896620fcad11796",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_crypto_policy_protocol.py": "a20f8fe9fa25c99fb55fe5486ea4f3bc050bdeb6335b304e522dec2517cb0fe4",
+    "tests/test_integration.py": "7e6c8f9c514ff81168b271006a59a59bcbf6d0151fbffd039ee47d0b82669a02",
+    "tests/test_lkh.py": "baa0848fb87c86adcda8a31a99a1e4a9adc782e4b89ab36d489daaa95f9be28d",
+    "tests/test_presentation.py": "a80f215f14a42eb113e13017a922f3088855b10ef10f51ea223cc287186aacbc"
+  }
+}

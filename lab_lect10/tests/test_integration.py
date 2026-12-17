@@ -41,6 +41,18 @@ class IntegrationTests(unittest.TestCase):
             for name in ("join", "leave"):
                 result = evidence["checks"][name]
                 self.assertEqual(result["block_count"], len(result["rekey"]["blocks"]))
+            for name in ("abac_role", "abac_action", "abac_time"):
+                self.assertTrue(evidence["checks"][name]["no_delivery_verified"])
+            self.assertEqual(
+                evidence["checks"]["delivery"]["policy"]["time"], "10:00:00"
+            )
+            self.assertLessEqual(len([line for line in lines if line.strip()]), 24)
+            path = Path(directory) / "run"
+            saved = (path / "console.txt").read_text(encoding="utf-8")
+            self.assertNotIn(str(path.resolve()), saved)
+            self.assertTrue((path / "summary.txt").is_file())
+            self.assertIn('7/7 client đúng plaintext "Tin sau khi Client_7 rời"', saved)
+            self.assertNotIn('ciphertext":', saved)
 
     def test_cleanup_when_controller_is_interrupted(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -133,3 +145,33 @@ class FailureTests(unittest.TestCase):
         result = second.request("MULTICAST", action="MULTICAST", payload="no dispatch")
         self.assertEqual(result["reason"], "KEY_STATE_UNCERTAIN_RESTART_REQUIRED")
         self.assertEqual(second.deliveries, [])
+
+    def test_incorrect_plaintext_ack_is_not_reported_as_delivered(self):
+        first, second = self.client(1), self.client(2)
+        original = second.channel.send
+
+        def corrupt_ack(message):
+            if message.get("type") == "ACK" and "text" in message:
+                message = {**message, "text": "incorrect plaintext"}
+            original(message)
+
+        with patch.object(second.channel, "send", side_effect=corrupt_ack):
+            result = first.request(
+                "MULTICAST", action="MULTICAST", payload="correct plaintext"
+            )
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "PLAINTEXT_MISMATCH:2")
+
+    def test_policy_result_uses_server_attributes(self):
+        first, _ = self.client(1), self.client(2)
+        result = first.request(
+            "MULTICAST",
+            action="MULTICAST",
+            payload="test",
+            role="Subscriber",
+            time="19:00",
+        )
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["policy"]["role"], "Publisher")
+        self.assertEqual(result["policy"]["time"], "10:00:00")
+        self.assertEqual(result["policy"]["subject"], 1)

@@ -187,9 +187,21 @@ slide; các log kiểm chứng luôn mô tả chiều thời gian để tránh n
 Hai tính chất này không phải tuyên bố TLS Perfect Forward Secrecy.
 
 Client_1 xác nhận root mới, sau đó server chỉ báo Multicast Delivered khi đủ
-ACK giải mã thành công của bảy thành viên. Các bước ABAC DENY có kiểm tra
-không dispatch; kiểm tra GCM sửa ciphertext phải bị từ chối. Cuối demo xác
+ACK giải mã thành công của bảy thành viên. Server so plaintext từng ACK với
+payload đã gửi; demo đối chiếu chính xác cả tập người nhận và toàn bộ
+plaintext, không chỉ đếm ACK. Các bước ABAC DENY đối chiếu danh sách tin
+nhận trước/sau để chứng minh không có dispatch. Kiểm tra GCM sửa ciphertext
+phải bị từ chối. Cuối demo xác
 minh worker dừng, exit code bằng 0 và cổng server không còn nhận kết nối.
+
+Console chia ba phần LKH/AES, hai kiểm chứng bảo mật và ABAC, tối đa 24 dòng
+chính; các dòng mẫu tiếng Anh giữ nguyên thứ tự tương đối. Phần GIẢI MÃ hiển
+thị plaintext từ ACK đã kiểm chứng; ABAC hiển thị Subject, Role, Action và
+Time của kết quả server thực sự đánh giá. Phản hồi MULTICAST bổ sung trường
+policy cho cả ALLOW/DENY, không đổi các trường cũ. Lần chạy tạo console.txt,
+summary.txt dễ đọc và summary.json chi tiết. Console lưu trên đĩa dùng đường
+dẫn tương đối để còn đúng khi di chuyển thư mục; console trực tiếp in đường
+dẫn tuyệt đối tới summary.txt. Chế độ quiet chỉ xuất JSON trên stdout.
 
 ## 7. Kiểm chứng, tái lập và bàn giao
 
@@ -204,11 +216,15 @@ stdout, summary và trace thật vào docs/evidence. Tệp docs/verification.jso
 ghi thời điểm, phiên bản dependency, số tests, độ phức tạp và hash source.
 Phần kết quả thực tế được thêm vào PDF từ chính tệp kiểm chứng này.
 
-tools/prepare_submission.py xuất theo allowlist sau khi xác minh hash source,
-bằng chứng và báo cáo. tools/verify_submission.py kiểm tra SHA256SUMS, tạo
+Các công cụ phát triển nằm trong workspace. tools/prepare_submission.py xuất
+theo allowlist sau khi xác minh hash source, bằng chứng và báo cáo.
+tools/verify_submission.py kiểm tra SHA256SUMS, tạo
 venv sạch trong thư mục tạm rồi chạy tests và demo từ source đã xuất; không
 dùng source hoặc môi trường Lab 9. Bằng chứng độc lập có hash của bộ xuất,
-chỉ được kèm lại khi còn khớp. Không nộp khóa, venv, cache hay PDF giáo trình.
+chỉ được kèm lại khi còn khớp. Bộ nộp có README riêng, BaoCao_Lab10.pdf và
+HUONG_DAN_TRINH_BAY.md ngay thư mục gốc; evidence/ chứa console, summary,
+output tests và kết quả kiểm chứng. Công cụ tạo báo cáo, log phát triển,
+dependency phát triển, khóa, venv, cache và PDF giáo trình nằm ngoài bộ nộp.
 
 Các lệnh cài/chạy, khởi động terminal thủ công và vị trí bộ nộp ở README.
 Phiên bản được lưu vào nhánh Git riêng; commit và remote được kiểm tra sau

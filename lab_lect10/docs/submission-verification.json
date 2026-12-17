@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "verified_at": "2026-12-17T16:24:06.889449+00:00",
+  "verified_at": "2026-12-17T16:47:16.815884+00:00",
   "fresh_venv": true,
-  "tests": 20,
+  "tests": 24,
   "demo": {
     "passed": true,
     "checks": {
@@ -30,41 +30,87 @@
           "REKEY_NODE_ID": 0,
           "blocks": [
             {
-              "ciphertext": "JW0RPb3hT32s3jVDjZx0shLlD26aqQ340GW636IcaUQZq8t5vKhFSAgz05nCS/i687TcfSp19hEOSGmjnn3cGdWg64dGWt0K494NewAbNqsp/EHvfkBX/ipQ6UvZnevqLMCPKPFGrjhShg0Xwy8CBfn4WjU3CotrSxSjLZJG4Y9LA7719F1T0Q5eyqj0u9Nkwkr5PtoWUr6kgjR6ia9J8GoVWr9ofa03IGq8wfg6GEtRiamKNL3tsWD73z1DT+iVqTgVXSksvzW6cmXNcX+bwZKDxZHwibPG7MSmJLd/L1S49uUlRSu+x4PGWqCkc2lSwPk1xjVGxYf964CSuWNhhGvddBxqmjQ4Ung=",
+              "ciphertext": "A187wjyBEB/lDcvrjUMBTbqTeefEHbaQ+vlm9h2rJfrQ71SHPXSjJtG+KEEQiuruYb/re58Gyoas0W2TsNse0WjgWI0BiX7K9fMTymOH5WHrOJVJB1zjP8FHZLuulSqwz0xgziL/a5D3nWb0vqhsM+pyiOr5bUmF+ANVkSCxJcLl5GwcZOcsZCBCQ/PEUffYju8tynPI1uj8lOUARSP1Qc8ITgZqgQA6HA9D70ahqUphBmbW/YOTmqHuEvhtNRVSwdlesNh5nDhVU07rI1OkxrQ86vVuTZgp3HsoOz563S+20IJ43X220Oh+H1O3fauUCZFc5vFMDc49Mo+MPaPDfEm/fPF0PWhEbZE=",
               "meta": {
                 "epoch": 2,
                 "purpose": "REKEY",
                 "wrapping_node": 10,
                 "wrapping_version": 1
               },
-              "nonce": "bjx6frHwrVEAAAAf"
+              "nonce": "ZKES0W0GBWgAAAAf"
             },
             {
-              "ciphertext": "22LTrdI+Jz+SNkl9Li23Y3g0KAIeQ6AFaiJZme2nOOzsd5CKDBZE5xQZ8ONuV+31J9oI6Qrb20thcOCG9s6aSlWOF1fTKkmT5WGkY/9OMUR94iBbW3Ku1VetLJgYAUyDykEyZoFOCqHG61YR2qJs9gYKoP9BNw8ldPtgdTiKopaCeD37Lfbc7NeW0fRcAfqXQvwvGak9gzQHPHsEgPmBzBFv3EXFHL5T54dgHpwennoo5QdPkwOc",
+              "ciphertext": "VSaa0YF2kTU2qeN4VKVW0TtzVN+dPjw0KIk1dfGXqflzttbYVbYv988lP3KbbiRPIGyxWSnC88QDHdTLqRPkFx8YUbuL1UcRCOenJXHWebWWJ4mwADJIdtaGGVSTlbdJcplshBalqaAE0GUJJSxE9wAtAUxUyxq2/XHQdaSf30ezWH5nEIYQIJHmPa7LufmOfCzEgvcVnmGXxHw/WeusKcpqgZ/R6p9svrC2wqvpaXbzMQ+C/2f4",
               "meta": {
                 "epoch": 2,
                 "purpose": "REKEY",
                 "wrapping_node": 3,
                 "wrapping_version": 0
               },
-              "nonce": "bjx6frHwrVEAAAAg"
+              "nonce": "ZKES0W0GBWgAAAAg"
             },
             {
-              "ciphertext": "/O5+iN+QBNvnOgOYf91bIplABoxYIwN09js/e2gX1gAsGzzXdx75km0Gkgmh9KzS0O1XSAWxJSdeZJAk9GwLOoLEFdEBzCHYSDceHTdo1SHCtr600cG1y8gU6zT6AV8+12WaIg==",
+              "ciphertext": "2/9y1cdYEc+ybpsnVcbhC3Jhk6vxFNC+t/Lew6lHvBsiSElI3jf2DDiQ3Gf045jE30WzDTUzptXQaabV+YXlKGF+BN5ihLeQ0oF9PHxuIF3NIcizgq2iwwYFwMOHbhvV6Sfdsg==",
               "meta": {
                 "epoch": 2,
                 "purpose": "REKEY",
                 "wrapping_node": 2,
                 "wrapping_version": 0
               },
-              "nonce": "bjx6frHwrVEAAAAh"
+              "nonce": "ZKES0W0GBWgAAAAh"
             }
           ],
           "epoch": 2,
           "type": "REKEY"
         },
-        "request_id": "586675449cb14d728034e2eef4aced39",
-        "root": "1bb6ce6210b5c2ed116585234dea0124d7137de01c27b2624e19a036676d872b",
+        "request_id": "63a51393221b4297a0da5261234d8f48",
+        "root": "580730b225b455b0904cb9f4813505a2fe49156c2cc08ae5ff6dac0c65a14278",
+        "type": "RESULT"
+      },
+      "before_delivery": {
+        "dispatched": true,
+        "envelope": {
+          "ciphertext": "NUg54I6IJA31XpmhSr633y3aY+jDwbYqqh3I9l58LnbtRmTFvIJr5U/VAWITdgkxICU=",
+          "meta": {
+            "epoch": 2,
+            "purpose": "MULTICAST",
+            "sequence": 2
+          },
+          "nonce": "ZKES0W0GBWgAAAAr"
+        },
+        "ok": true,
+        "policy": {
+          "action": "MULTICAST",
+          "active": true,
+          "allowed": true,
+          "reason": "ALLOW",
+          "role": "Publisher",
+          "subject": 1,
+          "time": "10:00:00",
+          "timezone": "Asia/Saigon",
+          "window": "08:00:00-18:00:00"
+        },
+        "received": {
+          "1": "Xin chào nhóm",
+          "2": "Xin chào nhóm",
+          "3": "Xin chào nhóm",
+          "4": "Xin chào nhóm",
+          "5": "Xin chào nhóm",
+          "6": "Xin chào nhóm",
+          "7": "Xin chào nhóm",
+          "8": "Xin chào nhóm"
+        },
+        "recipients": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "request_id": "064a16d5114a4eeea38f9c1afc1df920",
         "type": "RESULT"
       },
       "leave_secrecy": {
@@ -91,93 +137,104 @@
           "REKEY_NODE_ID": 0,
           "blocks": [
             {
-              "ciphertext": "jDp6oJsOmSY8eQStzIVvq1QYDTQhaddRjcFpXTKoAA9J9u67xwFQPRWxqthdZ+bq7vkf+CK2P2Pza7v+GDqSDEMxs+H4JYJDYeWCsY0KmlwTnegmV85uZJzPqEuSliYPmlsHUeg=",
+              "ciphertext": "SndsxyUqyNdsd3IZmildDlLsbsNmjcoPAb/A6cbI40WnzxHcad842d2aJM0nKjMf6315EHZ7jfhO4l9Zkp8AafuDfs3lj+Lud+kvteDPgdw1aON23/gPG4hNXQIzSlF2n2ATCbs=",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 14,
                 "wrapping_version": 0
               },
-              "nonce": "bjx6frHwrVEAAAA1"
+              "nonce": "ZKES0W0GBWgAAAA1"
             },
             {
-              "ciphertext": "gbBb+0EV3WPHo/d4V8ppzgNHQ6V1Hwz6tMXiiixXPOZPlWOR5KW/tpxsODlR3L1/GNG17NxiAwojhbYBnKlhscdaDJEAg9tr/Gm7yK1bZcSepMHiBRnNzVtgqjnBZqZTlHzRHg==",
+              "ciphertext": "BEaKL0vE0wqvw7EIcjiEnwf5x6tiZFRvfjeQZ3C3hsbhItGZac2KSTzG/Ga+c72jv/bNEu/lUxXUmR3/uklXwmTDqD7GHrBVk3QC9FT2icnHfJGA4O1p9sQUnLV65g/plwhxzw==",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 14,
                 "wrapping_version": 3
               },
-              "nonce": "bjx6frHwrVEAAAA2"
+              "nonce": "ZKES0W0GBWgAAAA2"
             },
             {
-              "ciphertext": "2mHxqpzJuaEjrbEjC+4N+C1/VVNA9+gtF93MxDgp0DAhHM8OVhbfaLGAfYUblm8aZ+AK2lHUH/3Zo/3LOdeDhRlk3Mje5to3Tgy+Gw8qDjvvT1ngDfAf1/pZDtXqs4UiF58xag==",
+              "ciphertext": "/LDpTBHbuo6HtSBfuz5oTUK11vSlmiS3yZipEAsvI6m/vfoNBrlGFBeyma3UqJpmD4cZB1O+421GMPW73zVAWgrKIMzLLXy358+BoLAdEC0v0tEF9AwCd5ukEVKyF+Vw68vFUg==",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 5,
                 "wrapping_version": 0
               },
-              "nonce": "bjx6frHwrVEAAAA3"
+              "nonce": "ZKES0W0GBWgAAAA3"
             },
             {
-              "ciphertext": "YWFaRce6zYVzwc3ZA+MZ/mvM0A13Jgupu3mHbORD1Gvi6WYKfaAJamKYRD2PWJjqbnqK8NZu0+B9QfvuFVPipboGNQtpzSfkLg2pvN9I5W4LqYZpE59H9uWXZi5OO3args8Nqw==",
+              "ciphertext": "iHU6Otm3SsDLXh2KiBnslChW9Rcdlzf+rZORT2OCxEdw9Paj8CTIOvM/FRYONxHRlQT+svKNj8tKmlBn0T/6aXMDIWLRWjolkLPNf5+nw47az/9fQPpf4/Xod0IYiPZPq6aVRw==",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 6,
                 "wrapping_version": 3
               },
-              "nonce": "bjx6frHwrVEAAAA4"
+              "nonce": "ZKES0W0GBWgAAAA4"
             },
             {
-              "ciphertext": "+3I8NOsRKChn+ZkzgSKPns5+dnotbiGcDuC1nbbdJfMbdo/USKv6HUtlYSOci+MvQOoiKsmfG3e5VFtJB2GCS8q/tC8d2sdgQCJKiiHhdtfuy3BqglEwmDzNDl6aqJ3J1hbU6Q==",
+              "ciphertext": "6TX4eEaD6Y9PF8dUdcxlJlk6td0FgS9/CfCiV2RyNeXKkMqQOEM6ZccQBxSK0sg3zLYhzIgN2rehWbEWB/QG8a8a9szlT7ORPry17VQ5qxfmsuKlKQjR9QNcU/3vbyqZk3pEXQ==",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 1,
                 "wrapping_version": 2
               },
-              "nonce": "bjx6frHwrVEAAAA5"
+              "nonce": "ZKES0W0GBWgAAAA5"
             },
             {
-              "ciphertext": "HM7M1xn/P5xcipaZm35AGL0rENXhbBf6pMC3ayP9QBQeGmL7wP3NYUthUmn+GlLZRdUomKH6se8dltYrXCEMFrF2a/846ludp4M2lu/aozZ0NBxpeiW/7aUhe+IK7LQ2SBMZRg==",
+              "ciphertext": "TFcnMUvupV9dPZu+hX073ZebbffqSxUFpOnf8oqOH3U+D2p9Fw5n/SST8ckTgToD0HyhPt6w0SzdiR8Hr1IM9BG0QM8qFEreN+ouGKJW2XTQGyBd16nPDdcsbwI+BoFP+r+R1w==",
               "meta": {
                 "epoch": 3,
                 "purpose": "REKEY",
                 "wrapping_node": 2,
                 "wrapping_version": 3
               },
-              "nonce": "bjx6frHwrVEAAAA6"
+              "nonce": "ZKES0W0GBWgAAAA6"
             }
           ],
           "epoch": 3,
           "type": "REKEY"
         },
-        "request_id": "d8c10ddd9b244386a20297a1b637f77e",
-        "root": "9cbbdb09bb9ed51421507946800d61e248164e91ad1f8402565230953d498710",
+        "request_id": "d3a59ff2a7fe46da91c62f3254e2f64a",
+        "root": "c5e6dc26e51a2f93b025d4d2528e879d0cd79a636054474ac9f5840f8089ee7f",
         "type": "RESULT"
       },
       "delivery": {
         "dispatched": true,
         "envelope": {
-          "ciphertext": "s4Cr6Ckyf8MEpbBNTjDtyL1oJRb5ZmyDLJ3OeY989NBkvvhcXKHdoop0OMs8jWMsQq+ZpXbarG9NOSU82HzSbfwPr5xP",
+          "ciphertext": "jinTwVKOYoPPlMERbHtrqfekDxZ1bjOdo8wgXLo1J5cyTA+dXcX9Ae4fnz0lzazjNRcHJB4hCSE=",
           "meta": {
             "epoch": 3,
             "purpose": "MULTICAST",
             "sequence": 3
           },
-          "nonce": "bjx6frHwrVEAAABD"
+          "nonce": "ZKES0W0GBWgAAABD"
         },
         "ok": true,
+        "policy": {
+          "action": "MULTICAST",
+          "active": true,
+          "allowed": true,
+          "reason": "ALLOW",
+          "role": "Publisher",
+          "subject": 1,
+          "time": "10:00:00",
+          "timezone": "Asia/Saigon",
+          "window": "08:00:00-18:00:00"
+        },
         "received": {
-          "1": "Secure group message after Client_7 leaves",
-          "2": "Secure group message after Client_7 leaves",
-          "3": "Secure group message after Client_7 leaves",
-          "4": "Secure group message after Client_7 leaves",
-          "5": "Secure group message after Client_7 leaves",
-          "6": "Secure group message after Client_7 leaves",
-          "8": "Secure group message after Client_7 leaves"
+          "1": "Tin sau khi Client_7 rời",
+          "2": "Tin sau khi Client_7 rời",
+          "3": "Tin sau khi Client_7 rời",
+          "4": "Tin sau khi Client_7 rời",
+          "5": "Tin sau khi Client_7 rời",
+          "6": "Tin sau khi Client_7 rời",
+          "8": "Tin sau khi Client_7 rời"
         },
         "recipients": [
           1,
@@ -188,22 +245,46 @@
           6,
           8
         ],
-        "request_id": "3cf0258c9f1a4129a967729845ed1c3b",
+        "request_id": "1322e304a9304a7d91e786e888a79051",
         "type": "RESULT"
       },
       "abac_role": {
         "dispatched": false,
         "ok": false,
+        "policy": {
+          "action": "MULTICAST",
+          "active": true,
+          "allowed": false,
+          "reason": "ROLE_DENIED",
+          "role": "Subscriber",
+          "subject": 2,
+          "time": "10:00:00",
+          "timezone": "Asia/Saigon",
+          "window": "08:00:00-18:00:00"
+        },
         "reason": "ROLE_DENIED",
-        "request_id": "def0bcf0a36f470186b228156d206888",
-        "type": "RESULT"
+        "request_id": "341c57569c914fdd91ad961df751a8fb",
+        "type": "RESULT",
+        "no_delivery_verified": true
       },
       "abac_action": {
         "dispatched": false,
         "ok": false,
+        "policy": {
+          "action": "WRITE",
+          "active": true,
+          "allowed": false,
+          "reason": "ACTION_DENIED",
+          "role": "Publisher",
+          "subject": 1,
+          "time": "10:00:00",
+          "timezone": "Asia/Saigon",
+          "window": "08:00:00-18:00:00"
+        },
         "reason": "ACTION_DENIED",
-        "request_id": "b67ac24e855b458992f5ff1cffa91ee1",
-        "type": "RESULT"
+        "request_id": "27cb943853fd4778a6ac69434d2fc873",
+        "type": "RESULT",
+        "no_delivery_verified": true
       },
       "integrity": {
         "ok": true,
@@ -215,21 +296,33 @@
         "duplicate": {
           "ok": false,
           "reason": "ALREADY_MEMBER",
-          "request_id": "d02b3b5ef4df4ae69269961402c48f56",
+          "request_id": "8ebc505d933a4cf691cea4cc534d9587",
           "type": "RESULT"
         },
         "absent": {
           "ok": false,
           "reason": "NOT_MEMBER",
-          "request_id": "b31c8d84e7874ac1a04076bd49219859",
+          "request_id": "fc83c8bf27b44161a96e14107b82efc9",
           "type": "RESULT"
         },
         "revoked": {
           "dispatched": false,
           "ok": false,
+          "policy": {
+            "action": "MULTICAST",
+            "active": false,
+            "allowed": false,
+            "reason": "NOT_MEMBER",
+            "role": "Subscriber",
+            "subject": 7,
+            "time": "10:00:00",
+            "timezone": "Asia/Saigon",
+            "window": "08:00:00-18:00:00"
+          },
           "reason": "NOT_MEMBER",
-          "request_id": "d694ebbff52f47559ed5eebb00ea7051",
-          "type": "RESULT"
+          "request_id": "f8780c70b6774abd87138306e0fe7eef",
+          "type": "RESULT",
+          "no_delivery_verified": true
         },
         "rejoin": {
           "block_count": 3,
@@ -249,64 +342,75 @@
             "REKEY_NODE_ID": 0,
             "blocks": [
               {
-                "ciphertext": "Zon8v530pbP8xvFRzLEb+xQ1ZWKvUK1Wy4pr7WFAhF78XzxHfETC4J5ZpTAudrC7Y+/HcZZGuB2ZO1afT46BdigNDxFOVWgRm+qpD3k6qXJNWuqW2xsRgMG0rrK0x7qS3kWFClKuEPzIhm8plFOr7TnDmqLM2rnndFCHv9oXTg5PtZmsLB2U2bWyZIC8p40ru5fsaLKu8ZFirqoUPmJS9Oef5HTqFdFloZ6TOGDsZf60IdlnVJjOjB9wrge0CXzq07mpauCTNbV1RAMId/HHBPMMbmI8aekdLooQPi4CNl/4ItLGlzlYv2+dW9XgUpbZzXuotEzakSvuQbaQvgPkog5v3BGKf0AWuQM=",
+                "ciphertext": "czX/GNVF2IhC+ov6wZDgazfhBq4K8HTqGDc62q2wEVJK0WC86r9HIiEYP1seFkSOpbj8xwQzZd7wMVK9zgm3YZc6haqeNLCDnA2fdsIjDcu0S5C5X/sT7KADCAoKT+7hWohTzj8AJc358RuhGKxCMmDP6vRMIbfhhcywOIhU9ShESZ9FaRYy1v+laFYkdERXUFTnWepIMS/PVNQpjsnld4n8rl7H6UhAhoYKPaOJA1mDL8YTl9VQBWzKISvsv8Q2wZ/8s1eAsMcHJlXdvOgveIbLDNfy3ZcjpIo1gKsha8wOiv6dOUFWKv8t11fjJQOxeJuL3y6usnKsnpY+49GXVXC58KlC7CxElPA=",
                 "meta": {
                   "epoch": 4,
                   "purpose": "REKEY",
                   "wrapping_node": 14,
                   "wrapping_version": 3
                 },
-                "nonce": "bjx6frHwrVEAAABR"
+                "nonce": "ZKES0W0GBWgAAABR"
               },
               {
-                "ciphertext": "+DrXyOBu9v3Z6CiMfoyADLbUFEzEXmpgOuvYyGpf7bPmcMh1sU70/TmocgJHkuWJ8uTPdeHFET44yIDPgHznvZkag5bRN8IjLo4lafLQmM4v73LMCuNncAFQiSW+ZLY4Pzxn+7Ig5qlyePdO2d4xOHe/BXAws+ZC1A1Om7cCJL2FJ2KozyaBsoDevZUVJTzjRNp07XPjbTaRy8c5FwgGBkKBs53sPMkzAjeS0wLAB5Tha4FLI+VN",
+                "ciphertext": "ezSr55/EuAik00JWAl70SLJC7ML77Yw04soIu7IbBG9+D3XiKwWGCSeyV2p8czc58aYGxuJr3iWT9jzQJjVbQZB4UXr5TWyJCY+A077nG2x+HfPdbwJzK90d3TYOE+lkteWrQMT0Hr6IYmIQsZJzJcaY/AHOTNSOGZ6eIrvU1M6kDGLnAZWNC19ukgnfizD0CC/IKPTRl7ihIzcneJL3Q3RGLZmi5IUeJ6Rq8SenEJFHqxuErfwe",
                 "meta": {
                   "epoch": 4,
                   "purpose": "REKEY",
                   "wrapping_node": 5,
                   "wrapping_version": 0
                 },
-                "nonce": "bjx6frHwrVEAAABS"
+                "nonce": "ZKES0W0GBWgAAABS"
               },
               {
-                "ciphertext": "qL3scKKrboPlnzi2ZtUIQYriF7ZAstU2GhAH70T5XROudtF/uBRtqpPiB5LsrH4tPdee3Earfq+hKqJQgOB0+KmCfxbTVuDuFi02mJSYQCz2sV8cYZEDrf4abMsj2Ydb4SCK+g==",
+                "ciphertext": "naHScxgEHpUTDClgzNwK9mNCKOu5cDtC4TI1zWBjDAnuf5cz+PPmC8/aLBM9GccGchBBVGC4KpElrbvYIaGSztZyGXXMBi2IyuW44GTB48g2FoFEWJZaSp13/6dz/w0MldXd7g==",
                 "meta": {
                   "epoch": 4,
                   "purpose": "REKEY",
                   "wrapping_node": 1,
                   "wrapping_version": 2
                 },
-                "nonce": "bjx6frHwrVEAAABT"
+                "nonce": "ZKES0W0GBWgAAABT"
               }
             ],
             "epoch": 4,
             "type": "REKEY"
           },
-          "request_id": "389ce3295b9b443a982c0da6df950a8a",
-          "root": "e420d7097e88ac22ee6efa5b0cc3ad00b7149ecc96895289c2ca4f34a04b8159",
+          "request_id": "e207adbc751b4165a941160746b635d1",
+          "root": "acf45bc8b70e49b9603c128c3293265330b1090e01b4809f8d6d7d7094620bf3",
           "type": "RESULT"
         },
         "delivery": {
           "dispatched": true,
           "envelope": {
-            "ciphertext": "01xYkPiIm/nTvH/hRGUuwDWEEf5dqdPNHrw8OnpYhPgGYl00OJ3GY8CDUpRI8eG1Vg==",
+            "ciphertext": "iQ42kiMiMCy/V32NWC+e31JCpYBDsqJ1y4mSGmLdR4rXwVvOsbm2nqzDlGuR/faG3k1GB0sN6/vZbv/J4luROkGzytMXDtECWsaPXqwe",
             "meta": {
               "epoch": 4,
               "purpose": "MULTICAST",
               "sequence": 4
             },
-            "nonce": "bjx6frHwrVEAAABd"
+            "nonce": "ZKES0W0GBWgAAABd"
           },
           "ok": true,
+          "policy": {
+            "action": "MULTICAST",
+            "active": true,
+            "allowed": true,
+            "reason": "ALLOW",
+            "role": "Publisher",
+            "subject": 1,
+            "time": "10:00:00",
+            "timezone": "Asia/Saigon",
+            "window": "08:00:00-18:00:00"
+          },
           "received": {
-            "1": "All eight after rejoin",
-            "2": "All eight after rejoin",
-            "3": "All eight after rejoin",
-            "4": "All eight after rejoin",
-            "5": "All eight after rejoin",
-            "6": "All eight after rejoin",
-            "7": "All eight after rejoin",
-            "8": "All eight after rejoin"
+            "1": "Tám thành viên sau khi Join lại",
+            "2": "Tám thành viên sau khi Join lại",
+            "3": "Tám thành viên sau khi Join lại",
+            "4": "Tám thành viên sau khi Join lại",
+            "5": "Tám thành viên sau khi Join lại",
+            "6": "Tám thành viên sau khi Join lại",
+            "7": "Tám thành viên sau khi Join lại",
+            "8": "Tám thành viên sau khi Join lại"
           },
           "recipients": [
             1,
@@ -318,30 +422,42 @@
             7,
             8
           ],
-          "request_id": "d8ac6053c6384c36930337a549f4a7fe",
+          "request_id": "07b7515ab611421fa6c366c46c7a2453",
           "type": "RESULT"
         }
       },
       "abac_time": {
         "dispatched": false,
         "ok": false,
+        "policy": {
+          "action": "MULTICAST",
+          "active": true,
+          "allowed": false,
+          "reason": "TIME_DENIED",
+          "role": "Publisher",
+          "subject": 1,
+          "time": "19:00:00",
+          "timezone": "Asia/Saigon",
+          "window": "08:00:00-18:00:00"
+        },
         "reason": "TIME_DENIED",
-        "request_id": "535d57e064fd4439a3aea499d05f23cb",
-        "type": "RESULT"
+        "request_id": "6857aab54554439880a878ca21ec0c81",
+        "type": "RESULT",
+        "no_delivery_verified": true
       }
     },
     "demo_time": "10:00:00 Asia/Saigon",
-    "controller_pid": 37428,
+    "controller_pid": 30908,
     "pids": {
-      "KEY_SERVER": 39892,
-      "CLIENT_1": 17284,
-      "CLIENT_2": 5992,
-      "CLIENT_3": 32756,
-      "CLIENT_4": 34668,
-      "CLIENT_5": 11244,
-      "CLIENT_6": 38940,
-      "CLIENT_7": 18096,
-      "CLIENT_8": 7664
+      "KEY_SERVER": 3524,
+      "CLIENT_1": 10512,
+      "CLIENT_2": 2384,
+      "CLIENT_3": 16768,
+      "CLIENT_4": 33984,
+      "CLIENT_5": 38152,
+      "CLIENT_6": 13508,
+      "CLIENT_7": 12968,
+      "CLIENT_8": 17968
     },
     "cleanup": {
       "ok": true,
@@ -389,67 +505,36 @@
   "files": {
     ".gitattributes": "b290455c96790ed35b35e4d07856af2a9c6b57711f1dd907ac2554a72a51a4fe",
     ".gitignore": "a615a9e5f1ce82ffcc5d921dbe228892c7309d01ff69aa5c59677c324e907e30",
-    "README.md": "020a048745cf07f2292dc8932f2695d7871dfc0f4c35ec9807cdd26930c72016",
-    "docs/design-report.md": "224cfbfd56dbba1ccfaea6c82a3e2f045c2473c19bd3bca6632b1e36826ee51c",
-    "docs/evidence/all/cluster/trace/client-1.jsonl": "b150f01017e3093465c871ea82e1668e908b4450c266de360ba0501af46af06d",
-    "docs/evidence/all/cluster/trace/client-2.jsonl": "24c46868a7050d36c349528af8557810f4add5e8ed93240db218fe8193c2eceb",
-    "docs/evidence/all/cluster/trace/client-3.jsonl": "1202ffc068eecb6fc3b2c09f5f97d97678ca5a3625f03b60d4554c682081ed54",
-    "docs/evidence/all/cluster/trace/client-4.jsonl": "d818a62f03c7410a3da915aeecf3ae9f86d3c8cbc377cded008c8132c944fd8c",
-    "docs/evidence/all/cluster/trace/client-5.jsonl": "4d2fdbd98924cc5624481d339704f78377c5c5166abbd7b77c2a08c7cadf261e",
-    "docs/evidence/all/cluster/trace/client-6.jsonl": "ead4ac3e755ba50b850a5c16b282466c1a7a789216debb1ef52114b2786db799",
-    "docs/evidence/all/cluster/trace/client-7.jsonl": "35f3f179061116871999953f7c30968e6bf74fa3f1cc63d785d64f85c8827e4d",
-    "docs/evidence/all/cluster/trace/client-8.jsonl": "e4900e1eb0b7100566c451bd1308623bba235fcd9381fe99f471115942b82579",
-    "docs/evidence/all/cluster/trace/server.jsonl": "0fa0dd2bbfb4a89bad281677bddb346f551e1a1d11653af6953213c837486962",
-    "docs/evidence/all/console.txt": "0c82e1a5c2c12dd58cfa65771f839064c36f378f0b283b15217221d1422ca5f6",
-    "docs/evidence/all/outside-hours/trace/server.jsonl": "fefee11bbea2110e08e7a45e33a29f329114993ef8c196c02ec63dbf58c2378e",
-    "docs/evidence/all/summary.json": "a8b4866b60f6fa7d843324e5032136e8403d97100dde3b1e013409a694a1105e",
-    "docs/evidence/dependencies.txt": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
-    "docs/evidence/format.txt": "ba72d5ff990b6755459efa6266bf58b9f38733d193f2c3339b32245e476e5994",
-    "docs/evidence/lint.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-    "docs/evidence/slide39/cluster/trace/client-1.jsonl": "c23575603c5ecfe5f290b7f6e530ed5ade73a0158c9a50963ad8a900d4f524c0",
-    "docs/evidence/slide39/cluster/trace/client-2.jsonl": "237c1c1492c78baa1d99f71a063dde7ce07f43ac3ef7e31f04cfd172e231b6ec",
-    "docs/evidence/slide39/cluster/trace/client-3.jsonl": "66d2b99fffbca6e7603cc35e4310a748aa1792a4e07e1616de1f00b631a59db1",
-    "docs/evidence/slide39/cluster/trace/client-4.jsonl": "ccb4326f89bfc81ba5ca08f7dda39101cf3d43710e6bd53db9309fa885971f57",
-    "docs/evidence/slide39/cluster/trace/client-5.jsonl": "e3fa0b669203b2268f107a6fcc39800f2f8beeacfce848d3bfc38df198529ddd",
-    "docs/evidence/slide39/cluster/trace/client-6.jsonl": "e3fa0b669203b2268f107a6fcc39800f2f8beeacfce848d3bfc38df198529ddd",
-    "docs/evidence/slide39/cluster/trace/client-7.jsonl": "ad08ec5a94c145be26cb80caded03e80bc6f91c245494fb0e5ecab7fb466f16d",
-    "docs/evidence/slide39/cluster/trace/client-8.jsonl": "68c930f55f748ac5c147d5871c0212c8b7e3658d59c45399eff87557d3335ea9",
-    "docs/evidence/slide39/cluster/trace/server.jsonl": "b0d9c7c336aa7c9fd3a3ef060ae69f6fcee95308fb9459bd85f08a2892a07989",
-    "docs/evidence/slide39/console.txt": "5759c9f0653754bf4e5058dae8e5ba3aea8dd830c3eb037882785b6f63c5b598",
-    "docs/evidence/slide39/outside-hours/trace/server.jsonl": "ee69ac700572f2ef06b9b27f31fb0d3317dfa7334e4d9a596e3e37b2a5c86b9f",
-    "docs/evidence/slide39/summary.json": "e5296c48e522ff5211602aea70a5c024c691385d63b44e20f9daed228ea2d187",
-    "docs/evidence/tests.txt": "5bec2257c6df49e6fefbfdfd30c9e5a5b43d3f8980c2969afabd19f9a8101e82",
-    "docs/report-metadata.json": "7d2ad0d0192ac0672c4aab44d9ffeae21bf1e611a129e4b94e7232c7733452c9",
-    "docs/sample-traces.md": "c90fc7b9d251f605c5613547b8d5ff2b3a8e9abf9f20fde2b86c896d52b509fb",
-    "docs/verification.json": "aed52fe81a52aa82702cfdac69f1e39f510507d3246e2ed5a2b837146a828340",
-    "output/pdf/lab10-design-report.pdf": "9401d9877b7bc4e4f968b5e1f5388a0ad717681194168e892edd1f1fc534fd7f",
+    "BaoCao_Lab10.pdf": "58f8fbe7361ced9c4d1863df18dc7a2c642023be76fb7174dc859ee9b4ce006a",
+    "HUONG_DAN_TRINH_BAY.md": "850f0e61bc097a9c3aba8c5f549ce95e3321c35e6de50cf52473a1673436dcba",
+    "README.md": "a85a23518fd573633a1e073cb0bc7a97d1568fc49c87d7bf74856196f93a2189",
+    "evidence/console.txt": "011496be237225ecfae3ced9fd6d7b2a22fe9532ca163ceac27a0b125620c4cb",
+    "evidence/summary.json": "25b90de101f189bf27e641e425d2add1f3bb9d2b9e4884bcbea20c5cf101c76e",
+    "evidence/summary.txt": "d6c5658852d3b2ea4dd537c5b46720db60bc301c261ef89f2558b0be093dcd85",
+    "evidence/tests.txt": "768a63d1e4b2adac2b2beadfb92fe5e401c5199135397831934da78dd3636217",
+    "evidence/verification.json": "9585108a4a792bbeb89d3f46af050f8547e73a539ed48bdd0fbb7fdb5d56c035",
     "pyproject.toml": "efb632d7250bb8e34a9ac1ea26cecff567ca9a904715425a497959e82051baf0",
-    "requirements-dev.txt": "ae38edfb83a542146b51b7854a5e97f79a56e01146a2fd3353c71d3b879f369e",
-    "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
     "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "secure_group_lab/__init__.py": "947b87b2f8d1dfbc0fc6d2d4793dd52f8784573f775b6d6086f458137a39b2ac",
     "secure_group_lab/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
     "secure_group_lab/cli.py": "cd8fd26116233a2cc50e42353617d3859144f49351a8b1062080c52bea56353c",
     "secure_group_lab/client.py": "554febe5070d9dbd5dffa18ffb682fe74262546f819e5a0ef8466206fc8bfcc2",
     "secure_group_lab/crypto.py": "82a320517e5e37ab9963b09c329b65c130c69cb38eafe5e1b0a0f7d7d0c6a4d5",
-    "secure_group_lab/demo.py": "d8545bc711a664e8a996ee540e154b3e9d2f8b14bfe6e1b9a8844d6dab0deb81",
+    "secure_group_lab/demo.py": "b208d346d41858bb04d000e9fca72c9d4c739d8c822a71a7a5958123acce5647",
     "secure_group_lab/harness.py": "678f2423fa43d1319e4bd7e25b9c0eadd776cdc51b4e6e840364925a843f2dd8",
     "secure_group_lab/lkh.py": "30973126219910876cd2450685c456d6ccf0a6282efcf67718e0960073698237",
-    "secure_group_lab/policy.py": "863129d5216d2bd14e043e938eb9082aaa7dac4c15b89804576f707c47860124",
+    "secure_group_lab/policy.py": "4a439ed6602e25b4d917c5c69758a0bbbb986fb2e58f2c7c54a6028d7f654cab",
+    "secure_group_lab/presentation.py": "c5df0998470245d99167c57f47a9e4d3a3ae8c49ba34c5413473ad00454f61cb",
     "secure_group_lab/protocol.py": "0ff79e4a9aa40eccc3a4977ed33feb50b190a69f48927f27f1b3c9a05180d93f",
-    "secure_group_lab/server.py": "dd1fd0d49bce4be29aa523183eb25974b7088107ccbf055ca17631d8d999c9a6",
+    "secure_group_lab/server.py": "862590c1753514a69065f58b6f0812a68b6f9e25b25cbab5b7ed5a4265dfbc6a",
     "secure_group_lab/trace.py": "951c76f1d38ca8a37131d8f5342f6a1743b2e349e95c686eb896620fcad11796",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_crypto_policy_protocol.py": "a20f8fe9fa25c99fb55fe5486ea4f3bc050bdeb6335b304e522dec2517cb0fe4",
-    "tests/test_integration.py": "8a4b95823f00860bae8e67d44e993fcb3f63eb4ede9fcba3bdde4ccbca425af3",
+    "tests/test_integration.py": "7e6c8f9c514ff81168b271006a59a59bcbf6d0151fbffd039ee47d0b82669a02",
     "tests/test_lkh.py": "baa0848fb87c86adcda8a31a99a1e4a9adc782e4b89ab36d489daaa95f9be28d",
-    "tools/build_report.py": "500ee2d01d53d00b5e5344314ff24d799040e9f50163b41325b461defad52aaa",
-    "tools/common.py": "cb10c9a35d79cc9abe1dd41df8ae07c4f16dd36d24dba352da2b8332f9d0769e",
-    "tools/prepare_submission.py": "bdeba873163e7929d9b65bb4eb681dd51a4f941496e44835ce4e0a444230a1bb",
-    "tools/verify.py": "d01456e611339d879d942d20e7b0455b7a5b0b0bec81e66f8e17c3431ce168c5",
-    "tools/verify_submission.py": "44ed44a5cb93b357e074a24182ffeb96cd6d8bdb03c670314e0cc63862ed2082"
+    "tests/test_presentation.py": "a80f215f14a42eb113e13017a922f3088855b10ef10f51ea223cc287186aacbc"
   },
-  "install_output": "Collecting cryptography==50.0.2 (from -r requirements.txt (line 1))\n  Using cached cryptography-50.0.2-cp311-abi3-win_amd64.whl.metadata (4.4 kB)\nCollecting cffi>=2.0.0 (from cryptography==50.0.2->-r requirements.txt (line 1))\n  Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)\nCollecting pycparser (from cffi>=2.0.0->cryptography==50.0.2->-r requirements.txt (line 1))\n  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)\nUsing cached cryptography-50.0.2-cp311-abi3-win_amd64.whl (3.8 MB)\nUsing cached cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)\nUsing cached pycparser-3.12-py3-none-any.whl (62 kB)\nInstalling collected packages: pycparser, cffi, cryptography\nSuccessfully installed cffi-2.1.1 cryptography-50.0.2 pycparser-3.12\n\n[notice] A new release of pip is available: 25.0.1 -> 26.3.1\n[notice] To update, run: C:\\Users\\LENOVO\\AppData\\Local\\Temp\\lab10-standalone-tjaeh9lb\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n",
-  "test_output": "test_requires_256_bit_key_and_valid_nonce (test_crypto_policy_protocol.CryptoTests.test_requires_256_bit_key_and_valid_nonce) ... ok\ntest_roundtrip_and_nonce_uniqueness (test_crypto_policy_protocol.CryptoTests.test_roundtrip_and_nonce_uniqueness) ... ok\ntest_wrong_key_ciphertext_tag_and_aad_rejected (test_crypto_policy_protocol.CryptoTests.test_wrong_key_ciphertext_tag_and_aad_rejected) ... ok\ntest_default_deny_attributes (test_crypto_policy_protocol.PolicyTests.test_default_deny_attributes) ... ok\ntest_inclusive_boundaries (test_crypto_policy_protocol.PolicyTests.test_inclusive_boundaries) ... ok\ntest_channel_replay_and_wrong_direction_rejected (test_crypto_policy_protocol.ProtocolTests.test_channel_replay_and_wrong_direction_rejected) ... ok\ntest_fragmented_and_coalesced_frames (test_crypto_policy_protocol.ProtocolTests.test_fragmented_and_coalesced_frames) ... ok\ntest_oversize_and_truncated_frames (test_crypto_policy_protocol.ProtocolTests.test_oversize_and_truncated_frames) ... ok\ntest_client_cannot_override_role_time_or_action_policy (test_integration.FailureTests.test_client_cannot_override_role_time_or_action_policy) ... ok\ntest_failed_rekey_ack_prevents_further_dispatch (test_integration.FailureTests.test_failed_rekey_ack_prevents_further_dispatch) ... ok\ntest_rekey_timeout_prevents_dispatch (test_integration.FailureTests.test_rekey_timeout_prevents_dispatch) ... ok\ntest_wrong_bootstrap_key_rejected (test_integration.FailureTests.test_wrong_bootstrap_key_rejected) ... ok\ntest_cleanup_when_controller_is_interrupted (test_integration.IntegrationTests.test_cleanup_when_controller_is_interrupted) ... ok\ntest_slide39_real_processes_and_full_scenarios (test_integration.IntegrationTests.test_slide39_real_processes_and_full_scenarios) ... ok\ntest_every_departure_blocks_and_excludes_departing_keys (test_lkh.LKHTests.test_every_departure_blocks_and_excludes_departing_keys) ... ok\ntest_initial_tree_and_invalid_capacity (test_lkh.LKHTests.test_initial_tree_and_invalid_capacity) ... ok\ntest_invalid_operations_do_not_change_epoch (test_lkh.LKHTests.test_invalid_operations_do_not_change_epoch) ... ok\ntest_join_three_encrypted_arrays_and_past_secrecy (test_lkh.LKHTests.test_join_three_encrypted_arrays_and_past_secrecy) ... ok\ntest_measured_complexity (test_lkh.LKHTests.test_measured_complexity) ... ok\ntest_sparse_and_repeated_membership_changes (test_lkh.LKHTests.test_sparse_and_repeated_membership_changes) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 4.710s\n\nOK\n",
-  "console": "[DEMO] Đồng hồ kiểm thử phía server: 10:00 Asia/Saigon; TCP localhost, 9 tiến trình.\n[KEY_SERVER] LKH Binary Tree Initialized (N=8 Members, Height h=3).\n[CHUẨN BỊ] Client_3 tạm rời; đã ghi ciphertext trong lúc vắng mặt để kiểm tra Join.\n[CLIENT_3] Joining Group... LKH Rekey Sent: 3 Encrypted Blocks.\n[KEY_SERVER] Multicast Dispatch: AES-256 Payload Encrypted under Root Key K_0.\n[CLIENT_7] Leaving Group... Executing Backward Secrecy Rekey.\n[KEY_SERVER] Generated 6 Rekey Blocks (d*h = 2*3). Revoked Client_7.\n[CLIENT_1] Received Rekey Msg -> Updated Path Keys to Root Key K_0_New.\n[ABAC_ENGINE] Policy Evaluation PASSED -> Multicast Delivered.\n[KIỂM CHỨNG] ĐẠT: Client_3 không đọc được tin quá khứ; AES-GCM từ chối khóa mới.\n[KIỂM CHỨNG] ĐẠT: Client_7 không đọc được tin mới, kể cả khi có đủ 6 block rekey.\n[ABAC_ENGINE] ĐẠT: Subscriber và Action=WRITE bị từ chối, không phát multicast.\n[ABAC_ENGINE] ĐẠT: Publisher lúc 19:00 bị từ chối bằng đồng hồ kiểm thử phía server.\n[KIỂM CHỨNG] ĐẠT: thành viên hợp lệ giải mã đúng; ciphertext bị sửa bị GCM từ chối.\n[KẾT QUẢ] ĐẠT; đã kiểm tra đóng tiến trình và cổng TCP.\n[BẰNG CHỨNG] C:\\Users\\LENOVO\\AppData\\Local\\Temp\\lab10-standalone-tjaeh9lb\\demo\\summary.json\n"
+  "install_output": "Collecting cryptography==50.0.2 (from -r requirements.txt (line 1))\n  Using cached cryptography-50.0.2-cp311-abi3-win_amd64.whl.metadata (4.4 kB)\nCollecting cffi>=2.0.0 (from cryptography==50.0.2->-r requirements.txt (line 1))\n  Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)\nCollecting pycparser (from cffi>=2.0.0->cryptography==50.0.2->-r requirements.txt (line 1))\n  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)\nUsing cached cryptography-50.0.2-cp311-abi3-win_amd64.whl (3.8 MB)\nUsing cached cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)\nUsing cached pycparser-3.12-py3-none-any.whl (62 kB)\nInstalling collected packages: pycparser, cffi, cryptography\nSuccessfully installed cffi-2.1.1 cryptography-50.0.2 pycparser-3.12\n\n[notice] A new release of pip is available: 25.0.1 -> 26.3.1\n[notice] To update, run: C:\\Users\\LENOVO\\AppData\\Local\\Temp\\lab10-standalone-c8y2cova\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n",
+  "test_output": "test_requires_256_bit_key_and_valid_nonce (test_crypto_policy_protocol.CryptoTests.test_requires_256_bit_key_and_valid_nonce) ... ok\ntest_roundtrip_and_nonce_uniqueness (test_crypto_policy_protocol.CryptoTests.test_roundtrip_and_nonce_uniqueness) ... ok\ntest_wrong_key_ciphertext_tag_and_aad_rejected (test_crypto_policy_protocol.CryptoTests.test_wrong_key_ciphertext_tag_and_aad_rejected) ... ok\ntest_default_deny_attributes (test_crypto_policy_protocol.PolicyTests.test_default_deny_attributes) ... ok\ntest_inclusive_boundaries (test_crypto_policy_protocol.PolicyTests.test_inclusive_boundaries) ... ok\ntest_channel_replay_and_wrong_direction_rejected (test_crypto_policy_protocol.ProtocolTests.test_channel_replay_and_wrong_direction_rejected) ... ok\ntest_fragmented_and_coalesced_frames (test_crypto_policy_protocol.ProtocolTests.test_fragmented_and_coalesced_frames) ... ok\ntest_oversize_and_truncated_frames (test_crypto_policy_protocol.ProtocolTests.test_oversize_and_truncated_frames) ... ok\ntest_client_cannot_override_role_time_or_action_policy (test_integration.FailureTests.test_client_cannot_override_role_time_or_action_policy) ... ok\ntest_failed_rekey_ack_prevents_further_dispatch (test_integration.FailureTests.test_failed_rekey_ack_prevents_further_dispatch) ... ok\ntest_incorrect_plaintext_ack_is_not_reported_as_delivered (test_integration.FailureTests.test_incorrect_plaintext_ack_is_not_reported_as_delivered) ... ok\ntest_policy_result_uses_server_attributes (test_integration.FailureTests.test_policy_result_uses_server_attributes) ... ok\ntest_rekey_timeout_prevents_dispatch (test_integration.FailureTests.test_rekey_timeout_prevents_dispatch) ... ok\ntest_wrong_bootstrap_key_rejected (test_integration.FailureTests.test_wrong_bootstrap_key_rejected) ... ok\ntest_cleanup_when_controller_is_interrupted (test_integration.IntegrationTests.test_cleanup_when_controller_is_interrupted) ... ok\ntest_slide39_real_processes_and_full_scenarios (test_integration.IntegrationTests.test_slide39_real_processes_and_full_scenarios) ... ok\ntest_every_departure_blocks_and_excludes_departing_keys (test_lkh.LKHTests.test_every_departure_blocks_and_excludes_departing_keys) ... ok\ntest_initial_tree_and_invalid_capacity (test_lkh.LKHTests.test_initial_tree_and_invalid_capacity) ... ok\ntest_invalid_operations_do_not_change_epoch (test_lkh.LKHTests.test_invalid_operations_do_not_change_epoch) ... ok\ntest_join_three_encrypted_arrays_and_past_secrecy (test_lkh.LKHTests.test_join_three_encrypted_arrays_and_past_secrecy) ... ok\ntest_measured_complexity (test_lkh.LKHTests.test_measured_complexity) ... ok\ntest_sparse_and_repeated_membership_changes (test_lkh.LKHTests.test_sparse_and_repeated_membership_changes) ... ok\ntest_default_cli_and_quiet_json_saved_results (test_presentation.PresentationTests.test_default_cli_and_quiet_json_saved_results) ... ok\ntest_wrong_plaintext_or_recipient_must_fail_validation (test_presentation.PresentationTests.test_wrong_plaintext_or_recipient_must_fail_validation) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 13.651s\n\nOK\n",
+  "console": "[DEMO] TCP: 1 server + 8 client; AES-256-GCM; giờ kiểm thử server 10:00 (UTC+7).\n--- 1. LKH VÀ AES-GCM ---\n[KEY_SERVER] LKH Binary Tree Initialized (N=8 Members, Height h=3).\n[CHUẨN BỊ] Client_3 tạm rời; ghi ciphertext khi vắng mặt, sau đó Join lại.\n[CLIENT_3] Joining Group... LKH Rekey Sent: 3 Encrypted Blocks.\n[KEY_SERVER] Multicast Dispatch: AES-256 Payload Encrypted under Root Key K_0.\n[GIẢI MÃ] Trước Leave: 8/8 client đúng plaintext \"Xin chào nhóm\".\n[CLIENT_7] Leaving Group... Executing Backward Secrecy Rekey.\n[KEY_SERVER] Generated 6 Rekey Blocks (d*h = 2*3). Revoked Client_7.\n[CLIENT_1] Received Rekey Msg -> Updated Path Keys to Root Key K_0_New.\n[ABAC_ENGINE] Policy Evaluation PASSED -> Multicast Delivered.\n[GIẢI MÃ] Sau Leave, loại Client_7: 7/7 client đúng plaintext \"Tin sau khi Client_7 rời\".\n--- 2. HAI KIỂM CHỨNG BẢO MẬT ---\n[ĐẠT] Client_3: khóa mới không giải mã được ciphertext trước Join (InvalidTag).\n[ĐẠT] Client_7: khóa cũ + 6 block rekey không đọc được tin sau Leave (InvalidTag).\n--- 3. ABAC ---\n[POLICY] Thành viên hoạt động, Publisher, MULTICAST, 08:00 <= Time <= 18:00 (giờ server).\n[ABAC] Client_1 | Publisher | MULTICAST | 10:00 -> ALLOW: đã giao tin.\n[ABAC] Client_2 | Subscriber | MULTICAST | 10:00 -> DENY: không phát tin.\n[ABAC] Client_1 | Publisher | WRITE | 10:00 -> DENY: không phát tin.\n[ABAC] Client_1 | Publisher | MULTICAST | 19:00 -> DENY: không phát tin.\n[KẾT QUẢ] ĐẠT; đóng tiến trình/cổng TCP: ĐẠT.\n[BẰNG CHỨNG] summary.txt (cùng thư mục console.txt).\n"
 }

@@ -8,6 +8,8 @@ test_fragmented_and_coalesced_frames (test_crypto_policy_protocol.ProtocolTests.
 test_oversize_and_truncated_frames (test_crypto_policy_protocol.ProtocolTests.test_oversize_and_truncated_frames) ... ok
 test_client_cannot_override_role_time_or_action_policy (test_integration.FailureTests.test_client_cannot_override_role_time_or_action_policy) ... ok
 test_failed_rekey_ack_prevents_further_dispatch (test_integration.FailureTests.test_failed_rekey_ack_prevents_further_dispatch) ... ok
+test_incorrect_plaintext_ack_is_not_reported_as_delivered (test_integration.FailureTests.test_incorrect_plaintext_ack_is_not_reported_as_delivered) ... ok
+test_policy_result_uses_server_attributes (test_integration.FailureTests.test_policy_result_uses_server_attributes) ... ok
 test_rekey_timeout_prevents_dispatch (test_integration.FailureTests.test_rekey_timeout_prevents_dispatch) ... ok
 test_wrong_bootstrap_key_rejected (test_integration.FailureTests.test_wrong_bootstrap_key_rejected) ... ok
 test_cleanup_when_controller_is_interrupted (test_integration.IntegrationTests.test_cleanup_when_controller_is_interrupted) ... ok
@@ -18,8 +20,10 @@ test_invalid_operations_do_not_change_epoch (test_lkh.LKHTests.test_invalid_oper
 test_join_three_encrypted_arrays_and_past_secrecy (test_lkh.LKHTests.test_join_three_encrypted_arrays_and_past_secrecy) ... ok
 test_measured_complexity (test_lkh.LKHTests.test_measured_complexity) ... ok
 test_sparse_and_repeated_membership_changes (test_lkh.LKHTests.test_sparse_and_repeated_membership_changes) ... ok
+test_default_cli_and_quiet_json_saved_results (test_presentation.PresentationTests.test_default_cli_and_quiet_json_saved_results) ... ok
+test_wrong_plaintext_or_recipient_must_fail_validation (test_presentation.PresentationTests.test_wrong_plaintext_or_recipient_must_fail_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 4.740s
+Ran 24 tests in 13.477s
 
 OK

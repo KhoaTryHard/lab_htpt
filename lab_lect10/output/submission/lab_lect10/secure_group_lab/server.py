@@ -159,7 +159,7 @@ class KeyServer:
                 self.sockets.discard(sock)
             sock.close()
 
-    def _deliver(self, recipients, message, expect_root=False):
+    def _deliver(self, recipients, message, expect_root=False, expected_text=None):
         waiting = []
         try:
             for member in recipients:
@@ -177,6 +177,8 @@ class KeyServer:
                     self.tree.keys[0][1]
                 ):
                     raise RuntimeError(f"ROOT_MISMATCH:{peer.member}")
+                if expected_text is not None and response.get("text") != expected_text:
+                    raise RuntimeError(f"PLAINTEXT_MISMATCH:{peer.member}")
                 responses[peer.member] = response
             return responses
         finally:
@@ -255,21 +257,40 @@ class KeyServer:
                 "root": fingerprint(self.tree.keys[0][1]),
             }
         if op == "MULTICAST":
+            evaluated_time = self.policy.now()
+            active = member in self.tree.members
+            role = self.roles.get(member)
+            action = request.get("action")
             allowed, reason = self.policy.evaluate(
-                member in self.tree.members,
-                self.roles.get(member),
-                request.get("action"),
+                active, role, action, now=evaluated_time
             )
+            policy_result = {
+                "subject": member,
+                "active": active,
+                "role": role,
+                "action": action,
+                "time": evaluated_time.isoformat(),
+                "timezone": "Asia/Saigon",
+                "window": "08:00:00-18:00:00",
+                "allowed": allowed,
+                "reason": reason,
+            }
             self.trace.log(
                 "ABAC",
                 member=member,
-                role=self.roles.get(member),
-                action=request.get("action"),
+                role=role,
+                action=action,
+                evaluated_time=policy_result["time"],
                 allowed=allowed,
                 reason=reason,
             )
             if not allowed:
-                return {"ok": False, "reason": reason, "dispatched": False}
+                return {
+                    "ok": False,
+                    "reason": reason,
+                    "dispatched": False,
+                    "policy": policy_result,
+                }
             if (
                 not isinstance(request.get("payload"), str)
                 or len(request["payload"]) > 8192
@@ -288,7 +309,9 @@ class KeyServer:
             )
             recipients = sorted(self.tree.members)
             acks = self._deliver(
-                recipients, {"type": "MULTICAST", "envelope": envelope}
+                recipients,
+                {"type": "MULTICAST", "envelope": envelope},
+                expected_text=request["payload"],
             )
             self.trace.log(
                 "MULTICAST_DELIVERED",
@@ -303,6 +326,7 @@ class KeyServer:
                 "envelope": envelope,
                 "recipients": recipients,
                 "received": {str(m): a["text"] for m, a in acks.items()},
+                "policy": policy_result,
             }
         raise ValueError("UNKNOWN_OPERATION")
 

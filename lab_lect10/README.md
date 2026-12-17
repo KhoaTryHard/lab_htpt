@@ -19,12 +19,15 @@ Linux/macOS dùng `.venv/bin/python`. Không cần kích hoạt venv.
 
 Demo tự khởi động/đóng các tiến trình, giữ nguyên bảy dòng tiếng Anh của
 output slide 39. Join Client_3 có **3 block mã hóa**, Leave Client_7 có **6
-block mã hóa thật**. Thêm giải thích và kết quả kiểm chứng bằng tiếng Việt.
+block mã hóa thật**. Console có **23 dòng**, chia ba phần để giải thích trong
+**2-3 phút**: LKH/AES, hai kiểm chứng bảo mật và ABAC ALLOW/DENY. Dòng GIẢI MÃ
+hiển thị đúng plaintext của 8/8 rồi 7/7 client; mỗi ACK được đối chiếu nội dung.
 Đồng hồ kiểm thử phía server là **10:00 Asia/Saigon**, để trình bày được cả
 buổi tối; phần ngoài giờ chạy một cụm hai thành viên riêng lúc 19:00.
 
-Kết thúc có ĐẠT/CHƯA ĐẠT, đường dẫn `summary.json`, kiểm tra dừng tiến trình
-và đóng cổng. Trace JSONL từng vai trò ở `cluster/trace/` trong thư mục chạy.
+Kết thúc có ĐẠT/CHƯA ĐẠT, đường dẫn **`summary.txt`** dễ đọc, kiểm tra dừng
+tiến trình và đóng cổng. Cùng thư mục có `console.txt`, JSON chi tiết
+`summary.json` và trace JSONL từng vai trò ở `cluster/trace/`.
 Kết quả thất bại trả exit code 1, Ctrl+C trả 130. Mỗi lần chạy dùng thư mục mới;
 `--output-dir` không được trỏ vào thư mục đã có.
 
@@ -66,14 +69,15 @@ theo cách slide dùng, đồng thời mô tả rõ chiều thời gian của d�
 ## 3. Bộ nộp và báo cáo
 
 Nộp thư mục **`output/submission/lab_lect10`**. Bộ này có source, tests,
-requirements, README, báo cáo PDF/Markdown, bằng chứng chạy và `SHA256SUMS.json`.
-Không cần kèm venv, cache, khóa thử nghiệm hoặc hai PDF tài liệu gốc.
+requirements, README riêng, **`BaoCao_Lab10.pdf`** và
+**`HUONG_DAN_TRINH_BAY.md`** ngay thư mục gốc; `evidence/` chứa bằng chứng
+gọn và `SHA256SUMS.json` ghi hash. Công cụ phát triển được giữ trong workspace.
 
 - [Báo cáo thiết kế](docs/design-report.md)
-- [Lời trình bày 3-5 phút](docs/sample-traces.md)
+- [Lời trình bày 2-3 phút](docs/sample-traces.md)
 - [Báo cáo PDF](output/pdf/lab10-design-report.pdf)
 - [Kết quả kiểm chứng](docs/verification.json)
-- [Bằng chứng demo mặc định](docs/evidence/slide39/summary.json)
+- [Kết quả dễ đọc](docs/evidence/slide39/summary.txt)
 - [Console đã chạy](docs/evidence/slide39/console.txt)
 - [Kiểm chứng bộ nộp độc lập](docs/submission-verification.json)
 
@@ -85,7 +89,7 @@ Tạo lại bằng chứng và bộ nộp vào một thư mục mới:
 .\.venv\Scripts\python.exe tools/build_report.py
 .\.venv\Scripts\python.exe tools/prepare_submission.py --output-dir tmp/submission-check/lab_lect10
 .\.venv\Scripts\python.exe tools/verify_submission.py --submission tmp/submission-check/lab_lect10
-.\.venv\Scripts\python.exe tools/prepare_submission.py --output-dir output/submission/lab_lect10
+.\.venv\Scripts\python.exe tools/prepare_submission.py --require-verified --output-dir output/submission/lab_lect10
 ```
 
 Mỗi thư mục xuất phải chưa tồn tại; chọn `--output-dir` khác khi làm lại.

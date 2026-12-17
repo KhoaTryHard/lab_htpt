@@ -1,12 +1,12 @@
-"""Kịch bản slide 39; mọi khẳng định gắn với kết quả từ socket/AES-GCM."""
+"""Kịch bản slide 39; mỗi kết quả hiển thị đều được kiểm chứng từ TCP/AES-GCM."""
 
 import copy
-import json
 import os
 from pathlib import Path
 
 from .crypto import b64, unb64
 from .harness import Cluster
+from .presentation import Presentation, policy_line
 
 
 def require(condition, label):
@@ -14,9 +14,47 @@ def require(condition, label):
         raise AssertionError(label)
 
 
+def require_delivery(result, members, plaintext):
+    expected = {str(m): plaintext for m in members}
+    require(
+        result.get("ok") is True and result.get("dispatched") is True,
+        "multicast must be delivered",
+    )
+    require(
+        sorted(result.get("recipients", [])) == sorted(members),
+        "recipient set mismatch",
+    )
+    require(
+        result.get("received") == expected,
+        "decrypted plaintext or ACK members mismatch",
+    )
+
+
+def deliveries(group, members):
+    return {m: group.status(m)["deliveries"] for m in members}
+
+
+def require_denied(group, member, reason, action="MULTICAST"):
+    members = range(1, group.capacity + 1)
+    before = deliveries(group, members)
+    result = group.request(member, "MULTICAST", action=action, payload="Denied message")
+    require(
+        result.get("reason") == reason
+        and result.get("ok") is False
+        and result.get("dispatched") is False,
+        f"ABAC must deny: {reason}",
+    )
+    require(
+        deliveries(group, members) == before, "ABAC denial changed client deliveries"
+    )
+    result["no_delivery_verified"] = True
+    return result
+
+
 def run_demo(output, emit=print, extended=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    view = Presentation(emit)
     evidence = {
         "passed": False,
         "checks": {},
@@ -28,31 +66,29 @@ def run_demo(output, emit=print, extended=False):
     try:
         with cluster as group:
             evidence["pids"] = {n: p.pid for n, p in group.processes.items()}
-            emit(
-                "[DEMO] Đồng hồ kiểm thử phía server: 10:00 Asia/Saigon; TCP localhost, 9 tiến trình."
+            view.say(
+                "[DEMO] TCP: 1 server + 8 client; AES-256-GCM; giờ kiểm thử server 10:00 (UTC+7)."
             )
-            emit("[KEY_SERVER] LKH Binary Tree Initialized (N=8 Members, Height h=3).")
+            view.say("--- 1. LKH VÀ AES-GCM ---")
+            view.slide(0)
             require(
                 all(group.status(m)["key_count"] == 4 for m in range(1, 9)),
                 "initial path holdings",
             )
             require(group.request(3, "LEAVE")["ok"], "preparation leave")
-            past = group.request(
-                1,
-                "MULTICAST",
-                action="MULTICAST",
-                payload="Recorded while Client_3 was absent",
-            )
-            require(past["ok"], "past message dispatch")
-            emit(
-                "[CHUẨN BỊ] Client_3 tạm rời; đã ghi ciphertext trong lúc vắng mặt để kiểm tra Join."
+            past_text = "Tin khi Client_3 vắng mặt"
+            past = group.request(1, "MULTICAST", action="MULTICAST", payload=past_text)
+            require_delivery(past, [1, 2, 4, 5, 6, 7, 8], past_text)
+            view.say(
+                "[CHUẨN BỊ] Client_3 tạm rời; ghi ciphertext khi vắng mặt, sau đó Join lại."
             )
             joined = group.request(3, "JOIN")
             require(
-                joined.get("ok") and joined["block_count"] == 3,
+                joined.get("ok")
+                and joined["block_count"] == len(joined["rekey"]["blocks"]) == 3,
                 "join has three actual blocks",
             )
-            emit("[CLIENT_3] Joining Group... LKH Rekey Sent: 3 Encrypted Blocks.")
+            view.slide(1)
             probe_join = group.probe(3, past["envelope"])
             require(
                 not probe_join["can_decrypt"] and probe_join["invalid_tags"] > 0,
@@ -60,43 +96,32 @@ def run_demo(output, emit=print, extended=False):
             )
             evidence["checks"]["join_secrecy"] = probe_join
             evidence["checks"]["join"] = joined
+            first_text = "Xin chào nhóm"
             first = group.request(
-                1,
-                "MULTICAST",
-                action="MULTICAST",
-                payload="Secure group message before Client_7 leaves",
+                1, "MULTICAST", action="MULTICAST", payload=first_text
             )
-            require(
-                first["ok"] and len(first["received"]) == 8, "eight recipients decrypt"
-            )
-            emit(
-                "[KEY_SERVER] Multicast Dispatch: AES-256 Payload Encrypted under Root Key K_0."
-            )
+            require_delivery(first, list(range(1, 9)), first_text)
+            evidence["checks"]["before_delivery"] = first
+            view.slide(2)
+            view.delivery(first, "Trước Leave")
             require(group.snapshot(7, "before-leave")["ok"], "snapshot departing keys")
-            emit("[CLIENT_7] Leaving Group... Executing Backward Secrecy Rekey.")
+            view.slide(3)
             left = group.request(7, "LEAVE")
             require(
-                left.get("ok") and left["block_count"] == 6,
+                left.get("ok")
+                and left["block_count"] == len(left["rekey"]["blocks"]) == 6,
                 "leave has six actual blocks",
             )
-            emit("[KEY_SERVER] Generated 6 Rekey Blocks (d*h = 2*3). Revoked Client_7.")
+            view.slide(4)
             require(group.status(1)["root"] == left["root"], "client1 updated root")
-            emit(
-                "[CLIENT_1] Received Rekey Msg -> Updated Path Keys to Root Key K_0_New."
-            )
+            view.slide(5)
+            future_text = "Tin sau khi Client_7 rời"
             future = group.request(
-                1,
-                "MULTICAST",
-                action="MULTICAST",
-                payload="Secure group message after Client_7 leaves",
+                1, "MULTICAST", action="MULTICAST", payload=future_text
             )
-            require(
-                future["ok"]
-                and len(future["received"]) == 7
-                and 7 not in future["recipients"],
-                "seven recipients decrypt",
-            )
-            emit("[ABAC_ENGINE] Policy Evaluation PASSED -> Multicast Delivered.")
+            require_delivery(future, [1, 2, 3, 4, 5, 6, 8], future_text)
+            view.slide(6)
+            view.delivery(future, "Sau Leave, loại Client_7")
             probe_leave = group.probe(
                 7, future["envelope"], snapshot="before-leave", rekeys=[left["rekey"]]
             )
@@ -104,36 +129,29 @@ def run_demo(output, emit=print, extended=False):
                 not probe_leave["can_decrypt"]
                 and probe_leave["invalid_tags"] > 0
                 and probe_leave["rekey_blocks_decrypted"] == 0,
-                "departing member cannot decrypt future, even with rekey packets",
+                "departing member cannot decrypt future with all rekey packets",
             )
             evidence["checks"]["leave_secrecy"] = probe_leave
             evidence["checks"]["leave"] = left
             evidence["checks"]["delivery"] = future
-            emit(
-                "[KIỂM CHỨNG] ĐẠT: Client_3 không đọc được tin quá khứ; AES-GCM từ chối khóa mới."
+            view.say("--- 2. HAI KIỂM CHỨNG BẢO MẬT ---")
+            view.say(
+                "[ĐẠT] Client_3: khóa mới không giải mã được ciphertext trước Join (InvalidTag)."
             )
-            emit(
-                "[KIỂM CHỨNG] ĐẠT: Client_7 không đọc được tin mới, kể cả khi có đủ 6 block rekey."
+            view.say(
+                "[ĐẠT] Client_7: khóa cũ + 6 block rekey không đọc được tin sau Leave (InvalidTag)."
             )
-            role = group.request(
-                2, "MULTICAST", action="MULTICAST", payload="Denied role"
+            view.say("--- 3. ABAC ---")
+            view.say(
+                "[POLICY] Thành viên hoạt động, Publisher, MULTICAST, 08:00 <= Time <= 18:00 (giờ server)."
             )
-            action = group.request(
-                1, "MULTICAST", action="WRITE", payload="Denied action"
-            )
-            require(
-                role.get("reason") == "ROLE_DENIED" and not role["dispatched"],
-                "role denied",
-            )
-            require(
-                action.get("reason") == "ACTION_DENIED" and not action["dispatched"],
-                "action denied",
-            )
+            view.say(policy_line(future))
+            role = require_denied(group, 2, "ROLE_DENIED")
+            action = require_denied(group, 1, "ACTION_DENIED", action="WRITE")
             evidence["checks"]["abac_role"] = role
             evidence["checks"]["abac_action"] = action
-            emit(
-                "[ABAC_ENGINE] ĐẠT: Subscriber và Action=WRITE bị từ chối, không phát multicast."
-            )
+            view.say(policy_line(role))
+            view.say(policy_line(action))
             tampered = copy.deepcopy(future["envelope"])
             raw = bytearray(unb64(tampered["ciphertext"]))
             raw[0] ^= 1
@@ -147,55 +165,35 @@ def run_demo(output, emit=print, extended=False):
             if extended:
                 duplicate = group.request(1, "JOIN")
                 absent = group.request(7, "LEAVE")
-                denied_revoked = group.request(
-                    7, "MULTICAST", action="MULTICAST", payload="revoked"
-                )
+                revoked = require_denied(group, 7, "NOT_MEMBER")
                 require(
-                    not duplicate["ok"]
-                    and not absent["ok"]
-                    and denied_revoked["reason"] == "NOT_MEMBER",
-                    "membership edge cases",
+                    not duplicate["ok"] and not absent["ok"], "membership edge cases"
                 )
                 rejoin = group.request(7, "JOIN")
                 require(rejoin["ok"] and rejoin["block_count"] == 3, "rejoin seven")
+                again_text = "Tám thành viên sau khi Join lại"
                 again = group.request(
-                    1, "MULTICAST", action="MULTICAST", payload="All eight after rejoin"
+                    1, "MULTICAST", action="MULTICAST", payload=again_text
                 )
-                require(again["ok"] and len(again["received"]) == 8, "rejoin delivery")
+                require_delivery(again, list(range(1, 9)), again_text)
                 evidence["checks"]["extended"] = {
                     "duplicate": duplicate,
                     "absent": absent,
-                    "revoked": denied_revoked,
+                    "revoked": revoked,
                     "rejoin": rejoin,
                     "delivery": again,
                 }
         require(cluster.cleanup["ok"], "primary cluster cleanup")
-        # Cụm ABAC riêng có đồng hồ server 19:00; client không sửa được giờ.
         outside = Cluster(output / "outside-hours", capacity=2, demo_time="19:00:00")
         with outside as group:
-            denied = group.request(
-                1, "MULTICAST", action="MULTICAST", payload="Outside allowed hours"
-            )
-            require(
-                denied.get("reason") == "TIME_DENIED" and not denied["dispatched"],
-                "outside hours denied",
-            )
-            require(
-                all(not group.status(m)["deliveries"] for m in (1, 2)),
-                "denial has no delivery",
-            )
+            denied = require_denied(group, 1, "TIME_DENIED")
             evidence["checks"]["abac_time"] = denied
         require(outside.cleanup["ok"], "outside hours cleanup")
-        emit(
-            "[ABAC_ENGINE] ĐẠT: Publisher lúc 19:00 bị từ chối bằng đồng hồ kiểm thử phía server."
-        )
-        emit(
-            "[KIỂM CHỨNG] ĐẠT: thành viên hợp lệ giải mã đúng; ciphertext bị sửa bị GCM từ chối."
-        )
+        view.say(policy_line(denied))
         evidence["passed"] = True
     except BaseException as exc:
         evidence["error"] = f"{type(exc).__name__}: {exc}"
-        emit(f"[KẾT QUẢ] CHƯA ĐẠT: {evidence['error']}")
+        view.say(f"[LỖI] {evidence['error']}")
         if isinstance(exc, KeyboardInterrupt):
             evidence["interrupted"] = True
     finally:
@@ -206,13 +204,5 @@ def run_demo(output, emit=print, extended=False):
             outside and not evidence["outside_cleanup"]["ok"]
         ):
             evidence["passed"] = False
-        (output / "summary.json").write_text(
-            json.dumps(evidence, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
-    emit(
-        f"[KẾT QUẢ] {'ĐẠT' if evidence['passed'] else 'CHƯA ĐẠT'}; đã kiểm tra đóng tiến trình và cổng TCP."
-    )
-    emit(f"[BẰNG CHỨNG] {(output / 'summary.json').resolve()}")
+        view.finish(output, evidence)
     return evidence

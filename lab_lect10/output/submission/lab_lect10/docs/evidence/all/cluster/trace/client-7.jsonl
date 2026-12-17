@@ -1,5 +1,0 @@
-{"time": "2026-12-17T16:23:23.596637+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 1, "root": "b59ea54b2c6298ca8971f5691531b25a0e6a1f81cce4425ebef0105a8162d1ea"}
-{"time": "2026-12-17T16:23:23.601436+00:00", "event": "MULTICAST_DECRYPTED", "text": "Recorded while Client_3 was absent", "epoch": 1}
-{"time": "2026-12-17T16:23:23.608933+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "45ded096a1c6dee16c14505d65072337a8de480256c6a8d3f13f187ae8e6cc5d"}
-{"time": "2026-12-17T16:23:23.613598+00:00", "event": "MULTICAST_DECRYPTED", "text": "Secure group message before Client_7 leaves", "epoch": 2}
-{"time": "2026-12-17T16:23:23.641192+00:00", "event": "MULTICAST_DECRYPTED", "text": "All eight after rejoin", "epoch": 4}

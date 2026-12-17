@@ -175,8 +175,9 @@ def main():
         f"{evidence['checks']['tests']['total']} tests đạt; demo slide39 và all đều đạt. Join ba block, Leave sáu block; "
         "Join/Leave secrecy được chứng minh bằng InvalidTag, payload bị sửa bị từ chối. ABAC đúng role/action/giờ. "
         "Các worker kết thúc exit code 0, không cưỡng bức dừng, cổng TCP đóng. Lint, format, pip check và quét khóa "
-        "trong bằng chứng đều đạt. Chi tiết: docs/verification.json và docs/evidence. Kiểm chứng độc lập của bộ xuất "
-        "được lưu riêng tại docs/submission-verification.json sau khi tạo PDF."
+        "trong bằng chứng đều đạt. Trong bộ nộp, xem evidence/verification.json, evidence/summary.txt và "
+        "evidence/summary.json. Kiểm chứng độc lập của bộ xuất được lưu tại evidence/standalone-verification.json "
+        "sau khi tạo PDF. Bằng chứng đầy đủ và công cụ tạo lại báo cáo được giữ trong workspace."
     )
     story.append(Paragraph(inline(text), body))
 

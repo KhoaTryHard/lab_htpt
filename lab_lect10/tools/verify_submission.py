@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import re
 import sys
 import tempfile
 from datetime import UTC, datetime
@@ -21,6 +22,12 @@ def main():
         target = (submission / name).resolve()
         if not target.is_relative_to(submission) or digest(target) != expected:
             raise RuntimeError(f"Manifest mismatch: {name}")
+    # README trong bộ nộp chỉ được dẫn đến tài liệu thực sự đã đóng gói.
+    for reference in re.findall(
+        r"\]\(([^)]+)\)", (submission / "README.md").read_text(encoding="utf-8")
+    ):
+        if not (submission / reference).is_file():
+            raise RuntimeError(f"README link missing: {reference}")
     with tempfile.TemporaryDirectory(prefix="lab10-standalone-") as temporary:
         temporary = Path(temporary)
         environment = temporary / "venv"
@@ -48,7 +55,7 @@ def main():
             cwd=submission,
         )
         count = test_count(tests)
-        console = run(
+        run(
             [
                 str(python),
                 "-m",
@@ -62,13 +69,20 @@ def main():
             cwd=submission,
         )
         demo = read_json(temporary / "demo/summary.json")
-        if not demo["passed"] or not demo["cleanup"]["ok"]:
+        if (
+            not demo["passed"]
+            or not demo["cleanup"]["ok"]
+            or not demo["outside_cleanup"]["ok"]
+        ):
             raise RuntimeError("Standalone demo failed")
+        console = (temporary / "demo/console.txt").read_text(encoding="utf-8")
+        if len(console.splitlines()) > 24 or str(temporary) in console:
+            raise RuntimeError("Standalone console too long or uses temporary paths")
         run([str(python), "-m", "pip", "check"], cwd=submission)
     files = {
         name: expected
         for name, expected in manifest.items()
-        if name != "docs/submission-verification.json"
+        if name != "evidence/standalone-verification.json"
     }
     evidence = {
         "passed": True,

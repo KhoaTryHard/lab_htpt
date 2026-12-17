@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,6 +21,7 @@ FIXED_FILES = (
     "README.md",
     "docs/design-report.md",
     "docs/sample-traces.md",
+    "docs/submission-readme.md",
 )
 
 
@@ -55,6 +57,10 @@ def configure_utf8():
 
 
 def run(command, cwd=ROOT, timeout=120):
+    environment = os.environ.copy()
+    environment.pop("PYTHONPATH", None)
+    environment["PYTHONUTF8"] = "1"
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
     result = subprocess.run(
         command,
         cwd=cwd,
@@ -62,6 +68,7 @@ def run(command, cwd=ROOT, timeout=120):
         encoding="utf-8",
         errors="strict",
         timeout=timeout,
+        env=environment,
     )
     output = result.stdout + result.stderr
     if result.returncode:

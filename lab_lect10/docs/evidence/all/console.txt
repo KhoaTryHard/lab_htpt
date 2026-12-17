@@ -1,16 +1,23 @@
-[DEMO] Đồng hồ kiểm thử phía server: 10:00 Asia/Saigon; TCP localhost, 9 tiến trình.
+[DEMO] TCP: 1 server + 8 client; AES-256-GCM; giờ kiểm thử server 10:00 (UTC+7).
+--- 1. LKH VÀ AES-GCM ---
 [KEY_SERVER] LKH Binary Tree Initialized (N=8 Members, Height h=3).
-[CHUẨN BỊ] Client_3 tạm rời; đã ghi ciphertext trong lúc vắng mặt để kiểm tra Join.
+[CHUẨN BỊ] Client_3 tạm rời; ghi ciphertext khi vắng mặt, sau đó Join lại.
 [CLIENT_3] Joining Group... LKH Rekey Sent: 3 Encrypted Blocks.
 [KEY_SERVER] Multicast Dispatch: AES-256 Payload Encrypted under Root Key K_0.
+[GIẢI MÃ] Trước Leave: 8/8 client đúng plaintext "Xin chào nhóm".
 [CLIENT_7] Leaving Group... Executing Backward Secrecy Rekey.
 [KEY_SERVER] Generated 6 Rekey Blocks (d*h = 2*3). Revoked Client_7.
 [CLIENT_1] Received Rekey Msg -> Updated Path Keys to Root Key K_0_New.
 [ABAC_ENGINE] Policy Evaluation PASSED -> Multicast Delivered.
-[KIỂM CHỨNG] ĐẠT: Client_3 không đọc được tin quá khứ; AES-GCM từ chối khóa mới.
-[KIỂM CHỨNG] ĐẠT: Client_7 không đọc được tin mới, kể cả khi có đủ 6 block rekey.
-[ABAC_ENGINE] ĐẠT: Subscriber và Action=WRITE bị từ chối, không phát multicast.
-[ABAC_ENGINE] ĐẠT: Publisher lúc 19:00 bị từ chối bằng đồng hồ kiểm thử phía server.
-[KIỂM CHỨNG] ĐẠT: thành viên hợp lệ giải mã đúng; ciphertext bị sửa bị GCM từ chối.
-[KẾT QUẢ] ĐẠT; đã kiểm tra đóng tiến trình và cổng TCP.
-[BẰNG CHỨNG] D:\University\nam4_ki1\HTPT\lab_htpt\lab_lect10\tmp\verify-14oei26n\all\summary.json
+[GIẢI MÃ] Sau Leave, loại Client_7: 7/7 client đúng plaintext "Tin sau khi Client_7 rời".
+--- 2. HAI KIỂM CHỨNG BẢO MẬT ---
+[ĐẠT] Client_3: khóa mới không giải mã được ciphertext trước Join (InvalidTag).
+[ĐẠT] Client_7: khóa cũ + 6 block rekey không đọc được tin sau Leave (InvalidTag).
+--- 3. ABAC ---
+[POLICY] Thành viên hoạt động, Publisher, MULTICAST, 08:00 <= Time <= 18:00 (giờ server).
+[ABAC] Client_1 | Publisher | MULTICAST | 10:00 -> ALLOW: đã giao tin.
+[ABAC] Client_2 | Subscriber | MULTICAST | 10:00 -> DENY: không phát tin.
+[ABAC] Client_1 | Publisher | WRITE | 10:00 -> DENY: không phát tin.
+[ABAC] Client_1 | Publisher | MULTICAST | 19:00 -> DENY: không phát tin.
+[KẾT QUẢ] ĐẠT; đóng tiến trình/cổng TCP: ĐẠT.
+[BẰNG CHỨNG] summary.txt (cùng thư mục console.txt).

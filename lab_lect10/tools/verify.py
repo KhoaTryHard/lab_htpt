@@ -73,7 +73,7 @@ def main():
         for scenario in ("slide39", "all"):
             print(f"Checking demo {scenario}...", flush=True)
             output_dir = Path(temporary) / scenario
-            console = run(
+            run(
                 [
                     sys.executable,
                     "-m",
@@ -93,9 +93,11 @@ def main():
             ):
                 raise RuntimeError(f"Demo {scenario} failed")
             shutil.copytree(output_dir, target / scenario, dirs_exist_ok=True)
-            (target / scenario / "console.txt").write_text(
-                console, encoding="utf-8", newline="\n"
-            )
+            console = (output_dir / "console.txt").read_text(encoding="utf-8")
+            if len(console.splitlines()) > 24 or str(output_dir) in console:
+                raise RuntimeError("Console too long or contains temporary paths")
+            if not (target / scenario / "summary.txt").is_file():
+                raise RuntimeError("Readable summary missing")
             checks[scenario] = {
                 "passed": True,
                 "join_blocks": result["checks"]["join"]["block_count"],

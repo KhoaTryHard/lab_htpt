@@ -1,6 +1,6 @@
-{"time": "2026-12-17T16:23:19.676239+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 1, "root": "bfc372033ebd2cfd50f3b155dd0d92d0ebc64e1631623be0183ca6706d3ce4c5"}
-{"time": "2026-12-17T16:23:19.679012+00:00", "event": "MULTICAST_DECRYPTED", "text": "Recorded while Client_3 was absent", "epoch": 1}
-{"time": "2026-12-17T16:23:19.682260+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "df1c24fb43c506b04759ead310d6c72126ca75956cfb524bcf08bda86828dbae"}
-{"time": "2026-12-17T16:23:19.685689+00:00", "event": "MULTICAST_DECRYPTED", "text": "Secure group message before Client_7 leaves", "epoch": 2}
-{"time": "2026-12-17T16:23:19.692772+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 3, "decrypted_blocks": 2, "root": "5d0e7beaf1351cd10f711f381dfa04b7b284506a6c49a6e8dee1d7a76cbd2b95"}
-{"time": "2026-12-17T16:23:19.696075+00:00", "event": "MULTICAST_DECRYPTED", "text": "Secure group message after Client_7 leaves", "epoch": 3}
+{"time": "2026-12-17T16:46:12.418442+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 1, "root": "7bef348a88e1a747ab934e5b91d27a5892e5231279944253b0b1f65012b0ba9b"}
+{"time": "2026-12-17T16:46:12.424838+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin khi Client_3 vắng mặt", "epoch": 1}
+{"time": "2026-12-17T16:46:12.429770+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "2191fbf40e72b715f4b64afd99cb4bff43a56c30aa7f40a5b1fe9ab328952182"}
+{"time": "2026-12-17T16:46:12.434340+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
+{"time": "2026-12-17T16:46:12.438692+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 3, "decrypted_blocks": 2, "root": "c403b82c23dda91ed95a1c6b9be21bef873e4d9c11e7136a4b727d3b25d76fe9"}
+{"time": "2026-12-17T16:46:12.442370+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin sau khi Client_7 rời", "epoch": 3}
