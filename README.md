@@ -14,6 +14,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
 | [lab_lect8](lab_lect8/README.md) | Gossip và quorum | 5 replica TCP, Gifford voting, Push-Pull hai giây, tombstone, demo và báo cáo |
 | [lab_lect9](lab_lect9/README.md) | Security: Secure RPC và KDC | 3 tiến trình TCP, Needham-Schroeder, AES-CBC, HMAC-SHA256, nonce chống phát lại, demo và báo cáo |
+| [lab_lect11](lab_lect11/README.md) | RESTful Web Service và OpenAPI | FastAPI, CRUD đơn hàng, JWT Bearer, HATEOAS Pay/Cancel/Ship, OpenAPI 3.0.3, demo và báo cáo |
 | [lab_lect12](lab_lect12/README.md) | Distributed File Systems | Server và 3 client TCP, FileHandle/VFS, Close-to-Open/TTL, chunk replication 2x, recovery và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
@@ -131,6 +132,21 @@ Pop-Location
 Demo tự chạy ba tiến trình Client/KDC/Bob, trình bày trace slide 40, sửa gói tin
 và phát lại bị từ chối. Xem [hướng dẫn Lab 9](lab_lect9/README.md) để chạy ba
 terminal độc lập, đọc báo cáo PDF và xuất thư mục nộp bài có hash.
+
+### Lab 11 — RESTful Order Management và OpenAPI
+
+```powershell
+Push-Location lab_lect11
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m order_service_lab
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Pop-Location
+```
+
+Demo gọi HTTP thật, trình bày đúng ba dòng trace slide 39 cho đơn 102, rồi kiểm
+chứng CRUD, HATEOAS, JWT và OpenAPI 3.0.3. Xem [hướng dẫn Lab 11](lab_lect11/README.md)
+để thử Swagger, đọc báo cáo PDF và xuất thư mục nộp đã kiểm chứng độc lập.
 
 ### Lab 12 — Distributed File System Simulator
 
