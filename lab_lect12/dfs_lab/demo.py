@@ -33,6 +33,17 @@ def audit_replicas(directory, status):
     return checked
 
 
+def validate_recovery(chunks, failure):
+    expected = {chunk["id"] for chunk in chunks}
+    repairs = failure["repairs"]
+    repaired = {repair["chunk_id"] for repair in repairs}
+    require(not failure["under_replicated"] and repaired == expected
+            and len(repairs) == len(expected), "Recovery did not restore every chunk")
+    require(all(repair["restored"] and repair["source"] == "DataNode_1"
+                and repair["target"] == "DataNode_3" for repair in repairs),
+            "Recovery locations or verification results are incorrect")
+
+
 def slide39(cluster, emit):
     call = cluster.command
     emit("--- 1. File Handle, Close-to-Open và TTL ---")
@@ -55,8 +66,9 @@ def slide39(cluster, emit):
     closed = call("CLIENT_2", "CLOSE")
     new = closed["mtime"]
     require(closed["flushed"] and new > old, "CLOSE must flush and advance mtime")
+    emit("[CLIENT_2] CLOSE -> Dirty buffers flushed; server acknowledged.")
     emit(f"[CLIENT_2] WRITE FileHandle {handle} -> Modified server file (mtime={new}).")
-    emit("[SERVER] RPC WRITE acknowledged after storing two replicas of every new chunk.")
+    emit("[SERVER] RPC WRITE acknowledged; all chunks stored with 2x replication.")
     stale = call("CLIENT_1", "READ")
     require(not stale["revalidated"] and decode_data(stale["data_b64"]) == INITIAL_DATA,
             "Expected an old cached read within TTL")
@@ -84,17 +96,16 @@ def slide39(cluster, emit):
     before_audit = audit_replicas(cluster.directory, before_failure)
     chunks = before_failure["files"][0]["chunks"]
     emit(f"[HDFS_MASTER] {len(UPDATED_DATA)} bytes -> {len(chunks)} chunks "
-         f"(chunk_size={before_failure['chunk_size']} bytes).")
-    emit("[HDFS_MASTER] Chunks " + ", ".join(str(c["id"]) for c in chunks)
-         + " -> DataNode_1 + DataNode_2 (2x verified on disk).")
+         f"of up to {before_failure['chunk_size']} bytes; DataNode_1 + DataNode_2 (2x verified).")
     failure = call("CLIENT_3", "FAIL_DATANODE", node="DataNode_2")
     after_failure = call("CLIENT_3", "SERVER_STATUS")
     after_audit = audit_replicas(cluster.directory, after_failure)
-    require(not failure["under_replicated"] and len(failure["repairs"]) == len(chunks),
-            "Recovery did not restore every chunk")
-    for repair in failure["repairs"]:
-        emit(f"[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk {repair['chunk_id']} "
-             f"to {repair['target']} (2x restored).")
+    validate_recovery(chunks, failure)
+    repair = failure["repairs"][0]
+    emit(f"[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk {repair['chunk_id']} "
+         f"to {repair['target']} (2x restored).")
+    emit(f"[HDFS_MASTER] Recovered {len(failure['repairs'])}/{len(chunks)} chunks "
+         "-> DataNode_1 + DataNode_3 (2x verified).")
     call("CLIENT_3", "CLEAR_CACHE")
     call("CLIENT_3", "OPEN", path=FILE_PATH)
     recovered = call("CLIENT_3", "READ")
@@ -169,7 +180,8 @@ def run_demo(output=None, scenario="slide39", quiet=False, verbose=False):
             print(line, flush=True)
 
     cluster = Cluster(directory / "cluster", verbose=verbose)
-    summary = {"passed": False, "scenario": scenario, "output_dir": str(directory),
+    # output_dir và đường dẫn trong bản lưu tính từ thư mục chứa summary.json.
+    summary = {"passed": False, "scenario": scenario, "output_dir": ".",
                "scenarios": [], "process_ids": {}}
     try:
         with cluster:
@@ -193,7 +205,9 @@ def run_demo(output=None, scenario="slide39", quiet=False, verbose=False):
         emit("[CLEANUP] " + ("Server và ba client đã dừng; cổng TCP đã đóng."
                             if cluster.cleanup_verified else "Không xác minh được cleanup."))
         emit(f"[EVIDENCE] {directory / 'summary.json'}")
-        (directory / "console.txt").write_text("\n".join(transcript) + "\n", encoding="utf-8")
+        saved_lines = ["[EVIDENCE] summary.json (relative to this console.txt)"
+                       if line.startswith("[EVIDENCE]") else line for line in transcript]
+        (directory / "console.txt").write_text("\n".join(saved_lines) + "\n", encoding="utf-8")
         (directory / "summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     if quiet:

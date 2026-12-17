@@ -1,49 +1,51 @@
-# Lời trình bày Lab 12 trong 3-5 phút
+# Trình bày Lab 12 trong khoảng ba phút
 
-## Mở đầu - khoảng 30 giây
+Chạy `py -3.12 -m dfs_lab`, để demo chạy hết rồi giải thích theo hai phần
+output. Có thể chạy lại bằng cùng lệnh; mỗi lần tự tạo thư mục dữ liệu mới.
 
-“Bài của em thực hiện theo slide 38-39. Em dùng Python, một server quản lý VFS
-và metadata cùng ba client chạy thành các tiến trình riêng. Dòng ARCH cho thấy
-bốn PID. RPC đi qua socket TCP; ba thư mục DataNode chứa các file chunk thật.”
+## Mở đầu - 20 giây
 
-Chạy `python -m dfs_lab`. Nếu cần đọc sâu từng RPC, chạy lại với
-`python -m dfs_lab demo --verbose`.
+“Bài em làm theo slide 38-39: một server quản lý VFS và ba client qua TCP.
+Dòng ARCH hiện bốn PID khác nhau. Ba DataNode là thư mục lưu chunk mô phỏng.”
 
-## File Handle và cache - khoảng 90 giây
+## Phần 1 - File Handle và cache, khoảng 80 giây
 
-“Client 1 tra /docs/file.txt qua LOOKUP để nhận FileHandle. Server dùng bảng VFS
-để ánh xạ handle đến metadata. Các lần đọc, ghi và GETATTR sử dụng handle này.”
+“LOOKUP tra /docs/file.txt trong VFS để nhận FileHandle. Các RPC tiếp theo dùng
+handle đó. OPEN lấy attributes và dữ liệu vào cache riêng của Client 1.”
 
-“Client 2 WRITE chỉ sửa cache riêng. Trước CLOSE, mtime phía server vẫn giữ
-nguyên. CLOSE gửi WRITE RPC và đợi lưu đủ hai replica; khi đó mtime mới tăng.
-Dòng WRITE theo slide được in sau ACK này.”
+“Client 2 WRITE mới ghi vào buffer local, server vẫn giữ bản cũ. Dòng CLOSE
+xác nhận buffer được flush; sau ACK, dòng WRITE cho thấy mtime server đã đổi.”
 
-“Client 1 vẫn mở file và TTL còn hạn nên đọc bản cũ. Client 3 đóng rồi mở lại,
-OPEN luôn GETATTR dù TTL chưa hết, nên thấy bản vừa ghi. Đây là Close-to-Open.
-Sau khi TTL ba giây của Client 1 hết, GETATTR phát hiện mtime khác, cache bị hủy
-và nội dung mới được tải lại. Mô hình cho phép stale read trong TTL.”
+“Client 1 vẫn mở file, TTL còn hạn nên có thể đọc bản cũ. Client 3 mở lại sau
+khi Client 2 đóng, OPEN luôn kiểm tra attributes nên thấy bản mới dù TTL cũ
+chưa hết. Đó là Close-to-Open.”
 
-## Chunk và recovery - khoảng 60 giây
+“Khi TTL ba giây hết, Client 1 GETATTR, so mtime mới với mtime đã cache. Hai
+giá trị khác nhau nên hủy cache và tải nội dung mới, đúng dòng mẫu của slide.”
 
-“File mới có 390 byte, chia bảy chunk 64 byte; chunk cuối sáu byte. Mỗi chunk
-có hai file replica ở DataNode 1 và 2. Chương trình đọc file trên đĩa, kiểm tra
-kích thước và SHA-256 trước khi báo 2x.”
+## Phần 2 - Chunk và phục hồi, khoảng 60 giây
 
-“Em gây lỗi DataNode 2. Master tự tìm chunk thiếu bản sao, lấy bản ở DataNode 1
-để sao sang DataNode 3. Chỉ sau khi đọc lại checksum đúng mới in 2x restored.
-Client 3 xóa cache, tải file lại qua TCP và so sánh nội dung sau phục hồi.”
+“File 390 byte được chia bảy chunk tối đa 64 byte, chunk cuối sáu byte. Ban đầu
+mỗi chunk có hai bản ở DataNode 1 và 2, được kiểm tra nội dung trên đĩa.”
 
-## Kết thúc - khoảng 30 giây
+“Khi DataNode 2 lỗi, server tự lấy bản sống ở DataNode 1 để sao sang DataNode 3.
+Console hiện một chunk đại diện như slide rồi tổng kết Recovered 7/7. Tất cả
+chunk đều được kiểm tra đủ hai bản, chi tiết nằm trong trace.”
 
-“Kết quả ĐẠT dựa trên dữ liệu và replica đã kiểm chứng. Cả bốn tiến trình tự
-dừng và cổng TCP đã đóng. Bộ kiểm thử có 26 ca; báo cáo và trace thực tế đi kèm
-bộ nộp. Bốn tiêu chí 30%, 30%, 25%, 15% được đối chiếu trong báo cáo.”
+“Client 3 bỏ cache cũ và tải lại qua TCP, nội dung khớp bản đã ghi. Cuối cùng
+ĐẠT xác nhận toàn bộ kiểm chứng thành công và bốn tiến trình đã dừng.”
 
-## Khi giảng viên hỏi thêm
+## Kết thúc - 20 giây
 
-- TTL hết nhưng mtime không đổi: chỉ GETATTR, giữ byte cache; xem scenario all.
-- Vì sao không dùng replication 3x: đề lab slide 38 yêu cầu 2x.
-- DataNode có phải tiến trình riêng: đề cho phép simulated storage directories; chỉ server và ba client là tiến trình mạng.
-- Thiếu node đích: báo under-replicated, không in phục hồi thành công.
-- Lỗi flush: giữ dirty buffer, không tự retry ghi bất định; lần CLOSE thành công sau cùng thắng khi nhiều writer.
-- Handle/timestamp khác slide: slide là ví dụ; các giá trị chương trình sinh và lấy từ RPC thực tế.
+“Bốn mục rubric đã có đủ: FileHandle/VFS 30%, cache/TTL 30%, chunk/recovery 25%,
+source và báo cáo 15%. Em nộp thư mục source chạy độc lập, có tests, báo cáo PDF
+và trace thực tế.”
+
+## Trả lời ngắn khi được hỏi
+
+- Các số khác slide: handle, timestamp và ID sinh trong lần chạy thật; slide là ví dụ.
+- Vì sao 2x: yêu cầu thực hành slide 38 là hai bản sao.
+- READ trong TTL có bản cũ: Close-to-Open cho phép stale read khi file vẫn mở; mở lại phải kiểm tra server.
+- TTL hết nhưng mtime không đổi: chỉ GETATTR, giữ cache; xem `demo --scenario all`.
+- Cần RPC chi tiết: chạy `demo --verbose`; bình thường dùng lệnh mặc định.
+- Thiếu replica hoặc lỗi flush: báo lỗi/thiếu replica, giữ dirty buffer; không báo thành công.

@@ -1,14 +1,14 @@
 {
   "passed": true,
   "scenario": "slide39",
-  "output_dir": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\lab12-verify-swd007nz\\demo",
+  "output_dir": ".",
   "scenarios": [
     {
       "scenario": "slide39",
       "passed": true,
-      "handle": "0x281279B589879E0B",
-      "old_mtime": 1797525316708057600,
-      "new_mtime": 1797525317482287000,
+      "handle": "0x91E5ED4FED93877C",
+      "old_mtime": 1797526169084452700,
+      "new_mtime": 1797526170012410700,
       "write_buffered_before_close": true,
       "stale_within_ttl": true,
       "reopen_within_ttl_saw_new": true,
@@ -209,10 +209,10 @@
     }
   ],
   "process_ids": {
-    "SERVER": 3664,
-    "CLIENT_1": 39124,
-    "CLIENT_2": 6368,
-    "CLIENT_3": 18212
+    "SERVER": 26324,
+    "CLIENT_1": 20616,
+    "CLIENT_2": 30056,
+    "CLIENT_3": 18240
   },
   "cleanup_verified": true,
   "exit_codes": {

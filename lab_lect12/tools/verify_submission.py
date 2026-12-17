@@ -9,7 +9,14 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from support import ROOT, file_hash, source_hashes, write_json
+from support import (
+    CERTIFICATE,
+    ROOT,
+    check_manifest,
+    file_hash,
+    source_hashes,
+    write_json,
+)
 
 
 def main():
@@ -17,15 +24,11 @@ def main():
     parser.add_argument("--submission", type=Path, default=ROOT / "output/submission/lab_lect12")
     args = parser.parse_args()
     folder = args.submission.resolve()
-    manifest = json.loads((folder / "SHA256SUMS.json").read_text(encoding="utf-8"))
-    actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()
-              and "__pycache__" not in p.parts and p.name != "SHA256SUMS.json"}
-    if actual != set(manifest):
-        raise RuntimeError("Submission file list does not match manifest")
-    for name, expected in manifest.items():
-        path = (folder / name).resolve()
-        if not path.is_relative_to(folder) or file_hash(path) != expected:
-            raise RuntimeError(f"Submission checksum mismatch: {name}")
+    manifest = check_manifest(folder)
+    # Không mang chứng nhận của lần xuất cũ sang; bản mới được kiểm thử bên dưới.
+    verified_source = json.loads((folder / "docs/verification.json").read_text(encoding="utf-8"))
+    if not verified_source["passed"] or verified_source["source_hashes"] != source_hashes(folder):
+        raise RuntimeError("Submission source does not match source verification")
     prefix = [sys.executable, "-E", "-S", "-B"]
     tests = subprocess.run(prefix + ["-m", "unittest", "discover", "-s", "tests", "-v"],
                            cwd=folder, capture_output=True, encoding="utf-8", timeout=90)
@@ -42,18 +45,22 @@ def main():
         summary = json.loads(demo.stdout)
     if not summary["passed"] or not summary["cleanup_verified"]:
         raise RuntimeError("Standalone demo failed")
+    if check_manifest(folder) != manifest:
+        raise RuntimeError("Submission changed during verification")
     report = {"passed": True, "verified_at_utc": datetime.now(UTC).isoformat(),
-              "submission": str(folder), "manifest_file_count": len(manifest),
+              "submission": ".", "path_base": "submission root",
+              "manifest_file_count": len(set(manifest) | {CERTIFICATE}),
               "manifest_verified": True,
               "test_count": count, "demo_passed": True, "cleanup_verified": True,
               "source_hashes": source_hashes(folder), "site_packages_disabled": True}
     # Bổ sung chứng nhận sau kiểm tra, rồi đưa chính file đó vào manifest.
     # Chứng nhận không chứa hash manifest để tránh tham chiếu vòng.
-    certificate = folder / "docs/submission-verification.json"
+    certificate = folder / CERTIFICATE
     write_json(certificate, report)
-    manifest["docs/submission-verification.json"] = file_hash(certificate)
+    manifest[CERTIFICATE] = file_hash(certificate)
     write_json(folder / "SHA256SUMS.json", manifest)
-    write_json(ROOT / "docs/submission-verification.json", report)
+    check_manifest(folder)
+    write_json(ROOT / CERTIFICATE, report)
     print(f"PASS: standalone manifest ({len(manifest)} files), {count} tests, TCP demo, cleanup")
 
 

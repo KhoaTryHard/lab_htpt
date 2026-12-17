@@ -18,7 +18,7 @@ thành công chỉ được công bố sau khi đối chiếu kết quả RPC v�
 | File Handle, RPC, VFS | 30% | Lookup path ra handle ổn định; GETATTR/READ/WRITE qua socket thật; ba client dùng cùng handle |
 | Close-to-Open và TTL | 30% | WRITE cục bộ, CLOSE flush; OPEN luôn GETATTR; READ sau TTL so mtime, hủy cache nếu đổi |
 | Chunk slicing và recovery | 25% | Chia theo byte; hai replica ở hai thư mục; lỗi node 2 tự sao sang node 3 và kiểm tra SHA-256 |
-| Code, tài liệu, thiết kế | 15% | Package có trách nhiệm rõ ràng; 26 tests; README, báo cáo và bằng chứng thực thi |
+| Code, tài liệu, thiết kế | 15% | Package có trách nhiệm rõ ràng; 31 tests; README, báo cáo và bằng chứng thực thi |
 
 ## 2. Kiến trúc tiến trình
 
@@ -118,14 +118,17 @@ DATA_UNAVAILABLE. Checksum hỏng được bỏ qua khi chọn replica đọc.
 
 Console giữ năm mẫu câu trọng tâm của slide 39. Handle và mtime được sinh từ
 trạng thái thực tế; chunk ID lấy từ bộ đếm. Server/client có JSONL riêng gồm
-request_id, PID, thời gian và kết quả cache/recovery. Console mẫu thực tế và
-snapshot trước/sau lỗi nằm trong docs/evidence/demo.
+request_id, PID, thời gian và kết quả cache/recovery. Console khoảng 21 dòng,
+có CLOSE rõ ràng, một chunk phục hồi đại diện và tổng kết đủ 7/7 chunk. Mọi
+replica vẫn được kiểm tra trên đĩa; thiếu một replica hoặc một kết quả sửa sẽ
+báo lỗi. Console mẫu và snapshot trước/sau lỗi nằm trong docs/evidence/demo;
+đường dẫn bản lưu tính từ thư mục chứa bằng chứng để chuyển máy vẫn đọc được.
 
 ---
 
 ## 7. Kiểm thử và tái lập
 
-Bộ unittest gồm 26 ca: 8 lưu trữ, 7 cache client, 4 giao thức và 7 tích hợp.
+Bộ unittest gồm 31 ca: 8 lưu trữ, 7 cache client, 4 giao thức, 8 tích hợp và 4 bộ nộp.
 Unit test TTL dùng đồng hồ điều khiển được để kiểm tra đúng ranh giới; demo
 và các test trình bày chờ TTL thật. Server, client unit cache vẫn liên lạc qua TCP.
 
@@ -135,6 +138,7 @@ và các test trình bày chờ TTL thật. Server, client unit cache vẫn liê
 | Cache | Stale trong TTL; mtime đổi/không đổi; mở lại trong TTL; dirty read; flush lỗi giữ buffer |
 | RPC | Frame chia nhỏ; length/JSON/UTF-8 lỗi; Base64 lỗi; timeout và request_id không khớp |
 | Tích hợp | Bốn PID, ba cache riêng; ghi đồng thời; trace đúng thứ tự; mất server; lỗi/Ctrl+C cleanup; CLI all |
+| Bộ nộp | Chọn đủ file, bỏ chứng nhận cũ; bỏ qua runs/cache; phát hiện source đổi hoặc thêm; recovery đủ từng chunk |
 
 Kiểm chứng source bằng python tools/verify.py. Công cụ chạy tests, demo TCP mới,
 lưu output và trace/chunk thật, đồng thời tính hash từng file source. Không coi
@@ -143,7 +147,11 @@ Ran 0 tests hoặc kết quả trước khi sửa source là đạt.
 Tạo lại báo cáo bằng python tools/build_report.py; xuất bộ nộp bằng
 python tools/prepare_submission.py. Công cụ kiểm tra source còn khớp bản đã
 verify. Bộ xuất chứa manifest SHA-256 và được chạy lại với Python -E -S -B để
-không dựa vào PYTHONPATH hoặc site-packages cài trên máy phát triển.
+không dựa vào PYTHONPATH hoặc site-packages cài trên máy phát triển. Bộ nộp chỉ
+chứa source, tài liệu, trace JSONL và snapshot cần thiết; chunk nhị phân, địa chỉ
+TCP cũ và snapshot cuối trùng nội dung được loại bỏ. Chạy demo sẽ tạo chunk mới.
+Chứng nhận bộ nộp chỉ được thêm sau khi kiểm chứng chính bộ xuất đó; manifest
+bỏ qua runs/cache sinh ra nhưng vẫn kiểm tra hash file bàn giao.
 
 ## 8. Giới hạn và lựa chọn thiết kế
 

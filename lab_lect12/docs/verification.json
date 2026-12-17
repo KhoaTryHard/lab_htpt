@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "verified_at_utc": "2026-12-17T16:35:20.967498+00:00",
+  "verified_at_utc": "2026-12-17T16:49:33.520784+00:00",
   "python": "3.12.10",
   "platform": "Windows-11-10.0.26300-SP0",
-  "test_count": 26,
+  "test_count": 31,
   "demo_passed": true,
   "cleanup_verified": true,
   "source_hashes": {
@@ -12,7 +12,7 @@
     "dfs_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
     "dfs_lab/cli.py": "0ae5e8eb72ec30f4532a37c21684e1aa4364b81a877362cf8f08a0abf5b14dca",
     "dfs_lab/client.py": "0958ed4890802c5a3527adb4fc1438f9c47e2032ab9f6853e6ddec4ad462287a",
-    "dfs_lab/demo.py": "6d5b80c40a1cf036e6f16481bba5284e6842038d4799316a74e2f67e7fbf875f",
+    "dfs_lab/demo.py": "69bcfe15192cb92e4dfa63dd1072c2540cdf33c6a2cf819f9739e41aaba2f94b",
     "dfs_lab/harness.py": "fefcaa99e9aeb2285b166524b8fb5ad49cee0c932ae7b6117f696fb5f9e4ed8c",
     "dfs_lab/protocol.py": "539055af49967b925ce9bf7c579cec65f58c77d06675f6ecfc8ed7bc933cd393",
     "dfs_lab/server.py": "c515d616a6c41595386db33a6a233f24fccaefa2d2274ad3baf28da94ba2e459",
@@ -22,14 +22,15 @@
     "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_client.py": "9393cba9a67282853ab9fdc32962d178a970edd0c96162337e8cf43f1e109428",
-    "tests/test_integration.py": "21ab223f32442771a639dc97bee1551d74168c59f4cfd63b0a9955e543658055",
+    "tests/test_integration.py": "6095543cbea03f6d918878e233c243a88126196e04d92932ce659ccbf1a6e96d",
     "tests/test_protocol.py": "5b87b2f1bb8a3c23072a9fbb210cbdf5dd0948ba616fabdc9ad4ee9f81bc93a2",
     "tests/test_storage.py": "29adaa7a9c85f3212b624677c4eef5315828bd774bb159febc0521345addf3a1",
+    "tests/test_submission.py": "ac74e557cc4b3abaf6759decf4d0cbc99326f8c55d3fae6eb9f3c1d041e6e5b5",
     "tools/build_report.py": "8641db7c528cb9896e0bafe13989333066ad9c6176bf0f2f3b7b9d5a55ed7dbe",
-    "tools/prepare_submission.py": "c9d24a67c28fdc7938f1147f51022b2f0e75107a39d9f6e24b6c673a374fce82",
-    "tools/support.py": "764615ead35c4cc9d74fd36606f6dae573956aac645f7a32856251ee46380302",
+    "tools/prepare_submission.py": "8f436c43552e4a6055c989d01b1b68e8b0de190febafb9a5681ffeca4ab80386",
+    "tools/support.py": "3a6ebdde07f7353b9da82bcf24435a43fac9c8e8cce2aee01818cc4089d2ecbf",
     "tools/verify.py": "eae4963f7d24ff99bd2dd5265099951552326c7604d71bb914173f5f88a4945e",
-    "tools/verify_submission.py": "a41c47dd4d2799f9669cbfc57b9921e30186b1b9e8be54b75882ef2ac854fcf0"
+    "tools/verify_submission.py": "289d1ee9b6cd772b2d2af613079bad93574b07603e540d6b96445db643a8444a"
   },
   "demo_evidence": "docs/evidence/demo"
 }

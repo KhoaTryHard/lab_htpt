@@ -1,141 +1,120 @@
-# Lab 12 - Distributed File System (NFS/HDFS Protocol) Simulator
+# Lab 12 - Distributed File System Simulator
 
-Bài thực hành bám **slide 38-39, trang PDF 44-45** của
-`Lect12_distributed_file_systems.pdf`. Python **3.12+**, chỉ dùng thư viện chuẩn
-cho chương trình và kiểm thử. Server và ba client là **bốn tiến trình khác nhau**;
-mọi RPC dữ liệu đi qua TCP localhost.
+Bài thực hành theo **slide 38-39, trang PDF 44-45**, Python **3.12+**.
+Một server và ba client chạy thành bốn tiến trình riêng, liên lạc qua TCP.
+Chương trình và tests chỉ dùng thư viện chuẩn.
 
-## Chạy để trình bày
+## 1. Chạy để trình bày
 
-Mở PowerShell tại thư mục `lab_lect12`:
+Mở PowerShell trong thư mục `lab_lect12`:
 
 ```powershell
-python -m dfs_lab
+py -3.12 -m dfs_lab
 ```
 
-Nếu máy có nhiều Python, dùng `py -3.12 -m dfs_lab`. Không cần cài package,
-Docker, Hadoop hoặc mở thêm terminal. Demo khoảng 5 giây, tự chọn cổng,
-hiện PID và tự đóng cả bốn tiến trình. Output giữ nhãn và cấu trúc trace tiếng
-Anh của slide, tiêu đề/kết luận dùng tiếng Việt có dấu.
+Linux/macOS hoặc máy đã chọn Python 3.12 dùng `python -m dfs_lab`.
+Demo tự chạy khoảng 5-7 giây, không nhập thêm, không cần cài thư viện.
+Console khoảng **21 dòng**, giữ năm mẫu trace chính trong slide.
+Kết thúc phải có **ĐẠT** và xác nhận dừng server/ba client, đóng cổng TCP.
 
-| Phần trình bày | Bằng chứng trên màn hình |
+| Phần output | Giải thích trước giảng viên |
 |---|---|
-| File Handle và VFS | LOOKUP `/docs/file.txt`; các client dùng cùng handle |
-| Close-to-Open | Client 2 ghi ở cache, CLOSE mới flush; Client 3 mở lại trong TTL vẫn thấy bản mới |
-| TTL và mtime | Client 1 còn thấy bản cũ trong TTL; sau 3 giây GETATTR phát hiện mtime mới, hủy cache |
-| Replication | File 390 byte chia 7 chunk, mỗi chunk có hai file replica trên đĩa |
-| Recovery | DataNode 2 lỗi, tự sao từ DataNode 1 sang DataNode 3; đọc mới khớp SHA-256 |
+| ARCH, LOOKUP, OPEN | Bốn PID; VFS tra đường dẫn ra FileHandle, Client 1 cache file |
+| WRITE buffered, CLOSE, server ACK | Ghi ban đầu ở client; CLOSE mới flush và cập nhật mtime server |
+| READ trong TTL, Client 3 OPEN lại | Client 1 còn thấy bản cũ; Client 3 mở lại kiểm tra attributes và thấy bản mới |
+| READ sau TTL | GETATTR thấy mtime khác, hủy cache và tải dữ liệu mới |
+| Chunk và recovery | File 390 byte chia 7 chunk tối đa 64 byte; node 2 lỗi thì sao từ node 1 sang node 3 |
+| Recovered 7/7, fresh READ | Mọi chunk có hai replica được kiểm tra; đọc mới khớp dữ liệu đã ghi |
 
-Kết thúc phải có **ĐẠT** và xác nhận đóng tiến trình/cổng TCP. Trả mã 0 khi đạt,
-1 khi lỗi, 130 khi ngắt demo bằng Ctrl+C. Trace mẫu trong slide có số minh họa;
-handle và mtime của chương trình được sinh thật, chunk ID cấp từ bộ đếm.
-`[HDFS_MASTER]` là vai trò quản lý chunk trong cùng tiến trình server.
+Console hiện một chunk phục hồi đại diện theo slide, rồi tổng kết tất cả chunk.
+Mỗi replica đều được kiểm tra trên đĩa; chi tiết có trong trace JSONL.
+FileHandle, mtime và chunk ID lấy từ trạng thái thật, khác số minh họa là hợp lệ.
+`[HDFS_MASTER]` là vai trò trong cùng tiến trình server.
 
-## Output và bằng chứng
+[Lời trình bày khoảng ba phút](docs/presentation.md) ·
+[Output mẫu thực tế](docs/evidence/demo/console.txt) ·
+[Báo cáo PDF](output/pdf/lab12-design-report.pdf)
 
-Mỗi lần demo tạo thư mục mới trong `runs/`, không ghi đè lần trước:
+## 2. Nộp bài
 
-```text
-runs/<run-id>/
-  console.txt                 Output trình bày
-  summary.json                Kết quả, PID, SHA-256 và cleanup
-  cluster/
-    address.json              Địa chỉ TCP thực tế
-    before-failure.json       Vị trí chunk trước lỗi
-    after-failure.json        Vị trí chunk sau phục hồi
-    final-status.json         Metadata khi server dừng
-    trace/*.jsonl             RPC client/server, cache và phục hồi
-    storage/DataNode_1/       Các file chunk_N.bin
-    storage/DataNode_2/       Node lỗi: file còn trên đĩa nhưng không được sử dụng
-    storage/DataNode_3/       Replica mới được phục hồi
-```
+Nộp nguyên thư mục **`output/submission/lab_lect12`** đã chuẩn bị và kiểm chứng.
+Mở terminal trong thư mục đó, chạy đúng lệnh ở mục 1. Có thể chuyển cả thư mục
+sang máy khác. Không cần ZIP, venv hoặc cài package để chạy.
 
-Xem thêm RPC gửi/nhận trực tiếp trên console:
+Bộ nộp gồm source, tests, tools, README, báo cáo, lời trình bày, trace mẫu,
+snapshot trước/sau lỗi, kết quả kiểm chứng và `SHA256SUMS.json`. Dữ liệu chunk
+mới được tạo khi chạy demo. Mỗi lần chạy tạo thư mục riêng trong `runs/`.
 
-```powershell
-python -m dfs_lab demo --verbose
-python -m dfs_lab demo --scenario all
-python -m dfs_lab demo --quiet
-```
+Output cuối chỉ tới `summary.json` của lần chạy. Trong bản mẫu đóng gói,
+đường dẫn `summary.json` tính từ thư mục chứa `console.txt`; `output_dir: "."`
+trong summary tính từ thư mục chứa chính file summary.
 
-`all` chạy thêm: TTL hết nhưng mtime không đổi chỉ GETATTR; file không tồn tại;
-thiếu node đích thì báo under-replicated; CLOSE thiếu replica bị từ chối và giữ
-cache bẩn. `--quiet` xuất một JSON. `--output-dir <dir>` cần thư mục mới/rỗng.
-Lỗi dừng kịch bản, báo CHƯA ĐẠT và thu hồi tiến trình.
+## 3. Kiểm thử và tạo lại bộ nộp
 
-## Kiểm thử, báo cáo và bộ nộp
+Chỉ cần các lệnh sau khi sửa source hoặc muốn tạo lại tài liệu:
 
 ```powershell
-python -m unittest discover -s tests -v
-python tools/verify.py
-python -m pip install -r requirements-report.txt
-python tools/build_report.py
-python tools/prepare_submission.py
-python tools/verify_submission.py
+py -3.12 tools/verify.py
+py -3.12 -m pip install -r requirements-report.txt
+py -3.12 tools/build_report.py
+py -3.12 tools/prepare_submission.py
+py -3.12 tools/verify_submission.py
 ```
 
-Runtime và tests không cần pip install; ReportLab chỉ dùng tạo lại PDF.
-Builder tự tìm Arial trên Windows hoặc DejaVu Sans trên Linux; có thể truyền
-`--font-dir <dir>`. PDF hoàn chỉnh đã có sẵn trong bộ nộp.
+`verify.py` chạy tests và demo mới. ReportLab chỉ dùng tạo lại PDF; PDF đã có
+sẵn. Builder dùng Arial/DejaVu Sans, hỗ trợ `--font-dir <dir>`.
+Xuất bộ nộp yêu cầu source khớp hash đã kiểm chứng. Thư mục xuất cần chưa tồn
+tại; dùng `--output-dir output/submission/<ten-moi>/lab_lect12` nếu đã có bản cũ,
+rồi truyền cùng đường dẫn cho `verify_submission.py --submission <dir>`.
 
-Nộp nguyên thư mục **`output/submission/lab_lect12`**. Thư mục này có source,
-tests, tài liệu, PDF, trace/chunk minh chứng và `SHA256SUMS.json`; không cần ZIP.
-Mở terminal trong đó và chạy lại `python -m dfs_lab`. Công cụ xuất yêu cầu source
-khớp hash đã kiểm chứng và giữ nguyên bộ nộp cũ; muốn xuất lại dùng
-`--output-dir output/submission/<ten-moi>/lab_lect12`.
+Xác minh bỏ qua `runs/` và cache sinh ra khi chạy, vẫn kiểm tra hash mọi file
+bàn giao. Chứng nhận bộ nộp được tạo mới sau kiểm thử độc lập bằng Python
+`-E -S -B`, không phụ thuộc site-packages.
 
 - [Báo cáo thiết kế](docs/design-report.md)
-- [Báo cáo PDF](output/pdf/lab12-design-report.pdf)
-- [Lời trình bày 3-5 phút](docs/presentation.md)
-- [Output mẫu từ lần chạy thật](docs/evidence/demo/console.txt)
-- [Kết quả kiểm chứng source](docs/verification.json)
-- [Kết quả kiểm chứng bộ nộp độc lập](docs/submission-verification.json)
+- [Kiểm chứng source](docs/verification.json)
+- [Kiểm chứng bộ nộp độc lập](docs/submission-verification.json)
 
-## Chạy bốn terminal độc lập
-
-Mở bốn PowerShell cùng tại `lab_lect12`. Terminal 1:
+## 4. Lệnh bổ sung khi giảng viên hỏi
 
 ```powershell
-python -m dfs_lab server --port 61200 --storage-dir runs/manual-01 --verbose
+py -3.12 -m unittest discover -s tests -v
+py -3.12 -m dfs_lab demo --verbose
+py -3.12 -m dfs_lab demo --scenario all
+py -3.12 -m dfs_lab demo --quiet
 ```
 
-Terminal 2, 3, 4 lần lượt:
+`--verbose` hiện RPC hai chiều; `all` thêm các ca mtime không đổi, file không
+tồn tại, thiếu node đích và flush lỗi giữ dirty buffer. `--quiet` xuất một JSON.
+`--output-dir <dir>` chọn nơi lưu mới/rỗng. Mã thoát: 0 khi đạt, 1 khi lỗi,
+130 khi Ctrl+C. Lỗi dừng kịch bản và thu hồi tiến trình.
+
+Để chạy bốn terminal độc lập, dùng cùng cổng 61200:
 
 ```powershell
-python -m dfs_lab client --id CLIENT_1 --port 61200 --verbose
-python -m dfs_lab client --id CLIENT_2 --port 61200 --verbose
-python -m dfs_lab client --id CLIENT_3 --port 61200 --verbose
+# Terminal 1
+py -3.12 -m dfs_lab server --port 61200 --storage-dir runs/manual-01 --verbose
+# Terminal 2
+py -3.12 -m dfs_lab client --id CLIENT_1 --port 61200 --verbose
+# Terminal 3
+py -3.12 -m dfs_lab client --id CLIENT_2 --port 61200 --verbose
+# Terminal 4
+py -3.12 -m dfs_lab client --id CLIENT_3 --port 61200 --verbose
 ```
 
-Mỗi client có prompt riêng và giữ cache qua nhiều lệnh. Tại Client 1:
+Client 1: `lookup /docs/file.txt`, `open /docs/file.txt`, `read`.
+Client 2: `open /docs/file.txt`, `write "Noi dung moi"`, `close`.
+Client 1: `read` sau ba giây hoặc `close` rồi `open /docs/file.txt` để thấy bản mới.
+Client 3: `server-status`, `fail DataNode_2`, `server-status` để xem phục hồi.
+`clear-cache` chỉ dùng sau khi đóng file. `exit` dừng client; Ctrl+C dừng server.
+Mỗi server mới cần storage-dir mới.
 
-```text
-lookup /docs/file.txt
-open /docs/file.txt
-read
-```
+## 5. Giới hạn mô hình
 
-Tại Client 2:
-
-```text
-open /docs/file.txt
-write "Noi dung moi tu CLIENT_2"
-close
-```
-
-Tại Client 1, `read` trong TTL có thể còn bản cũ; sau 3 giây `read` sẽ kiểm tra
-mtime. `close` rồi `open /docs/file.txt` luôn kiểm tra attributes ngay. Tại
-Client 3, dùng `server-status`, `fail DataNode_2`, `server-status` để quan sát
-khôi phục. Muốn buộc tải file từ server: đóng file, `clear-cache`, rồi mở lại.
-`exit` đóng client; Ctrl+C dừng server. Chọn storage-dir mới khi chạy lại server.
-
-## Giới hạn mô hình
-
-Đây là simulator kết hợp VFS/cache kiểu NFS và lưu chunk nhân đôi kiểu HDFS.
-FileHandle opaque 64 bit, RPC JSON/TCP, ghi thay toàn bộ file; không triển khai
-wire protocol NFS hoặc đầy đủ POSIX. Metadata ở RAM, cache ở RAM từng client;
-khởi động server mới tạo namespace mới và cần thư mục lưu trữ mới.
-DataNode lỗi được tiêm bằng `FAIL_DATANODE`, phục hồi tự chạy trong server sau
-sự kiện đó; không mô phỏng heartbeat. Ghi đồng thời được server tuần tự hóa;
-lần CLOSE thành công sau cùng quyết định nội dung. RPC ghi mất kết nối có thể
-có kết quả chưa xác định; client giữ dirty buffer và không tự retry.
+Simulator kết hợp VFS/cache kiểu NFS và replication 2x kiểu HDFS theo đề lab.
+DataNode là các thư mục mô phỏng. Server giữ metadata ở RAM, client giữ cache
+ở RAM riêng; namespace không khôi phục sau khi restart server. RPC là JSON/TCP,
+ghi thay toàn bộ file; commit được tuần tự hóa, lần CLOSE thành công sau cùng
+quyết định nội dung. Node lỗi được tiêm bằng FAIL_DATANODE, server tự phục hồi
+sau sự kiện đó. Mất ACK ghi có thể có kết quả bất định; client giữ dirty buffer
+và không tự retry.

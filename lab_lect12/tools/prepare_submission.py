@@ -4,7 +4,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from support import ROOT, file_hash, require_verified, write_json
+from support import ROOT, file_hash, require_verified, submission_files, write_json
 
 
 def main():
@@ -12,11 +12,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "output/submission/lab_lect12")
     args = parser.parse_args()
     require_verified()
-    files = [ROOT / name for name in ("README.md", "pyproject.toml", ".gitignore", ".gitattributes",
-                                      "requirements-report.txt", "output/pdf/lab12-design-report.pdf")]
-    for folder in ("dfs_lab", "tests", "tools", "docs"):
-        files.extend(path for path in (ROOT / folder).rglob("*") if path.is_file()
-                     and "__pycache__" not in path.parts and path.suffix != ".pyc")
+    files = submission_files()
     if any(not path.is_file() for path in files):
         raise RuntimeError("Missing deliverable; verify source and build report first")
     output = args.output_dir.resolve()

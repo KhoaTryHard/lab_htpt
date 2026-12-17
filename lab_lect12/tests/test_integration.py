@@ -54,7 +54,10 @@ class ProcessIntegrationTests(unittest.TestCase):
                 self.assertIsNotNone(match, pattern)
                 positions.append(match.start())
             self.assertEqual(positions, sorted(positions))
-            self.assertLessEqual(len(lines), 35)
+            self.assertLessEqual(len(lines), 22)
+            self.assertIn("[CLIENT_2] CLOSE -> Dirty buffers flushed; server acknowledged.", text)
+            self.assertLess(text.index("[CLIENT_2] CLOSE"), positions[2])
+            self.assertEqual(len(re.findall(patterns[-1], text)), 1)
             traces = {}
             for path in (directory / "cluster/trace").glob("*.jsonl"):
                 traces[path.stem] = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
@@ -68,6 +71,37 @@ class ProcessIntegrationTests(unittest.TestCase):
             evidence = result["scenarios"][0]
             self.assertEqual(len(evidence["after_audit"]), len(evidence["before_audit"]))
             self.assertEqual({e["node"] for e in evidence["after_audit"]}, {"DataNode_1", "DataNode_3"})
+            restored = len(evidence["recovery"]["repairs"])
+            self.assertIn(f"Recovered {restored}/{restored} chunks", text)
+            self.assertEqual(result["output_dir"], ".")
+            saved = (directory / "console.txt").read_text(encoding="utf-8")
+            self.assertIn("[EVIDENCE] summary.json (relative to this console.txt)", saved)
+            self.assertNotIn(str(directory), saved)
+
+    def test_incomplete_recovery_never_prints_full_success(self):
+        original = Cluster.command
+        for fault in ("missing_report", "missing_replica"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temp:
+                def sabotage(cluster, role, op, **fields):
+                    result = original(cluster, role, op, **fields)
+                    if op == "FAIL_DATANODE":
+                        if fault == "missing_report":
+                            result["repairs"].pop()
+                        else:
+                            repair = result["repairs"][-1]
+                            path = (cluster.directory / "storage" / repair["target"]
+                                    / f"chunk_{repair['chunk_id']}.bin")
+                            path.unlink()
+                    return result
+
+                output = io.StringIO()
+                with patch.object(Cluster, "command", sabotage), contextlib.redirect_stdout(output):
+                    summary = run_demo(Path(temp) / "demo")
+                self.assertFalse(summary["passed"])
+                self.assertTrue(summary["cleanup_verified"])
+                self.assertNotIn("Recovered ", output.getvalue())
+                self.assertNotIn("(2x restored)", output.getvalue())
+                self.assertIn("CHƯA ĐẠT", output.getvalue())
 
     def test_isolated_client_caches_and_concurrent_server_writes(self):
         with tempfile.TemporaryDirectory() as temp:
