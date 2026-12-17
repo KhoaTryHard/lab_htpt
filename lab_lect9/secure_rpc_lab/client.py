@@ -4,10 +4,9 @@ import socket
 
 from .config import Config
 from .crypto import Rejected, nonce, open_envelope, seal, unb64, valid_nonce
-from .model import ReplayWindow
+from .model import ReplayWindow, check_lifetime
 from .presentation import short_nonce
 from .protocol import recv_frame, request, send_frame
-from .services import check_lifetime
 from .trace import Trace
 
 

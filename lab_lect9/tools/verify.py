@@ -12,34 +12,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-FIXED_FILES = (
-    ".gitattributes",
-    ".gitignore",
-    "pyproject.toml",
-    "requirements.txt",
-    "requirements-dev.txt",
-    "requirements-report.txt",
-    "README.md",
-    "docs/design-report.md",
-    "docs/sample-traces.md",
-)
-
-
-def source_hashes(root=ROOT):
-    files = [root / name for name in FIXED_FILES]
-    for folder in ("secure_rpc_lab", "tests", "tools"):
-        files.extend(sorted((root / folder).glob("*.py")))
-    return {
-        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in files
-    }
-
-
-def configure_utf8():
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
+from common import ROOT, configure_utf8, source_hashes, test_count
 
 
 def run(command, log):
@@ -59,18 +32,6 @@ def run(command, log):
         "seconds": round(time.monotonic() - start, 3),
         "output_sha256": hashlib.sha256(data).hexdigest(),
     }
-
-
-def test_count(text):
-    count = re.search(r"Ran (\d+) tests? in", text)
-    if (
-        not count
-        or int(count[1]) == 0
-        or "skipped=" in text
-        or not text.rstrip().endswith("OK")
-    ):
-        raise RuntimeError("empty, skipped, or unsuccessful test suite")
-    return int(count[1])
 
 
 def scan_keys(directories):
@@ -143,7 +104,6 @@ def main():
         ],
         directory / "all-demo.log",
     )
-    sys.path.insert(0, str(ROOT))
     from secure_rpc_lab.scenarios import DEFAULT_SCENARIOS, SCENARIOS
 
     for name, path, expected in (

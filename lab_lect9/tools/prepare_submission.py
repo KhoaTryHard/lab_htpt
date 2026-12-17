@@ -3,13 +3,11 @@
 import argparse
 import hashlib
 import json
-import secrets
 import shutil
 import sys
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from verify import ROOT, configure_utf8, source_hashes
+from common import ROOT, configure_utf8, source_hashes
 
 
 def main():
@@ -31,7 +29,11 @@ def main():
         for name, digest in standalone["files"].items():
             if name == "docs/submission-verification.json":
                 continue
-            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            path = ROOT / name
+            if (
+                not path.is_file()
+                or hashlib.sha256(path.read_bytes()).hexdigest() != digest
+            ):
                 matches = False
         if matches:
             names.append("docs/submission-verification.json")
@@ -40,14 +42,7 @@ def main():
                 "Previous standalone evidence omitted; verify the new export with tools/verify_submission.py.",
                 file=sys.stderr,
             )
-    current = datetime.now(timezone(timedelta(hours=7)))
-    output = (
-        args.output_dir
-        or ROOT
-        / "output/submission"
-        / f"{current:%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
-        / "lab_lect9"
-    ).resolve()
+    output = (args.output_dir or ROOT / "output/submission/lab_lect9").resolve()
     if output.exists():
         raise ValueError("submission output must be a new directory")
     for folder in ("secure_rpc_lab", "tests", "tools", "docs", ".venv"):

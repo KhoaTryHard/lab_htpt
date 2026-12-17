@@ -1,9 +1,24 @@
 """Trang thai nonce va kho du lieu: kiem tra va cap nhat duoi khoa."""
 
 import copy
+import math
 import threading
+import time
 
 from .crypto import Rejected, canonical
+
+
+def check_lifetime(payload: dict, skew: float) -> None:
+    issued, expires = payload.get("issued_at"), payload.get("expires_at")
+    if any(
+        type(n) not in (int, float) or not math.isfinite(n) for n in (issued, expires)
+    ):
+        raise Rejected("BAD_TICKET")
+    now = time.time()
+    if expires <= issued or issued > now + skew:
+        raise Rejected("BAD_TICKET")
+    if now >= expires:
+        raise Rejected("EXPIRED")
 
 
 class ReplayWindow:

@@ -1,6 +1,5 @@
 """KDC va Bob chay doc lap; chi nhan RPC sau khi hoan tat challenge."""
 
-import math
 import os
 import secrets
 import socketserver
@@ -10,22 +9,9 @@ import time
 
 from .config import Config
 from .crypto import Rejected, b64, nonce, open_envelope, seal, unb64, valid_nonce
-from .model import ReplayWindow, Store
+from .model import ReplayWindow, Store, check_lifetime
 from .protocol import recv_frame, send_frame
 from .trace import Trace
-
-
-def check_lifetime(payload: dict, skew: float) -> None:
-    issued, expires = payload.get("issued_at"), payload.get("expires_at")
-    if any(
-        type(n) not in (int, float) or not math.isfinite(n) for n in (issued, expires)
-    ):
-        raise Rejected("BAD_TICKET")
-    now = time.time()
-    if expires <= issued or issued > now + skew:
-        raise Rejected("BAD_TICKET")
-    if now >= expires:
-        raise Rejected("EXPIRED")
 
 
 class Service(socketserver.ThreadingTCPServer):
@@ -121,6 +107,13 @@ class Handler(socketserver.BaseRequestHandler):
         send_frame(self.request, reply)
 
     def bob(self, message):
+        ticket, key, proof = self._open_ticket(message)
+        received = self._authenticate(
+            key, ticket, proof, message["proof"]["meta"]["nonce"]
+        )
+        self._rpc_loop(key, ticket, received)
+
+    def _open_ticket(self, message: dict) -> tuple[dict, bytes, dict]:
         if set(message) != {"type", "ticket", "proof"} or message["type"] != "OPEN":
             raise Rejected("HANDSHAKE_REQUIRED")
         config = self.server.config
@@ -150,6 +143,11 @@ class Handler(socketserver.BaseRequestHandler):
             raise Rejected("IDENTITY")
         if message["proof"]["meta"]["sequence"] != 0:
             raise Rejected("CONTEXT")
+        return ticket, key, proof
+
+    def _authenticate(
+        self, key: bytes, ticket: dict, proof: dict, opening_nonce: str
+    ) -> ReplayWindow:
         self.server.reserve_ticket(self.sid, ticket["expires_at"])
         rb = secrets.randbelow(2**128 - 1) + 1
         challenge = seal(
@@ -161,7 +159,7 @@ class Handler(socketserver.BaseRequestHandler):
         answer = open_envelope(key, response, "PROOF", "alice:bob", self.sid)
         if (
             response["meta"]["sequence"] != 0
-            or response["meta"]["nonce"] == message["proof"]["meta"]["nonce"]
+            or response["meta"]["nonce"] == opening_nonce
         ):
             raise Rejected("REPLAY")
         if (
@@ -169,10 +167,8 @@ class Handler(socketserver.BaseRequestHandler):
             or answer["rb_minus_one"] != rb - 1
         ):
             raise Rejected("CHALLENGE")
-        check_lifetime(ticket, config.clock_skew)
-        received = ReplayWindow(
-            (message["proof"]["meta"]["nonce"], response["meta"]["nonce"])
-        )
+        check_lifetime(ticket, self.server.config.clock_skew)
+        received = ReplayWindow((opening_nonce, response["meta"]["nonce"]))
         ack = seal(
             key,
             {"established": True, "ra": proof["ra"]},
@@ -182,10 +178,13 @@ class Handler(socketserver.BaseRequestHandler):
         )
         self.server.trace.event("established", session_id=self.sid)
         send_frame(self.request, ack)
+        return received
+
+    def _rpc_loop(self, key: bytes, ticket: dict, received: ReplayWindow) -> None:
         while True:
             request = recv_frame(self.request)
             payload = open_envelope(key, request, "RPC_REQUEST", "alice:bob", self.sid)
-            check_lifetime(ticket, config.clock_skew)
+            check_lifetime(ticket, self.server.config.clock_skew)
             received.accept(request["meta"])
             result = self.server.store.execute(payload)
             self.server.trace.event(

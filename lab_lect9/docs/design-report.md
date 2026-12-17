@@ -19,10 +19,11 @@ kết nối TCP riêng đến Bob. Không có proxy thứ tư; từ proxy trong 
 lớp bảo mật RPC. KDC/Bob giữ trạng thái riêng; giao tiếp hoàn toàn qua socket.
 
 Module crypto đảm nhiệm AES/HMAC; protocol đóng frame; config quản lý cấu hình
-theo vai trò; services hiện thực KDC/Bob; client thực hiện Alice; model giữ
-nonce/store; harness, demo và scenarios điều phối/quan sát tiến trình. Trace
-ghi theo từng vai trò bằng JSONL. Công cụ verify, build_report và
-prepare_submission phục vụ nghiệm thu và nộp bài.
+theo vai trò; services hiện thực KDC/Bob; client thực hiện Alice; model kiểm
+tra thời hạn ticket và giữ nonce/store. Server tách xác minh ticket, challenge
+và vòng RPC; harness tách khởi động, chờ sẵn sàng và dừng tiến trình. Demo và
+scenarios điều phối trình bày, trace ghi theo từng vai trò bằng JSONL. Công cụ
+verify, build_report và prepare_submission dùng chung helper trong tools/common.
 
 Khóa dài hạn K_A chỉ cấu hình cho Alice/KDC, K_B cho Bob/KDC. KDC cấp K_AB mới
 cho từng yêu cầu. Khóa sinh bằng nguồn ngẫu nhiên mật mã, dài 256 bit; không

@@ -44,10 +44,11 @@ thư mục chạy. UTF-8 được cấu hình cả khi lưu output qua pipe/file
 
 ## 3. Bộ nộp bài
 
-Nộp thư mục `lab_lect9` do công cụ bên dưới xuất ra; có source `.py`, tests,
+Nộp thư mục **`output/submission/lab_lect9`**; có source `.py`, tests,
 dependency, README, báo cáo, bằng chứng và `SHA256SUMS.json`. Không chứa khóa,
 venv, cache, log chạy hoặc PDF nguồn dung lượng lớn. Tạo venv/cài requirements
-trong thư mục đó rồi chạy đúng lệnh trình bày ở mục 1.
+trong thư mục đó rồi chạy đúng lệnh trình bày ở mục 1. Nộp nguyên thư mục,
+không cần ZIP.
 
 Tạo lại bằng chứng, PDF và một thư mục nộp mới:
 
@@ -55,19 +56,20 @@ Tạo lại bằng chứng, PDF và một thư mục nộp mới:
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r requirements-report.txt
 .\.venv\Scripts\python.exe tools/verify.py
 .\.venv\Scripts\python.exe tools/build_report.py
-.\.venv\Scripts\python.exe tools/prepare_submission.py
+.\.venv\Scripts\python.exe tools/prepare_submission.py --output-dir tmp/submission-check/lab_lect9
 ```
 
-Công cụ in đường dẫn thư mục xuất. Dùng đường dẫn đó để kiểm chứng bản sao
-trong venv mới, rồi xuất lại để kèm bằng chứng standalone:
+Kiểm chứng bản tạm trong venv mới, rồi xuất bộ cuối kèm bằng chứng standalone:
 
 ```powershell
-.\.venv\Scripts\python.exe tools/verify_submission.py --submission "duong-dan-thu-muc-lab_lect9"
+.\.venv\Scripts\python.exe tools/verify_submission.py --submission tmp/submission-check/lab_lect9
 .\.venv\Scripts\python.exe tools/prepare_submission.py
 ```
 
 Chỉ source khớp hash đã kiểm chứng mới được xuất. Bằng chứng standalone cũ
 không khớp sẽ được loại khỏi bộ mới kèm thông báo cần kiểm tra lại.
+Thư mục đích phải chưa tồn tại; khi làm lại, dọn bản sinh ra trước đó hoặc
+chọn thư mục mới bằng `--output-dir`. Giữ một bộ cuối đã kiểm chứng để nộp.
 
 ## 4. Kiểm thử và các lệnh bổ sung
 

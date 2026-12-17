@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 
+from common import ROOT, configure_utf8
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -13,9 +14,6 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-from verify import configure_utf8
-
-ROOT = Path(__file__).resolve().parent.parent
 
 
 def fonts(directory=None):

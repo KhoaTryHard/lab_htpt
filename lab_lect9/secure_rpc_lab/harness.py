@@ -33,69 +33,72 @@ class Cluster:
     def __enter__(self):
         try:
             for role, command in (("KDC", "kdc"), ("Bob", "server")):
-                stream = (self.directory / f"{role}.stdout.log").open("wb")
-                self.streams.append(stream)
-                self.processes[role] = subprocess.Popen(
-                    [
-                        sys.executable,
-                        "-X",
-                        "utf8",
-                        "-E",
-                        "-B",
-                        "-u",
-                        "-m",
-                        "secure_rpc_lab",
-                        command,
-                        "--config",
-                        str(self.paths[role]),
-                        "--managed",
-                    ],
-                    cwd=ROOT,
-                    stdin=subprocess.PIPE,
-                    stdout=stream,
-                    stderr=subprocess.STDOUT,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-                )
-                self.startup["process_ids"][role] = self.processes[role].pid
-            deadline = time.monotonic() + 15
-            pending = set(self.processes)
-            while pending and time.monotonic() < deadline:
-                for role in sorted(pending):
-                    process = self.processes[role]
-                    if process.poll() is not None:
-                        raise RuntimeError(
-                            f"{role} exited; see {self.directory / (role + '.stdout.log')}"
-                        )
-                    try:
-                        ready = request(
-                            self.config.addresses[role], {"type": "PING"}, 0.2
-                        )
-                    except (OSError, EOFError, ValueError):
-                        continue
-                    if (
-                        ready.get("ready")
-                        and type(ready.get("pid")) is int
-                        and ready.get("role") == role
-                        and any(
-                            event["event"] == "ready" and event["pid"] == ready["pid"]
-                            for event in self.events(role)
-                        )
-                    ):
-                        # Venv Windows co the dung launcher PID khac PID interpreter.
-                        self.startup["process_ids"][role] = ready["pid"]
-                        self.startup["ready"].append(role)
-                        pending.remove(role)
-                if pending:
-                    time.sleep(0.02)
-            require(not pending, f"readiness timed out: {pending}")
-            require(
-                len(set(self.startup["process_ids"].values())) == 3,
-                "expected three processes",
-            )
+                self._start(role, command)
+            self._wait_ready()
             return self
         except BaseException:
             self.close()
             raise
+
+    def _start(self, role: str, command: str) -> None:
+        stream = (self.directory / f"{role}.stdout.log").open("wb")
+        self.streams.append(stream)
+        self.processes[role] = subprocess.Popen(
+            [
+                sys.executable,
+                "-X",
+                "utf8",
+                "-E",
+                "-B",
+                "-u",
+                "-m",
+                "secure_rpc_lab",
+                command,
+                "--config",
+                str(self.paths[role]),
+                "--managed",
+            ],
+            cwd=ROOT,
+            stdin=subprocess.PIPE,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+        )
+        self.startup["process_ids"][role] = self.processes[role].pid
+
+    def _wait_ready(self) -> None:
+        deadline = time.monotonic() + 15
+        pending = set(self.processes)
+        while pending and time.monotonic() < deadline:
+            for role in sorted(pending):
+                if self.processes[role].poll() is not None:
+                    raise RuntimeError(
+                        f"{role} exited; see {self.directory / (role + '.stdout.log')}"
+                    )
+                try:
+                    ready = request(self.config.addresses[role], {"type": "PING"}, 0.2)
+                except (OSError, EOFError, ValueError):
+                    continue
+                if (
+                    ready.get("ready")
+                    and type(ready.get("pid")) is int
+                    and ready.get("role") == role
+                    and any(
+                        event["event"] == "ready" and event["pid"] == ready["pid"]
+                        for event in self.events(role)
+                    )
+                ):
+                    # Venv Windows co the dung launcher PID khac PID interpreter.
+                    self.startup["process_ids"][role] = ready["pid"]
+                    self.startup["ready"].append(role)
+                    pending.remove(role)
+            if pending:
+                time.sleep(0.02)
+        require(not pending, f"readiness timed out: {pending}")
+        require(
+            len(set(self.startup["process_ids"].values())) == 3,
+            "expected three processes",
+        )
 
     def client(self, emit=None):
         return Client(self.config, emit)
@@ -131,25 +134,7 @@ class Cluster:
 
     def close(self):
         for process in self.processes.values():
-            if process.poll() is None:
-                try:
-                    process.stdin.write(b"STOP\n")
-                    process.stdin.flush()
-                    process.wait(timeout=4)
-                except (OSError, subprocess.TimeoutExpired):
-                    if os.name == "nt":
-                        subprocess.run(
-                            ["taskkill", "/PID", str(process.pid), "/T", "/F"],
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL,
-                            creationflags=subprocess.CREATE_NO_WINDOW,
-                            timeout=5,
-                        )
-                    else:
-                        process.kill()
-                    process.wait(timeout=5)
-            if process.stdin:
-                process.stdin.close()
+            self._stop(process)
         for stream in self.streams:
             stream.close()
         ports_closed = True
@@ -164,6 +149,28 @@ class Cluster:
         require(
             self.cleanup_verified, "cleanup incomplete: process or TCP listener remains"
         )
+
+    @staticmethod
+    def _stop(process: subprocess.Popen) -> None:
+        if process.poll() is None:
+            try:
+                process.stdin.write(b"STOP\n")
+                process.stdin.flush()
+                process.wait(timeout=4)
+            except (OSError, subprocess.TimeoutExpired):
+                if os.name == "nt":
+                    subprocess.run(
+                        ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        creationflags=subprocess.CREATE_NO_WINDOW,
+                        timeout=5,
+                    )
+                else:
+                    process.kill()
+                process.wait(timeout=5)
+        if process.stdin:
+            process.stdin.close()
 
     def __exit__(self, *args):
         self.close()

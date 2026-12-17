@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from verify import ROOT, configure_utf8, source_hashes, test_count
+from common import ROOT, configure_utf8, source_hashes, test_count
 
 
 def main():
