@@ -10,10 +10,11 @@ from unittest.mock import patch
 
 from gossip_quorum_lab.cli import main
 from gossip_quorum_lab.config import Config
+from gossip_quorum_lab.demo import run_demo
 from gossip_quorum_lab.harness import PROJECT_ROOT
 from gossip_quorum_lab.model import NODES, REPLICAS
 from gossip_quorum_lab.protocol import request
-from gossip_quorum_lab.scenarios import run_demo, slide38
+from gossip_quorum_lab.scenarios import slide38
 
 
 class PresentationTests(unittest.TestCase):

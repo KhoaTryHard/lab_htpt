@@ -26,6 +26,7 @@ def main() -> None:
             "config.json",
             "pyproject.toml",
             ".gitignore",
+            ".gitattributes",
             "requirements-report.txt",
             "docs/design-report.md",
             "docs/sample-traces.md",

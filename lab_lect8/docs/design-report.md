@@ -180,17 +180,14 @@ python -m unittest discover -s tests -v
 ## Kết quả kiểm chứng
 
 Ngày 17/12/2026, Python 3.12.10: **40/40 tests PASS** trong
-74.578 giây, gồm 12 chính sách quorum và 321 tổ hợp đọc/ghi TCP.
-Demo mặc định đạt 3/3 phần với một cụm; bộ mở rộng đạt 8/8 ca. Ruff, format và
+303.75 giây, gồm 12 chính sách quorum và 321 tổ hợp đọc/ghi TCP.
+Demo mặc định đạt 3/3 phần trên một cụm; bộ mở rộng đạt 8/8 ca. Ruff, format và
 cú pháp đều PASS. Các ca lỗi/Ctrl+C kiểm tra cả cleanup và mã thoát.
-
-Bản sao source sạch trên Python 3.11.15 chạy demo độc lập đạt
-3/3 phần, output 36 dòng, cleanup đầy đủ; hash source trùng bản đã kiểm chứng.
-PYTHONPATH và site-packages bị vô hiệu hóa để xác nhận tính độc lập.
-Lượt chạy này mất 8.266 giây. Thời gian và peer có thể thay đổi.
 Chi tiết lệnh chạy, hash và kết quả nằm trong docs/verification.json.
 
-Xuất source bằng tools/prepare_submission.py; người nộp tự nén thư mục.
+Xuất source nộp bài bằng tools/prepare_submission.py. Demo được điều phối trong
+một module riêng, lưu summary tại một nơi; số phần lấy từ danh sách kịch bản.
+Source dùng LF theo .gitattributes để hash ổn định giữa các hệ điều hành.
 
 ## Giả định và giới hạn
 

@@ -1,15 +1,13 @@
 """Kịch bản nghiệm thu: mọi điều kiện được kiểm tra từ phản hồi TCP thật."""
 
-import json
 import time
-import uuid
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
-from pathlib import Path
 
-from .harness import PROJECT_ROOT, Cluster, require
+from .harness import Cluster, require
 from .model import REPLICAS
+
+Emitter = Callable[[str], None]
 
 
 def successful(result: dict) -> dict:
@@ -29,7 +27,7 @@ def silent(line: str) -> None:
     """Kịch bản kiểm thử mặc định không in; demo truyền callback in trực tiếp."""
 
 
-def slide38(cluster: Cluster, emit: Callable[[str], None] = silent) -> dict:
+def slide38(cluster: Cluster, emit: Emitter = silent) -> dict:
     result = write(cluster, "user1", "Bob", targets=["S1", "S2", "S3"])
     require(
         result["acknowledgements"] == 3 and result["record"]["version_number"] == 1,
@@ -188,7 +186,7 @@ def rowa(cluster: Cluster) -> dict:
     return {"write": result, "failed": failed, "read": read}
 
 
-def background(cluster: Cluster, emit: Callable[[str], None] = silent) -> dict:
+def background(cluster: Cluster, emit: Emitter = silent) -> dict:
     started = time.monotonic()
     result = write(cluster, "background", "automatic", targets=["S1", "S2", "S3"])
     emit(
@@ -343,92 +341,3 @@ TITLES = {
     "retry-order": "Retry va ghi dong thoi giu thu tu version",
     "uncertain-write": "Timeout ACK sau khi du lieu da duoc ghi",
 }
-
-
-def present(name: str, evidence: dict) -> None:
-    if name == "push-pull":
-        print(
-            f"[GOSSIP] pushed={len(evidence['pushed'])}, pulled={len(evidence['pulled'])}; batch=2"
-        )
-    elif name == "availability":
-        print(
-            f"[SYSTEM] 2 crashes: write ACK={evidence['two_failures']['write']['acknowledgements']}, read OK"
-        )
-        print(
-            f"[SYSTEM] 3 crashes: {evidence['three_failures']['write']['error']['code']}"
-        )
-    else:
-        print(
-            "[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu."
-        )
-
-
-def run_demo(
-    scenario: str = "lab", output: Path | None = None, quiet: bool = False
-) -> dict:
-    names = list(SCENARIOS) if scenario == "all" else [scenario]
-    directory = (
-        Path(output).resolve()
-        if output
-        else PROJECT_ROOT
-        / "runs"
-        / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8])
-    )
-    if directory.exists() and any(directory.iterdir()):
-        raise ValueError("output directory must be new or empty")
-    directory.mkdir(parents=True, exist_ok=True)
-    if scenario == "lab":
-        from .presentation import run_presentation
-
-        return run_presentation(directory, quiet)
-    results = []
-    for index, name in enumerate(names, 1):
-        if not quiet:
-            print(f"\n=== {index}. {TITLES[name]} ===", flush=True)
-        cluster = Cluster(directory / name, **OPTIONS.get(name, {}))
-        try:
-            with cluster:
-                if name == "slide38":
-                    evidence = slide38(
-                        cluster,
-                        silent if quiet else lambda line: print(line, flush=True),
-                    )
-                else:
-                    evidence = SCENARIOS[name](cluster)
-            result = {"scenario": name, "passed": True, "evidence": evidence}
-            if not quiet and name != "slide38":
-                present(name, evidence)
-        except (AssertionError, ValueError, OSError, RuntimeError) as exc:
-            result = {"scenario": name, "passed": False, "error": str(exc)}
-        result["cleanup_verified"] = cluster.cleanup_verified
-        result["passed"] = result["passed"] and cluster.cleanup_verified
-        results.append(result)
-        if not quiet:
-            print(
-                f"[{'PASS' if result['passed'] else 'FAIL'}] {name}; cleanup={cluster.cleanup_verified}",
-                flush=True,
-            )
-            if not result["passed"]:
-                print(
-                    f"[ERROR] {result.get('error', 'Cluster cleanup failed')}",
-                    flush=True,
-                )
-        if not result["passed"]:
-            break
-    summary = {
-        "passed": all(r["passed"] for r in results),
-        "scenarios": results,
-        "output": str(directory),
-        "cluster_count": len(results),
-        "cleanup_verified": all(r["cleanup_verified"] for r in results),
-    }
-    (directory / "summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
-    if not quiet:
-        print(
-            f"\nKet qua: {sum(r['passed'] for r in results)}/{len(results)} PASS",
-            flush=True,
-        )
-        print(f"[LOG] {directory / 'summary.json'}", flush=True)
-    return summary

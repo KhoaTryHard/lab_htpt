@@ -7,13 +7,15 @@ Push-Pull anti-entropy. DELETE tạo tombstone có version.
 Bài thực hành theo **Lect08, slide 36-38, trang PDF 41-43**. Runtime và bộ test
 chỉ dùng thư viện chuẩn. Python 3.12 là môi trường kiểm chứng chính.
 
-## Demo bằng một lệnh
+## 1. Chạy trình bày
 
 Mở terminal trong `lab_lect8/`:
 
 ```powershell
 python -m gossip_quorum_lab
 ```
+
+## 2. Ba phần cần giải thích
 
 Demo tự chọn cổng, mở **một cụm proxy và năm replica TCP** và chạy ba phần:
 
@@ -33,18 +35,18 @@ key phần 2 và v5/v6 cho PUT/DELETE nền.
 Cuối demo có DAT/CHUA DAT, xác nhận đóng cụm và đường dẫn summary.json.
 [Lời thuyết trình ngắn](docs/sample-traces.md) bám theo đúng ba phần.
 
-## Chuẩn bị thư mục nộp
+## 3. Thư mục nộp bài
 
 ```powershell
 python tools/prepare_submission.py
 ```
 
-Công cụ in đường dẫn thư mục **lab_lect8** sạch để anh tự nén. Mỗi lần xuất tạo
-thư mục mới, kèm SHA256SUMS.json; chỉ xuất source khớp bản đã kiểm chứng. Source,
-tests, cấu hình, README và báo cáo được giữ đầy đủ; cache, runs, tmp, PDF sách/slide
-và ZIP không được đưa vào. Mở terminal trong thư mục sạch và chạy lại lệnh demo.
+Công cụ in đường dẫn thư mục **lab_lect8** sẵn sàng để nộp. Mỗi lần xuất tạo
+thư mục mới, kèm SHA256SUMS.json; chỉ xuất source khớp bản đã kiểm chứng. Thư mục
+gồm source, tests, cấu hình, README và PDF; loại cache, runs, tmp và tài liệu
+nguồn dung lượng lớn. Mở terminal trong thư mục đó và chạy lại lệnh ở mục 1.
 
-## Kiểm thử và hồ sơ nộp
+## Kiểm thử và tài liệu
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -147,3 +149,6 @@ python tools/prepare_submission.py
 `verify.py` chạy tests, demo mặc định, đủ 8 demo, Ruff, kiểm tra format/cú pháp;
 lưu kết quả mới và hash source. PDF dùng Arial hoặc DejaVu Sans, nhận
 `--font-dir` nếu cần. Dependency PDF/lint tách khỏi runtime; chạy demo/tests không cần cài chúng.
+
+Source dùng LF theo .gitattributes để hash giữ nguyên sau khi checkout trên
+Windows hoặc Linux. Bản trên main gồm đầy đủ source và PDF; không cần giải nén.

@@ -1,15 +1,13 @@
 """Ba phần trình bày dùng chung một cụm; mỗi dòng xuất sau kiểm chứng TCP."""
 
-import json
-from collections.abc import Callable
 from pathlib import Path
 
 from .harness import Cluster, require
 from .model import NODES, REPLICAS
-from .scenarios import background, silent, slide38, sync, write
+from .scenarios import Emitter, background, slide38, sync, write
 
 
-def bidirectional(cluster: Cluster, emit: Callable[[str], None]) -> dict:
+def bidirectional(cluster: Cluster, emit: Emitter) -> dict:
     left = write(cluster, "left", "L", targets=["S1", "S2", "S3"])
     right = write(cluster, "right", "R", targets=["S3", "S4", "S5"])
     before = {
@@ -39,7 +37,7 @@ def bidirectional(cluster: Cluster, emit: Callable[[str], None]) -> dict:
     return {"before": before, "exchange": exchange, "after": after}
 
 
-def automatic(cluster: Cluster, emit: Callable[[str], None]) -> dict:
+def automatic(cluster: Cluster, emit: Emitter) -> dict:
     for node in REPLICAS:
         cluster.control(node, gossip=True)
     states = {n: cluster.call(n, "STATUS") for n in REPLICAS}
@@ -58,8 +56,7 @@ PARTS = (
 )
 
 
-def run_presentation(directory: Path, quiet: bool = False) -> dict:
-    emit = silent if quiet else lambda line: print(line, flush=True)
+def run_presentation(directory: Path, emit: Emitter) -> dict:
     emit("LAB 8 | Gossip & Quorum Simulator | Slide 36-38")
     emit("[SYSTEM] Dang khoi dong PROXY va 5 replica TCP...")
     cluster = Cluster(directory / "cluster")
@@ -107,16 +104,34 @@ def run_presentation(directory: Path, quiet: bool = False) -> dict:
         "startup": startup,
         "cleanup_verified": cluster.cleanup_verified,
     }
-    (directory / "summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
     emit(
-        f"\n[KET QUA] {'DAT' if passed else 'CHUA DAT'}: {sum(r['passed'] for r in results)}/3 phan."
+        f"\n[KET QUA] {'DAT' if passed else 'CHUA DAT'}: {sum(r['passed'] for r in results)}/{len(PARTS)} phan."
     )
     emit(
         "[SYSTEM] Da dong 6 tien trinh va giai phong cac cong TCP."
         if cluster.cleanup_verified
         else "[SYSTEM] Chua xac minh duoc viec dong cum."
     )
-    emit(f"[LOG] {directory / 'summary.json'}")
     return summary
+
+
+def console(line: str) -> None:
+    print(line, flush=True)
+
+
+def present_scenario(name: str, evidence: dict, emit: Emitter) -> None:
+    if name == "push-pull":
+        emit(
+            f"[GOSSIP] pushed={len(evidence['pushed'])}, pulled={len(evidence['pulled'])}; batch=2"
+        )
+    elif name == "availability":
+        emit(
+            f"[SYSTEM] 2 crashes: write ACK={evidence['two_failures']['write']['acknowledgements']}, read OK"
+        )
+        emit(
+            f"[SYSTEM] 3 crashes: {evidence['three_failures']['write']['error']['code']}"
+        )
+    else:
+        emit(
+            "[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu."
+        )

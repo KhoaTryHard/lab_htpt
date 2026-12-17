@@ -24,7 +24,12 @@ def source_hashes(root: Path = ROOT) -> dict[str, str]:
     ]
     files += [
         root / name
-        for name in ("config.json", "pyproject.toml", "requirements-report.txt")
+        for name in (
+            ".gitattributes",
+            "config.json",
+            "pyproject.toml",
+            "requirements-report.txt",
+        )
     ]
     return {
         p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -55,6 +60,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT))
+    from gossip_quorum_lab.presentation import PARTS
+    from gossip_quorum_lab.scenarios import SCENARIOS
+
     try:
         current = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
     except ZoneInfoNotFoundError:
@@ -96,6 +105,14 @@ def main() -> None:
         summary = json.loads(Path(paths[0].strip()).read_text(encoding="utf-8"))
         if not summary["passed"] or not summary["cleanup_verified"]:
             raise RuntimeError(f"demo or cleanup failed: {name}")
+        expected = (
+            [part[0] for part in PARTS] if name == "default_demo" else list(SCENARIOS)
+        )
+        actual = [item["scenario"] for item in summary["scenarios"]]
+        if actual != expected or not all(
+            item["passed"] for item in summary["scenarios"]
+        ):
+            raise RuntimeError(f"incomplete demo scenarios: {name}")
         if name == "default_demo" and summary["cluster_count"] != 1:
             raise RuntimeError("default demo must use exactly one cluster")
         results[name]["cluster_count"] = summary["cluster_count"]

@@ -1,9 +1,9 @@
 {
-  "verified_at": "2026-12-17T17:01:01.398615+07:00",
+  "verified_at": "2026-12-17T17:35:35.484329+07:00",
   "python": "3.12.10",
   "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
-  "branch": "version/20261217-165424-lab8-presentation-submit",
-  "base_commit": "c98430abb66a0930bd57403840ee70acb1324ac3",
+  "branch": "version/20261217-173300-lab8-clean-submit",
+  "base_commit": "f3b2ceb4cf9654b6cbe28b51476c108bcdbcc33e",
   "checks": {
     "unittest": {
       "passed": true,
@@ -20,8 +20,8 @@
         "-v"
       ],
       "returncode": 0,
-      "seconds": 74.578,
-      "output_sha256": "7bfb192c3b5e762aa3518bc60f6635bfc363be91f50bcc321de396a488fb0515",
+      "seconds": 303.75,
+      "output_sha256": "73d87b93b4e38c8118220dc8753d0a9639440799ee61c4a1162f5b5a5540c853",
       "total": 40,
       "passed_tests": 40
     },
@@ -36,8 +36,8 @@
         "gossip_quorum_lab"
       ],
       "returncode": 0,
-      "seconds": 6.312,
-      "output_sha256": "6cecf9aecdaa0d6b077954c329e259316e654e4df3481b07d06d5838dfb48f2a",
+      "seconds": 5.922,
+      "output_sha256": "81e4a2f020fb44841f181e870274b0e5f5cd8e1f453b1d91bd870f66801e53b1",
       "cluster_count": 1,
       "cleanup_verified": true,
       "scenarios": {
@@ -51,7 +51,7 @@
           "passed": true
         }
       },
-      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect8\\runs\\20261217-170216-252a4911\\summary.json"
+      "summary_file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\20261217-174039-55f61c1f\\summary.json"
     },
     "all_demo": {
       "passed": true,
@@ -67,8 +67,8 @@
         "all"
       ],
       "returncode": 0,
-      "seconds": 22.687,
-      "output_sha256": "be51c234baea15372f6ee213d38a7e7e1735b5a4373c71707cd956e9b46bd522",
+      "seconds": 66.016,
+      "output_sha256": "06f6fef841b5804051c4a6f954ad1a6ee2c0862005a843b3c48cbc1598756e4e",
       "cluster_count": 8,
       "cleanup_verified": true,
       "scenarios": {
@@ -97,7 +97,7 @@
           "passed": true
         }
       },
-      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect8\\runs\\20261217-170222-5003f286\\summary.json"
+      "summary_file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\20261217-174046-53558500\\summary.json"
     },
     "ruff": {
       "passed": true,
@@ -112,7 +112,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.109,
+      "seconds": 0.562,
       "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
     },
     "format": {
@@ -129,8 +129,8 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.094,
-      "output_sha256": "ba72d5ff990b6755459efa6266bf58b9f38733d193f2c3339b32245e476e5994"
+      "seconds": 1.391,
+      "output_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa"
     }
   },
   "syntax": {
@@ -143,53 +143,30 @@
   "source_hashes": {
     "gossip_quorum_lab/__init__.py": "65d08e6fa2aba966ad5ea7d63c48024e77f6ada3282607731c892b83f730f35f",
     "gossip_quorum_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "gossip_quorum_lab/cli.py": "c5302de26921d21a50d6a6a529b3382e524664b469553e0e4d81bbe34d2033d1",
+    "gossip_quorum_lab/cli.py": "d0fb8be7b7276886146977fa35cf2fbbb35165b91376a201d6474397a1f8d6ce",
     "gossip_quorum_lab/config.py": "711dc274c22541a787b9d46930d0146c49b6a64cd96560b3eab5ba2643255589",
+    "gossip_quorum_lab/demo.py": "0f2a9017a4fedb8877a8175647b985ed2ed05396e4cdfb2a0501ebb997285db4",
     "gossip_quorum_lab/harness.py": "bd1036a47e228265cde19084039c36d3a333c6e2552460c731c3dbcbfb3d4e93",
     "gossip_quorum_lab/model.py": "b9b3f2ad116bb921056e0a650d855aa14dd33c32aece9758aee5a804d0109d0c",
-    "gossip_quorum_lab/presentation.py": "0c5b46dc6bb48d488f6dce05959d12c8cdd615cf652674a3741274aeac4cabad",
+    "gossip_quorum_lab/presentation.py": "1f32a5f90c51951dfdfd1ad14a2eed38549fa22b9c6ef641dfece99d643a9891",
     "gossip_quorum_lab/protocol.py": "9b0262cd1ee9c5e27d2a51161a3fbae1367acc1ce1463e3908cbe780d5e19e01",
     "gossip_quorum_lab/proxy.py": "b43e1e6589e050a17bfb7e56fad142e6876d50d5c17b11f2b6a1af23cb05d601",
     "gossip_quorum_lab/replica.py": "f35db9baa88a1f59057fc18ca1b25ae7ef0a40b392c2d6199515f04daacb806c",
-    "gossip_quorum_lab/scenarios.py": "8c1a07ce5dfca9808e1a1d175f42b222d7628b6fae84d1373b3797af07026504",
+    "gossip_quorum_lab/scenarios.py": "1fbf33a2a3545619151a91ebe9d0522f71c77e7487d9a9c8edd0e12402ff83c9",
     "gossip_quorum_lab/service.py": "a1df901a2e0841b74ae9f4a8798a6e7b293127817f7114c6aecabdcda7830097",
     "gossip_quorum_lab/trace.py": "bf2fb272f497e42c738b142f470e516dc551e8ba1c6d426e2182b9c044a4b58b",
     "tests/__init__.py": "abe466e14a6280c297e7bd648bfb5c7e66f555011163f63236e50ee8aec201ba",
     "tests/test_integration.py": "b8965734d5ed7b7bdc4850e697382740374a1ff79a1e7a764a242f3d5e7d0cd9",
     "tests/test_model.py": "b5fd51e77b22509eb147459bdb70e798b5c24b79556065e05b741a19966ebd4e",
-    "tests/test_presentation.py": "e5352b1d65b80f1efb1d031af49efb3c2503e518a2a62b9b4935c3c45a980a3f",
+    "tests/test_presentation.py": "d6f5b19e0bb859882d1f61610c5f6c2cc5f66f5861028a9e96716dc8d05ec9ca",
     "tests/test_protocol.py": "f06916830f72338c14a69480cce7cda040a3fb0d821d4ea83345ff203b4dc5aa",
-    "tools/build_report.py": "a071cee7dc3a496df50b227bcfbba12ae6c4413db1e4a2bdb4e459232a1db5cd",
-    "tools/prepare_submission.py": "f48bed2a5c7648e012ff6bc8e44cb7873e13ff4892a13d774a75f802d2c3b10e",
-    "tools/verify.py": "7d5707f9472fbba2b2c281de7f83465df68ef4a1be38077cb295cdb69059d010",
+    "tools/build_report.py": "9ce9065ae89a6a76e8303570b7d0f7d558286fa9d9f63f57df5e2bb1bb3dd988",
+    "tools/prepare_submission.py": "49418005a56f3292759c778c252b0e90032ad24139eaba14fe202d4c61fbf824",
+    "tools/verify.py": "1daef0c65467daa6c970f58768d4647fb777c6b13fa1ede174974e3c2bf63adb",
+    ".gitattributes": "09987bb9cd422c7faa416ef78975db96e7b9d69a6833b8bf4081d28bc0667bb7",
     "config.json": "2e4bfcc78dcc1b91b179eab3e9254aedf394fa6ea4ff294c48540fe3aa9dc1ac",
     "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
     "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
   },
-  "log_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect8\\runs\\presentation-final-verification",
-  "standalone": {
-    "passed": true,
-    "python": "3.11.15",
-    "command": [
-      "C:\\Users\\LENOVO\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
-      "-E",
-      "-S",
-      "-B",
-      "-m",
-      "gossip_quorum_lab"
-    ],
-    "seconds": 8.266,
-    "source_hashes_match": true,
-    "pythonpath_removed": true,
-    "site_disabled": true,
-    "cluster_count": 1,
-    "scenarios": {
-      "slide38": true,
-      "push-pull": true,
-      "background": true
-    },
-    "cleanup_verified": true,
-    "stdout_lines": 36,
-    "output_sha256": "db66a1e795b68680d4aa01ab0ce47d86278dbe07748a1c69c81427cfe0c1f6b3"
-  }
+  "log_directory": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\final-verification"
 }

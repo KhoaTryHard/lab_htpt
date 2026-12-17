@@ -6,11 +6,12 @@ import sys
 from pathlib import Path
 
 from .config import Config
+from .demo import run_demo
 from .model import NODES, REPLICAS
 from .protocol import request
 from .proxy import Proxy
 from .replica import Replica
-from .scenarios import SCENARIOS, run_demo
+from .scenarios import SCENARIOS
 
 
 def parser() -> argparse.ArgumentParser:
