@@ -15,32 +15,34 @@ Mở terminal trong `lab_lect8/`:
 python -m gossip_quorum_lab
 ```
 
-Demo tự chọn cổng, mở cụm và trình bày ba phần:
+Demo tự chọn cổng, mở **một cụm proxy và năm replica TCP** và chạy ba phần:
 
-| Phần | Điều được kiểm chứng |
+| Phần | Điều cần trình bày |
 |---|---|
-| Trace slide 38 | Ghi Bob version 1 trên S1-S3; S4/S5 còn cũ; S3 đồng bộ S4; xóa bằng tombstone version 2; cả năm hội tụ |
-| Push-Pull hai chiều | S1 và S5 mỗi bên thiếu bảy key; một lượt trao đổi cả hai chiều, batch=2 |
-| Quorum khi node dừng | NR=NW=3: hai replica crash vẫn đọc/ghi được; ba crash trả QUORUM_UNAVAILABLE |
+| Quorum và trace slide 38 | NR=NW=3; Bob v1 trên S1-S3; đọc S1/S4/S5 chọn v1; S3 đồng bộ S4; xóa bằng tombstone v2, cả năm hội tụ |
+| Push-Pull hai chiều | S1 có left, S5 có right; một lượt vừa đẩy left vừa kéo right; cả hai node có đủ hai key |
+| Gossip nền mỗi 2 giây | Bật thread ở S1-S5, hiện peer ngẫu nhiên thực tế; PUT và DELETE tự hội tụ 5/5 |
 
-Mỗi phần có tiêu đề, kết quả thật và PASS/FAIL. Kết thúc tự thu hồi tiến trình,
-kiểm tra cổng đã đóng và in đường dẫn log. Trace có nhãn tương ứng slide; phần
-giải thích console dùng tiếng Việt không dấu để tương thích terminal Windows.
+Output khoảng 35 dòng, in từng kết quả ngay sau khi kiểm tra qua TCP, không cần
+nhập thêm. Giải thích dùng tiếng Việt không dấu; nhãn giữ để đối chiếu slide.
+Ver 0 = absent nghĩa là key chưa có. Gossip nền tạm tắt ở phần 1-2 để thấy bản cũ,
+phần 3 bật chu kỳ hai giây và không gọi đồng bộ thủ công. Thời gian và peer thay
+đổi giữa các lần chạy. Version tăng xuyên suốt cụm: v1/v2 cho Bob, v3/v4 cho hai
+key phần 2 và v5/v6 cho PUT/DELETE nền.
+
+Cuối demo có DAT/CHUA DAT, xác nhận đóng cụm và đường dẫn summary.json.
+[Lời thuyết trình ngắn](docs/sample-traces.md) bám theo đúng ba phần.
+
+## Chuẩn bị thư mục nộp
 
 ```powershell
-python -m gossip_quorum_lab demo --scenario slide38
-python -m gossip_quorum_lab demo --scenario all
-python -m gossip_quorum_lab demo --scenario background --quiet
+python tools/prepare_submission.py
 ```
 
-`all` chạy 8 ca: slide38, push-pull, tombstone, availability, rowa, background,
-retry-order, uncertain-write. `background` kiểm tra gossip ngẫu nhiên hai giây và
-tombstone hội tụ tự động. `--quiet` xuất JSON; `--output-dir` phải mới hoặc rỗng.
-Các ca chủ động quan sát dữ liệu cũ tắt gossip nền để kiểm soát từng bước.
-
-Mỗi lần chạy tạo thư mục mới trong `runs/`, gồm cấu hình, stdout từng tiến trình,
-`trace/<node>/trace.jsonl` và `summary.json`. Chỉ báo PASS sau khi kiểm chứng trạng
-thái TCP và cleanup; lỗi trả exit code khác 0. Ctrl+C kết thúc demo với mã 130.
+Công cụ in đường dẫn thư mục **lab_lect8** sạch để anh tự nén. Mỗi lần xuất tạo
+thư mục mới, kèm SHA256SUMS.json; chỉ xuất source khớp bản đã kiểm chứng. Source,
+tests, cấu hình, README và báo cáo được giữ đầy đủ; cache, runs, tmp, PDF sách/slide
+và ZIP không được đưa vào. Mở terminal trong thư mục sạch và chạy lại lệnh demo.
 
 ## Kiểm thử và hồ sơ nộp
 
@@ -52,12 +54,20 @@ Bộ test kiểm tra đủ 12 chính sách quorum hợp lệ, 321 tổ hợp t�
 Push-Pull nhiều batch, gossip nền, tombstone sau phân vùng, retry, đồng thời,
 timeout, frame lỗi và cleanup. **Ran 0 tests không được xem là đạt.**
 
-Hồ sơ bàn giao gồm source, tests, cấu hình, README, báo cáo Markdown/PDF,
-trace mẫu và bằng chứng kiểm chứng mới. Người nộp tự nén thư mục khi cần.
-Giữ `gossip_quorum_lab/`, `tests/`, `tools/`, `docs/`, `output/pdf/`, `config.json`,
-`pyproject.toml`, `requirements-report.txt` và README. Loại cache, `runs/`, `tmp/`,
-file tạm và PDF sách/slide khỏi bản nộp. Đặt toàn bộ thành phần trong một thư mục
-`lab_lect8/`; mở terminal tại đó và chạy lệnh demo ở trên.
+Các ca mở rộng chỉ cần khi giảng viên hỏi thêm:
+
+```powershell
+python -m gossip_quorum_lab demo --scenario slide38
+python -m gossip_quorum_lab demo --scenario all
+python -m gossip_quorum_lab demo --quiet
+```
+
+`all` giữ tám ca: slide38, push-pull nhiều batch, tombstone nối lại, availability,
+rowa, background, retry-order, uncertain-write. `--quiet` chỉ xuất một JSON.
+`--output-dir <dir>` cần thư mục mới/rỗng. Lỗi dừng demo, thu hồi cụm và trả mã
+khác 0; Ctrl+C trả 130. Mỗi lần chạy lưu bằng chứng mới trong runs; demo mặc định
+dùng cluster/trace/<node>/trace.jsonl. Các stdout.log có thể rỗng khi node hoạt
+động bình thường; sự kiện nghiệp vụ được ghi trong trace.jsonl.
 
 - [Báo cáo thiết kế](docs/design-report.md)
 - [Báo cáo PDF](output/pdf/lab8-design-report.pdf)
@@ -131,9 +141,9 @@ python -m pip install ruff
 python -m pip install -r requirements-report.txt
 python tools/verify.py
 python tools/build_report.py
+python tools/prepare_submission.py
 ```
 
 `verify.py` chạy tests, demo mặc định, đủ 8 demo, Ruff, kiểm tra format/cú pháp;
 lưu kết quả mới và hash source. PDF dùng Arial hoặc DejaVu Sans, nhận
-`--font-dir` nếu cần. Dependency
-PDF/lint tách khỏi runtime; chạy demo/tests không cần cài chúng.
+`--font-dir` nếu cần. Dependency PDF/lint tách khỏi runtime; chạy demo/tests không cần cài chúng.

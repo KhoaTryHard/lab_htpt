@@ -111,7 +111,8 @@ Pop-Location
 ```
 
 Python 3.11+, chỉ dùng thư viện chuẩn. Demo tự mở và đóng proxy cùng năm replica
-TCP; trình bày ghi Bob, Push-Pull, tombstone và quorum khi node crash. Xem
+TCP; trình bày quorum đọc/ghi, Bob, Push-Pull hai chiều và gossip nền lan truyền
+tombstone. Xem
 [hướng dẫn Lab 8](lab_lect8/README.md) để chạy đủ tám kịch bản, đọc báo cáo PDF
 và chuẩn bị thư mục source để tự nén khi nộp bài.
 

@@ -89,6 +89,22 @@ def main() -> None:
         results[name] = run(
             [*python, "-m", "gossip_quorum_lab", *extra], directory / f"{name}.log"
         )
+        text = (directory / f"{name}.log").read_text(encoding="utf-8", errors="replace")
+        paths = re.findall(r"^\[LOG\] (.+)$", text, flags=re.MULTILINE)
+        if len(paths) != 1:
+            raise RuntimeError(f"missing demo summary: {name}")
+        summary = json.loads(Path(paths[0].strip()).read_text(encoding="utf-8"))
+        if not summary["passed"] or not summary["cleanup_verified"]:
+            raise RuntimeError(f"demo or cleanup failed: {name}")
+        if name == "default_demo" and summary["cluster_count"] != 1:
+            raise RuntimeError("default demo must use exactly one cluster")
+        results[name]["cluster_count"] = summary["cluster_count"]
+        results[name]["cleanup_verified"] = summary["cleanup_verified"]
+        results[name]["scenarios"] = {
+            item["scenario"]: {"passed": item["passed"]}
+            for item in summary["scenarios"]
+        }
+        results[name]["summary_file"] = paths[0].strip()
     for name, arguments in (("ruff", ["check"]), ("format", ["format", "--check"])):
         results[name] = run(
             [

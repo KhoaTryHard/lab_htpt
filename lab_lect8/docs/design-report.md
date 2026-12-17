@@ -127,7 +127,8 @@ không hữu hạn. Response khớp request ID. Giới hạn byte và batch gi�
 kích thước hữu hạn. Kết nối được đóng bằng context manager.
 
 Harness chọn sáu cổng localhost, khởi động tiến trình ẩn trên Windows và kiểm tra
-PING/ready qua TCP. Khi kết thúc, lỗi hoặc Ctrl+C, yêu cầu STOP, chờ có giới hạn,
+PING/ready qua TCP. Mở đủ sáu process trước khi chờ readiness với deadline chung.
+Demo mặc định dùng cùng cụm cho ba phần. Khi kết thúc, lỗi hoặc Ctrl+C, yêu cầu STOP, chờ có giới hạn,
 kill nếu cần. Chỉ xác nhận cleanup khi mọi tiến trình kết thúc và sáu endpoint
 không còn TCP listener.
 
@@ -149,19 +150,26 @@ write_result, read_quorum, gossip_tick và gossip_complete.
 [CLIENT] Write user1=Bob, NW=3
 [S1/S2/S3] ACK version 1
 [SYSTEM] S4/S5 absent, interpreted as version 0
-[GOSSIP] S3 Push-Pull S4 -> S4 has Bob version 1
+[READ] NR=3: S1=v1, S4=v0, S5=v0 -> Bob (max version)
+[GOSSIP] S3 Push-Pull Anti-Entropy with S4...
+[S4] Memory State Updated -> Bob (Ver 1)
 [CLIENT] DELETE user1 -> tombstone version 2
 [SYSTEM] S1..S5 have tombstone version 2
 ```
 
-Trace trình bày được dựng từ kết quả RPC đã xác minh. Tắt gossip nền trong bước
-quan sát stale để kết quả không phụ thuộc thời điểm ngẫu nhiên. Kịch bản riêng
-background bật đúng chu kỳ hai giây và kiểm tra hội tụ tự động của cả PUT/DELETE.
+Demo mặc định tự chạy ba phần trên một cụm. Phần 1 đối chiếu trace slide 38,
+đồng thời đọc từ S1/S4/S5 để thấy việc chọn version cao nhất. Phần 2 dùng một key
+left ở S1 và một key right ở S5, minh họa hai chiều Push-Pull trong cùng lượt.
+Phần 3 bật thread nền tại cả năm replica, hiện peer thực tế và thời gian PUT/DELETE
+hội tụ 5/5. Không gọi đồng bộ thủ công ở phần 3.
 
-Kết quả mới của source bàn giao nằm trong docs/verification.json: phiên bản
-Python, thời điểm, lệnh chạy, số tests, thời gian, hash output và hash source.
-Công cụ verify từ chối bộ test rỗng và kiểm tra source không đổi trong lúc chạy.
-Hash source cho phép đối chiếu mã bàn giao với bản đã kiểm chứng.
+Gossip nền tạm tắt ở phần 1-2 để quan sát trạng thái cũ. Mỗi dòng kết quả chỉ xuất
+sau khi bước tương ứng đã được xác minh qua TCP, trong lúc cụm còn chạy. ACK
+được sắp theo tên node khi hiển thị; trace giữ thứ tự thực tế. Kết thúc kiểm tra
+cleanup một lần. Lỗi dừng demo ngay; output thường khoảng 35 dòng.
+
+Tám kịch bản mở rộng giữ các ca crash, ROWA, timeout, retry và nhiều batch để
+kiểm thử. Người trình bày chỉ cần lệnh mặc định; các ca bổ sung dùng khi được hỏi.
 
 ```powershell
 python -m gossip_quorum_lab
@@ -169,25 +177,20 @@ python -m gossip_quorum_lab demo --scenario all
 python -m unittest discover -s tests -v
 ```
 
-Bản sao source độc lập được kiểm tra hash, chạy lại tests và demo với
-PYTHONPATH bị loại bỏ, site-packages bị vô hiệu hóa. Người nộp tự nén thư mục
-source và tài liệu khi cần.
+## Kết quả kiểm chứng
 
-## Kết quả kiểm chứng mới
+Ngày 17/12/2026, Python 3.12.10: **40/40 tests PASS** trong
+74.578 giây, gồm 12 chính sách quorum và 321 tổ hợp đọc/ghi TCP.
+Demo mặc định đạt 3/3 phần với một cụm; bộ mở rộng đạt 8/8 ca. Ruff, format và
+cú pháp đều PASS. Các ca lỗi/Ctrl+C kiểm tra cả cleanup và mã thoát.
 
-Ngày 17/12/2026, Python 3.12.10: **36/36 tests PASS** trong 300.235 giây.
-Mỗi ca nghiệm thu xác minh các tiến trình kết thúc và các cổng TCP đã đóng.
+Bản sao source sạch trên Python 3.11.15 chạy demo độc lập đạt
+3/3 phần, output 36 dòng, cleanup đầy đủ; hash source trùng bản đã kiểm chứng.
+PYTHONPATH và site-packages bị vô hiệu hóa để xác nhận tính độc lập.
+Lượt chạy này mất 8.266 giây. Thời gian và peer có thể thay đổi.
+Chi tiết lệnh chạy, hash và kết quả nằm trong docs/verification.json.
 
-Python 3.11.15 cũng kiểm chứng gossip hội tụ sau khi proxy crash.
-
-| Kiểm tra | Kết quả |
-|---|---|
-| Bộ tests source | 36/36 PASS |
-| Bản sao độc lập | 36/36 tests và demo mặc định PASS |
-| Demo trình bày | 3/3 PASS |
-| Demo mở rộng | 8/8 PASS, cleanup đầy đủ |
-| Lint, format, cú pháp | PASS |
-| Python 3.11, gossip không có proxy | PASS |
+Xuất source bằng tools/prepare_submission.py; người nộp tự nén thư mục.
 
 ## Giả định và giới hạn
 

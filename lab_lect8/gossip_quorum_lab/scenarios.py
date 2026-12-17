@@ -1,7 +1,9 @@
 """Kịch bản nghiệm thu: mọi điều kiện được kiểm tra từ phản hồi TCP thật."""
 
 import json
+import time
 import uuid
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -23,7 +25,11 @@ def sync(cluster: Cluster, source: str, peer: str) -> dict:
     return successful(cluster.call(source, "GOSSIP", peer=peer))
 
 
-def slide38(cluster: Cluster) -> dict:
+def silent(line: str) -> None:
+    """Kịch bản kiểm thử mặc định không in; demo truyền callback in trực tiếp."""
+
+
+def slide38(cluster: Cluster, emit: Callable[[str], None] = silent) -> dict:
     result = write(cluster, "user1", "Bob", targets=["S1", "S2", "S3"])
     require(
         result["acknowledgements"] == 3 and result["record"]["version_number"] == 1,
@@ -33,8 +39,40 @@ def slide38(cluster: Cluster) -> dict:
         all("user1" not in cluster.store(n) for n in ("S4", "S5")),
         "S4/S5 must still be stale",
     )
+    emit(
+        f"[CLIENT] Write key='user1' val='{result['record']['value']}' (NW={result['nw']})"
+    )
+    emit(
+        " | ".join(
+            f"[{n}] Write ACK Ver {result['record']['version_number']}"
+            for n in sorted(result["replicas"])
+        )
+    )
+    emit("[SYSTEM] Write Committed. S4 and S5 are stale (Ver 0 = absent).")
+    read = successful(
+        cluster.call("PROXY", "GET", key="user1", targets=["S1", "S4", "S5"])
+    )
+    require(
+        set(read["observed"]) == {"S1", "S4", "S5"}, "three distinct read responses"
+    )
+    require(
+        read["record"] == result["record"] and read["value"] == "Bob",
+        "read highest version",
+    )
+    versions = ", ".join(
+        f"{n}=v{r['version_number'] if r else 0}"
+        for n, r in sorted(read["observed"].items())
+    )
+    emit(
+        f"[READ] NR={read['nr']}: {versions} -> Bob (Ver {read['record']['version_number']}, max version)"
+    )
     exchange = sync(cluster, "S3", "S4")
-    require(cluster.store("S4")["user1"] == result["record"], "S4 must receive Bob v1")
+    after_sync = cluster.store("S4")["user1"]
+    require(after_sync == result["record"], "S4 must receive Bob v1")
+    emit(f"[GOSSIP] S3 Push-Pull Anti-Entropy with {exchange['peer']}...")
+    emit(
+        f"[S4] Memory State Updated -> key='user1' val='{after_sync['value']}' (Ver {after_sync['version_number']})"
+    )
     deleted = successful(
         cluster.call("PROXY", "DELETE", key="user1", targets=["S1", "S2", "S3"])
     )
@@ -42,17 +80,32 @@ def slide38(cluster: Cluster) -> dict:
         deleted["record"] == {"value": None, "version_number": 2, "is_tombstone": True},
         "delete v2",
     )
+    emit(
+        f"[CLIENT] Delete key='user1' -> Written as Tombstone (Ver {deleted['record']['version_number']})"
+    )
     for node in ("S4", "S5"):
         sync(cluster, "S3", node)
     require(
         all(cluster.store(n)["user1"] == deleted["record"] for n in REPLICAS),
         "all tombstones",
     )
+    read_deleted = successful(cluster.call("PROXY", "GET", key="user1"))
+    require(
+        not read_deleted["found"] and read_deleted["record"] == deleted["record"],
+        "read tombstone",
+    )
+    emit("[SYSTEM] S1..S5 converged via Tombstone gossip (5/5).")
+    emit(
+        f"[READ] user1 -> da xoa; is_tombstone=true, Ver {read_deleted['record']['version_number']}"
+    )
     return {
         "write": result,
         "stale_before_sync": ["S4", "S5"],
         "sync": exchange,
+        "read": read,
+        "s4_after_sync": after_sync,
         "delete": deleted,
+        "read_after_delete": read_deleted,
         "converged": list(REPLICAS),
     }
 
@@ -135,8 +188,12 @@ def rowa(cluster: Cluster) -> dict:
     return {"write": result, "failed": failed, "read": read}
 
 
-def background(cluster: Cluster) -> dict:
+def background(cluster: Cluster, emit: Callable[[str], None] = silent) -> dict:
+    started = time.monotonic()
     result = write(cluster, "background", "automatic", targets=["S1", "S2", "S3"])
+    emit(
+        f"[CLIENT] Write background='automatic' (Ver {result['record']['version_number']})"
+    )
     cluster.wait(
         lambda: all(
             cluster.store(n).get("background") == result["record"] for n in REPLICAS
@@ -144,8 +201,14 @@ def background(cluster: Cluster) -> dict:
         "automatic gossip convergence",
         timeout=20,
     )
+    put_seconds = round(time.monotonic() - started, 3)
+    emit(f"[SYSTEM] Gossip nen: PUT hoi tu 5/5 replica sau {put_seconds:.2f}s.")
+    started = time.monotonic()
     deleted = successful(
         cluster.call("PROXY", "DELETE", key="background", targets=["S1", "S2", "S3"])
+    )
+    emit(
+        f"[CLIENT] Delete background -> Tombstone (Ver {deleted['record']['version_number']})"
     )
     cluster.wait(
         lambda: all(
@@ -153,6 +216,15 @@ def background(cluster: Cluster) -> dict:
         ),
         "automatic tombstone convergence",
         timeout=20,
+    )
+    delete_seconds = round(time.monotonic() - started, 3)
+    cluster.wait(
+        lambda: all(
+            any(e["event"] == "gossip_tick" for e in cluster.events(n))
+            for n in REPLICAS
+        ),
+        "background tick on all replicas",
+        timeout=5,
     )
     ticks = {
         n: [e for e in cluster.events(n) if e["event"] == "gossip_tick"]
@@ -167,10 +239,22 @@ def background(cluster: Cluster) -> dict:
         ),
         "2-second random peer ticks",
     )
+    samples = {n: events[0]["peer"] for n, events in ticks.items()}
+    emit(
+        "[GOSSIP] Peer ngau nhien thuc te: "
+        + ", ".join(f"{n}->{p}" for n, p in samples.items())
+    )
+    emit(
+        f"[SYSTEM] Gossip nen: TOMBSTONE hoi tu 5/5 replica sau {delete_seconds:.2f}s."
+    )
     return {
         "write": result,
         "delete": deleted,
         "ticks": {n: len(events) for n, events in ticks.items()},
+        "peer_samples": samples,
+        "interval_seconds": cluster.config.gossip_interval,
+        "put_seconds": put_seconds,
+        "delete_seconds": delete_seconds,
     }
 
 
@@ -262,28 +346,7 @@ TITLES = {
 
 
 def present(name: str, evidence: dict) -> None:
-    if name == "slide38":
-        result = evidence["write"]
-        print(
-            f"[CLIENT] Write key='user1' val='{result['record']['value']}' (NW={result['nw']})"
-        )
-        print(
-            " | ".join(
-                f"[{n}] Write ACK Ver {result['record']['version_number']}"
-                for n in result["replicas"]
-            )
-        )
-        print(
-            f"[SYSTEM] Write Committed. {', '.join(evidence['stale_before_sync'])} are stale (Ver 0)."
-        )
-        print(
-            f"[GOSSIP] S3 initiates Push-Pull with {evidence['sync']['peer']}; pushed={evidence['sync']['pushed']}"
-        )
-        print(
-            f"[CLIENT] Delete key='user1' -> Tombstone (Ver {evidence['delete']['record']['version_number']})"
-        )
-        print(f"[SYSTEM] Tombstone converged: {', '.join(evidence['converged'])}")
-    elif name == "push-pull":
+    if name == "push-pull":
         print(
             f"[GOSSIP] pushed={len(evidence['pushed'])}, pulled={len(evidence['pulled'])}; batch=2"
         )
@@ -303,13 +366,7 @@ def present(name: str, evidence: dict) -> None:
 def run_demo(
     scenario: str = "lab", output: Path | None = None, quiet: bool = False
 ) -> dict:
-    names = (
-        list(SCENARIOS)
-        if scenario == "all"
-        else ["slide38", "push-pull", "availability"]
-        if scenario == "lab"
-        else [scenario]
-    )
+    names = list(SCENARIOS) if scenario == "all" else [scenario]
     directory = (
         Path(output).resolve()
         if output
@@ -320,6 +377,10 @@ def run_demo(
     if directory.exists() and any(directory.iterdir()):
         raise ValueError("output directory must be new or empty")
     directory.mkdir(parents=True, exist_ok=True)
+    if scenario == "lab":
+        from .presentation import run_presentation
+
+        return run_presentation(directory, quiet)
     results = []
     for index, name in enumerate(names, 1):
         if not quiet:
@@ -327,9 +388,15 @@ def run_demo(
         cluster = Cluster(directory / name, **OPTIONS.get(name, {}))
         try:
             with cluster:
-                evidence = SCENARIOS[name](cluster)
+                if name == "slide38":
+                    evidence = slide38(
+                        cluster,
+                        silent if quiet else lambda line: print(line, flush=True),
+                    )
+                else:
+                    evidence = SCENARIOS[name](cluster)
             result = {"scenario": name, "passed": True, "evidence": evidence}
-            if not quiet:
+            if not quiet and name != "slide38":
                 present(name, evidence)
         except (AssertionError, ValueError, OSError, RuntimeError) as exc:
             result = {"scenario": name, "passed": False, "error": str(exc)}
@@ -341,16 +408,27 @@ def run_demo(
                 f"[{'PASS' if result['passed'] else 'FAIL'}] {name}; cleanup={cluster.cleanup_verified}",
                 flush=True,
             )
+            if not result["passed"]:
+                print(
+                    f"[ERROR] {result.get('error', 'Cluster cleanup failed')}",
+                    flush=True,
+                )
+        if not result["passed"]:
+            break
     summary = {
         "passed": all(r["passed"] for r in results),
         "scenarios": results,
         "output": str(directory),
+        "cluster_count": len(results),
+        "cleanup_verified": all(r["cleanup_verified"] for r in results),
     }
     (directory / "summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     if not quiet:
         print(
-            f"\nKet qua: {sum(r['passed'] for r in results)}/{len(results)} PASS | Log: {directory}"
+            f"\nKet qua: {sum(r['passed'] for r in results)}/{len(results)} PASS",
+            flush=True,
         )
+        print(f"[LOG] {directory / 'summary.json'}", flush=True)
     return summary

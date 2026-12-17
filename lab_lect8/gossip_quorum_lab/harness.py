@@ -47,6 +47,7 @@ class Cluster:
         self.config = Config.load(self.path)
         self.processes: dict[str, subprocess.Popen] = {}
         self.streams = {}
+        self.ready_nodes: list[str] = []
         self.cleanup_verified = False
 
     def __enter__(self) -> "Cluster":
@@ -89,12 +90,29 @@ class Cluster:
             )
             self.processes[node] = process
 
-            def ready() -> bool:
-                if process.poll() is not None:
+        # Mở đủ sáu process trước khi chờ; một node chậm không trì hoãn việc mở peer.
+        pending = set(NODES)
+        deadline = time.monotonic() + 20
+        while pending and time.monotonic() < deadline:
+            for node in NODES:
+                if node not in pending:
+                    continue
+                if self.processes[node].poll() is not None:
                     raise RuntimeError(f"{node} exited: {self.diagnostics()}")
-                return self.call(node, "PING").get("ready", False)
-
-            self.wait(ready, f"{node} ready")
+                try:
+                    response = request(
+                        self.config.addresses[node], {"op": "PING"}, timeout=0.2
+                    )
+                except (OSError, ValueError):
+                    continue
+                if response.get("ready") and response.get("node") == node:
+                    pending.remove(node)
+                    self.ready_nodes.append(node)
+            if pending:
+                time.sleep(0.025)
+        require(
+            not pending, f"Nodes not ready: {sorted(pending)}; {self.diagnostics()}"
+        )
 
     def call(self, node: str, op: str, **fields) -> dict:
         return request(

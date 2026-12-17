@@ -1,66 +1,68 @@
-# Trình bày Lab 8 và đối chiếu slide 38
+# Trình bày Lab 8 theo slide 36-38
 
 ## Mở đầu
 
-Chạy `python -m gossip_quorum_lab`. Chương trình mở proxy và năm replica TCP
-riêng biệt, tự chọn cổng. Store tại mỗi replica độc lập. Quorum mặc định NR=NW=3:
-3+3>5 và 2*3>5, nên tập đọc giao tập ghi và hai tập ghi luôn giao nhau.
+Chạy `python -m gossip_quorum_lab`. Nói: "Em xây dựng năm replica S1-S5 và một
+proxy, mỗi node chạy một tiến trình TCP riêng. Quorum mặc định NR=NW=3, thỏa
+3+3>5 và 2*3>5. Mỗi replica giữ store riêng gồm value, version và cờ tombstone."
 
-## Phần 1: Bob, replica cũ và tombstone
-
-Trace mẫu dưới đây mô tả các giá trị được assert trong kịch bản `slide38`;
-thứ tự ACK có thể khác do các socket xử lý đồng thời.
+## Phần 1: Quorum và trace slide 38
 
 ```text
 [CLIENT] Write key='user1' val='Bob' (NW=3)
 [S1] Write ACK Ver 1 | [S2] Write ACK Ver 1 | [S3] Write ACK Ver 1
-[SYSTEM] Write Committed. S4, S5 are stale (Ver 0).
-[GOSSIP] S3 initiates Push-Pull with S4; pushed=['user1']
-[CLIENT] Delete key='user1' -> Tombstone (Ver 2)
-[SYSTEM] Tombstone converged: S1, S2, S3, S4, S5
-[PASS] slide38; cleanup=True
+[SYSTEM] Write Committed. S4 and S5 are stale (Ver 0 = absent).
+[READ] NR=3: S1=v1, S4=v0, S5=v0 -> Bob (Ver 1, max version)
+[GOSSIP] S3 Push-Pull Anti-Entropy with S4...
+[S4] Memory State Updated -> key='user1' val='Bob' (Ver 1)
+[CLIENT] Delete key='user1' -> Written as Tombstone (Ver 2)
+[SYSTEM] S1..S5 converged via Tombstone gossip (5/5).
+[READ] user1 -> da xoa; is_tombstone=true, Ver 2
 ```
 
-Ver 0 ở trace nghĩa là key chưa có, không phải một Record được lưu với version 0.
-Gossip nền được tắt ở ca này để quan sát chắc chắn S4/S5 còn cũ. Demo chỉ báo
-PASS sau khi đọc STATUS thấy cả năm node giữ tombstone version 2.
+Nói: "Ghi đủ ba ACK mới thành công. S4 và S5 chưa có dữ liệu. Đọc S1/S4/S5
+chọn Bob vì version 1 cao nhất. Sau đồng bộ, S4 nhận Bob. Xóa tạo tombstone
+version 2 và lan tới cả năm node; đọc thấy tombstone nên trả đã xóa."
 
-## Phần 2: Hai chiều trong cùng lượt
+Version 0 là ký hiệu key vắng mặt, không phải Record được lưu. Gossip nền tạm
+tắt ở hai phần đầu để thấy rõ trước/sau. ACK được sắp theo tên node khi hiển thị;
+trace JSONL giữ thứ tự thực tế.
 
-S1 ban đầu có bảy key left; S5 có bảy key right. Một lượt S1 -> S5 vừa FETCH các
-key right, vừa MERGE các key left. Batch=2 buộc trao đổi nhiều batch. Kết quả
-pushed=7, pulled=7 và hai store bằng nhau chứng minh đây là Push-Pull hai chiều.
+## Phần 2: Push-Pull hai chiều
 
-## Phần 3: Quorum và crash
+```text
+[BEFORE] S1: left=L, thieu right | S5: right=R, thieu left
+[GOSSIP] S1->S5 push=['left'] | S1<-S5 pull=['right']
+[AFTER] S1 va S5 cung co left=L, right=R sau mot luot Push-Pull.
+```
 
-Dừng S4/S5: ba node còn lại vẫn đủ NR=NW=3. Dừng thêm S3: hai node không đủ
-quorum, chương trình phải từ chối đọc và ghi. Việc ghi không được APPLY khi chưa
-đủ phiếu PREPARE. Cleanup vẫn phải hoàn tất với node đã crash.
+Nói: "S1 vừa đẩy key left cho S5 vừa kéo key right về. Hai chiều diễn ra trong
+cùng một lượt; kết quả cả hai cùng có hai key."
 
-## Các câu hỏi thường gặp
+## Phần 3: Gossip nền
 
-**Gossip có tự chạy không?** Có. Ca `background` bật thread mặc định hai giây,
-kiểm tra tick của từng replica và cả ghi/xóa hội tụ mà không gọi GOSSIP thủ công.
+Nói: "Bật thread nền tại cả năm replica. Mỗi hai giây node chọn peer ngẫu nhiên.
+Không gọi đồng bộ thủ công ở phần này; chương trình chờ trạng thái thật của cả
+năm node. Cả PUT và tombstone DELETE đều tự hội tụ."
 
-**Tại sao không xóa hẳn key?** Peer giữ bản cũ sẽ đưa key trở lại. Tombstone có
-version cao hơn giữ thông tin xóa và thắng bản cũ khi hợp nhất.
+Output hiện peer thực tế và thời gian đo được, thay đổi giữa các lần chạy.
+Version v5/v6 tiếp nối v1-v4 trong cùng cụm. Chu kỳ chờ hai giây cộng thời gian
+giao tiếp không có nghĩa mọi lần hội tụ đều đúng hai giây.
 
-**Tại sao chỉ dùng một proxy?** Proxy xếp thứ tự thao tác và cấp version cho
-simulator. Hỗ trợ nhiều coordinator độc lập cần giao thức khóa/đồng thuận bổ sung.
+Kết thúc: "Ba phần đã đạt, sáu tiến trình đã đóng và các cổng được giải phóng.
+README và PDF đối chiếu rubric: 35% quorum, 30% gossip, 25% tombstone, 10% tài liệu."
 
-**Tại sao không đổi NR/NW tùy ý từng request?** Một tập đọc mới có thể không
-giao tập ghi của chính sách trước. Bản này cố định chính sách mỗi phiên và yêu
-cầu request xác nhận cùng ngưỡng; tạo cụm mới khi đổi chính sách.
+## Khi giảng viên hỏi thêm
 
-**WRITE_UNCERTAIN có nghĩa là chưa ghi?** Không. Ca `uncertain-write` trì hoãn
-ACK sau merge; ba replica đã ghi nhưng proxy chỉ nhận hai ACK trước timeout.
-Retry cùng ID, payload và targets giữ version, không ghi lần hai.
+| Câu hỏi | Trả lời ngắn |
+|---|---|
+| Vì sao tombstone? | Xóa vật lý dễ bị peer giữ bản cũ đưa dữ liệu trở lại; version xóa cao hơn ngăn việc hồi sinh |
+| Vì sao một proxy? | Một coordinator xếp thứ tự và cấp version; simulator chưa có failover |
+| Đổi NR/NW thế nào? | Sửa config và mở cụm mới; client xác nhận ngưỡng hiện hành để giữ giao nhau với các lần ghi trước |
+| Timeout có nghĩa chưa ghi? | Không; WRITE_UNCERTAIN có thể đã áp dụng, retry cùng request ID và payload |
+| Có thử node crash không? | Ca availability: hai crash vẫn đủ quorum 3/3, ba crash thì bị từ chối |
+| Có lưu đĩa không? | Store trong RAM theo bài; bắt đầu phiên mới bằng cả cụm |
 
-**Có bảo đảm dữ liệu sau khi tắt máy không?** Store ở RAM theo yêu cầu bài.
-Bắt đầu phiên mới bằng toàn bộ cụm; ACK chỉ xác nhận đã cập nhật bộ nhớ.
-
-## Bằng chứng
-
-`summary.json` trong thư mục run lưu phản hồi từng bước và cleanup. Trace từng
-node ở `trace/<node>/trace.jsonl`. `docs/verification.json` lưu kiểm chứng source
-cuối. Báo cáo PDF trình bày kiến trúc và bảng đối chiếu rubric của giảng viên.
+`demo --scenario all` chạy thêm crash, ROWA, retry, timeout và nhiều batch.
+Chỉ mở khi cần minh họa bổ sung. summary.json và cluster/trace/<node>/trace.jsonl
+giữ bằng chứng; stdout chẩn đoán có thể rỗng khi hoạt động bình thường.
