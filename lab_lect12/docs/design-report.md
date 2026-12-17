@@ -18,7 +18,7 @@ thành công chỉ được công bố sau khi đối chiếu kết quả RPC v�
 | File Handle, RPC, VFS | 30% | Lookup path ra handle ổn định; GETATTR/READ/WRITE qua socket thật; ba client dùng cùng handle |
 | Close-to-Open và TTL | 30% | WRITE cục bộ, CLOSE flush; OPEN luôn GETATTR; READ sau TTL so mtime, hủy cache nếu đổi |
 | Chunk slicing và recovery | 25% | Chia theo byte; hai replica ở hai thư mục; lỗi node 2 tự sao sang node 3 và kiểm tra SHA-256 |
-| Code, tài liệu, thiết kế | 15% | Package có trách nhiệm rõ ràng; 31 tests; README, báo cáo và bằng chứng thực thi |
+| Code, tài liệu, thiết kế | 15% | Package có trách nhiệm rõ ràng; 35 tests; README, báo cáo và bằng chứng thực thi |
 
 ## 2. Kiến trúc tiến trình
 
@@ -34,6 +34,13 @@ triển khai cụm Hadoop hoặc DataNode thành các dịch vụ mạng riêng.
 Trình điều phối chờ từng tiến trình báo ready, sau đó mới chạy demo. Khi hoàn
 thành, lỗi hoặc Ctrl+C, nó đóng client, shutdown server, chờ tiến trình thoát và
 kiểm tra địa chỉ TCP không còn lắng nghe. Worker Windows chạy ẩn cửa sổ.
+
+Source tách bộ điều phối Client.execute khỏi thao tác cache, tách hai vòng lặp
+CLI và hai phần kịch bản cache/replication. Các script dùng chung bộ chạy tests,
+demo kiểm chứng và danh sách bằng chứng được phép xuất. Công cụ xuất kiểm tra
+đủ đầu vào trước khi thay bằng chứng cũ, loại chunk mẫu, địa chỉ TCP và snapshot
+cuối trùng nội dung. Ruff chuẩn hóa source/tests/tools; GitHub Actions chạy lint,
+format check và unittest trên Windows/Linux với Python 3.12.
 
 ---
 
@@ -128,7 +135,9 @@ báo lỗi. Console mẫu và snapshot trước/sau lỗi nằm trong docs/evide
 
 ## 7. Kiểm thử và tái lập
 
-Bộ unittest gồm 31 ca: 8 lưu trữ, 7 cache client, 4 giao thức, 8 tích hợp và 4 bộ nộp.
+Bộ unittest gồm 35 ca: 8 lưu trữ, 7 cache client, 4 giao thức, 8 tích hợp,
+6 bộ nộp và 2 CLI. CLI có kiểm tra terminal tương tác đọc tiếng Việt, giữ dirty
+buffer khi chưa đóng và worker tiếp tục sau request lỗi.
 Unit test TTL dùng đồng hồ điều khiển được để kiểm tra đúng ranh giới; demo
 và các test trình bày chờ TTL thật. Server, client unit cache vẫn liên lạc qua TCP.
 
@@ -139,9 +148,10 @@ và các test trình bày chờ TTL thật. Server, client unit cache vẫn liê
 | RPC | Frame chia nhỏ; length/JSON/UTF-8 lỗi; Base64 lỗi; timeout và request_id không khớp |
 | Tích hợp | Bốn PID, ba cache riêng; ghi đồng thời; trace đúng thứ tự; mất server; lỗi/Ctrl+C cleanup; CLI all |
 | Bộ nộp | Chọn đủ file, bỏ chứng nhận cũ; bỏ qua runs/cache; phát hiện source đổi hoặc thêm; recovery đủ từng chunk |
+| CLI | Client tương tác ghi/đóng/đọc UTF-8; worker phản hồi lỗi và tiếp tục đến EXIT |
 
 Kiểm chứng source bằng python tools/verify.py. Công cụ chạy tests, demo TCP mới,
-lưu output và trace/chunk thật, đồng thời tính hash từng file source. Không coi
+lưu output, trace JSONL và snapshot thực tế, đồng thời tính hash từng file source. Không coi
 Ran 0 tests hoặc kết quả trước khi sửa source là đạt.
 
 Tạo lại báo cáo bằng python tools/build_report.py; xuất bộ nộp bằng

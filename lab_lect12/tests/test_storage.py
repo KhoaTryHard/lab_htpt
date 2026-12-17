@@ -24,8 +24,15 @@ class StorageTests(unittest.TestCase):
         self.assertNotEqual(first["handle"], second["handle"])
 
     def test_chunk_boundaries_and_binary_round_trip(self):
-        for i, data in enumerate((b"", b"12345678", b"123456789", bytes(range(256)),
-                                  "Tiếng Việt - dữ liệu phân tán".encode())):
+        for i, data in enumerate(
+            (
+                b"",
+                b"12345678",
+                b"123456789",
+                bytes(range(256)),
+                "Tiếng Việt - dữ liệu phân tán".encode(),
+            )
+        ):
             with self.subTest(length=len(data)):
                 attrs = self.fs.create(f"/file{i}", data)
                 self.assertEqual(self.fs.read(attrs["handle"]), (data, attrs))
@@ -33,9 +40,13 @@ class StorageTests(unittest.TestCase):
                 self.assertEqual(len(item["chunks"]), (len(data) + 7) // 8)
                 for chunk in item["chunks"]:
                     self.assertEqual(chunk["nodes"], ["DataNode_1", "DataNode_2"])
-                    self.assertEqual(self.fs.chunk_path("DataNode_1", chunk["id"]).read_bytes(),
-                                     self.fs.chunk_path("DataNode_2", chunk["id"]).read_bytes())
-                    self.assertFalse(self.fs.chunk_path("DataNode_3", chunk["id"]).exists())
+                    self.assertEqual(
+                        self.fs.chunk_path("DataNode_1", chunk["id"]).read_bytes(),
+                        self.fs.chunk_path("DataNode_2", chunk["id"]).read_bytes(),
+                    )
+                    self.assertFalse(
+                        self.fs.chunk_path("DataNode_3", chunk["id"]).exists()
+                    )
 
     def test_recovery_copies_all_chunks_to_third_directory(self):
         data = bytes(range(45))
@@ -48,9 +59,15 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(self.fs.attrs(attrs["handle"])["mtime"], attrs["mtime"])
         for chunk in status["files"][0]["chunks"]:
             original = self.fs.chunk_path("DataNode_1", chunk["id"]).read_bytes()
-            self.assertEqual(self.fs.chunk_path("DataNode_3", chunk["id"]).read_bytes(), original)
-        self.assertTrue(all(c["healthy_nodes"] == ["DataNode_1", "DataNode_3"]
-                            for c in self.fs.status()["files"][0]["chunks"]))
+            self.assertEqual(
+                self.fs.chunk_path("DataNode_3", chunk["id"]).read_bytes(), original
+            )
+        self.assertTrue(
+            all(
+                c["healthy_nodes"] == ["DataNode_1", "DataNode_3"]
+                for c in self.fs.status()["files"][0]["chunks"]
+            )
+        )
 
     def test_failed_node_files_cannot_be_used_as_source(self):
         attrs = self.fs.create("/file", b"keep available")
@@ -69,7 +86,9 @@ class StorageTests(unittest.TestCase):
         chunk = self.fs.files[attrs["handle"]]["chunks"][0]
         self.fs.chunk_path("DataNode_1", chunk["id"]).write_bytes(b"BADBYTES")
         self.assertEqual(self.fs.read(attrs["handle"])[0], b"abcdefghijk")
-        self.assertEqual(self.fs.status()["files"][0]["chunks"][0]["healthy_nodes"], ["DataNode_2"])
+        self.assertEqual(
+            self.fs.status()["files"][0]["chunks"][0]["healthy_nodes"], ["DataNode_2"]
+        )
         result = self.fs.fail_node("DataNode_2")
         self.assertIn(chunk["id"], result["under_replicated"])
         self.assertNotIn(chunk["id"], [r["chunk_id"] for r in result["repairs"]])

@@ -9,7 +9,9 @@ from support import ROOT, file_hash, require_verified, submission_files, write_j
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "output/submission/lab_lect12")
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "output/submission/lab_lect12"
+    )
     args = parser.parse_args()
     require_verified()
     files = submission_files()
@@ -17,7 +19,9 @@ def main():
         raise RuntimeError("Missing deliverable; verify source and build report first")
     output = args.output_dir.resolve()
     if output.exists():
-        raise ValueError("Use a new output directory; existing submissions are preserved")
+        raise ValueError(
+            "Use a new output directory; existing submissions are preserved"
+        )
     protected = [ROOT / folder for folder in ("dfs_lab", "tests", "tools", "docs")]
     if any(output.is_relative_to(path.resolve()) for path in protected):
         raise ValueError("Output must be outside source/document directories")

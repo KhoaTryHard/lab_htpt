@@ -25,16 +25,26 @@ from support import ROOT, require_verified
 
 
 def fonts(directory):
-    folders = [directory] if directory else [Path("C:/Windows/Fonts"),
-                                            Path("/usr/share/fonts/truetype/dejavu")]
+    folders = (
+        [directory]
+        if directory
+        else [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu")]
+    )
     for folder in folders:
-        for regular, bold in (("arial.ttf", "arialbd.ttf"),
-                              ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf")):
+        for regular, bold in (
+            ("arial.ttf", "arialbd.ttf"),
+            ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
+        ):
             if (folder / regular).is_file() and (folder / bold).is_file():
                 pdfmetrics.registerFont(TTFont("Lab12", str(folder / regular)))
                 pdfmetrics.registerFont(TTFont("Lab12Bold", str(folder / bold)))
-                pdfmetrics.registerFontFamily("Lab12", normal="Lab12", bold="Lab12Bold",
-                                              italic="Lab12", boldItalic="Lab12Bold")
+                pdfmetrics.registerFontFamily(
+                    "Lab12",
+                    normal="Lab12",
+                    bold="Lab12Bold",
+                    italic="Lab12",
+                    boldItalic="Lab12Bold",
+                )
                 return
     raise RuntimeError("Arial/DejaVu Sans not found; supply --font-dir")
 
@@ -60,11 +70,23 @@ def build(output, font_dir=None):
         styles[name].spaceBefore = 10
         styles[name].spaceAfter = 8
         styles[name].keepWithNext = True
-    styles.add(ParagraphStyle("Cell12", parent=styles["Normal"], fontSize=8.6,
-                              leading=12, spaceAfter=0))
-    styles.add(ParagraphStyle("Trace12", parent=styles["Normal"], fontSize=8.0,
-                              leading=11.5, backColor=colors.HexColor("#eef3f7"),
-                              borderPadding=5, spaceAfter=8, splitLongWords=True))
+    styles.add(
+        ParagraphStyle(
+            "Cell12", parent=styles["Normal"], fontSize=8.6, leading=12, spaceAfter=0
+        )
+    )
+    styles.add(
+        ParagraphStyle(
+            "Trace12",
+            parent=styles["Normal"],
+            fontSize=8.0,
+            leading=11.5,
+            backColor=colors.HexColor("#eef3f7"),
+            borderPadding=5,
+            spaceAfter=8,
+            splitLongWords=True,
+        )
+    )
     story = []
     lines = (ROOT / "docs/design-report.md").read_text(encoding="utf-8").splitlines()
     i = 0
@@ -78,23 +100,35 @@ def build(output, font_dir=None):
         elif line.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
-                cells = [cell.strip() for cell in lines[i].strip().strip("|").split("|")]
+                cells = [
+                    cell.strip() for cell in lines[i].strip().strip("|").split("|")
+                ]
                 if not all(re.fullmatch(r"[:\- ]+", cell) for cell in cells):
-                    rows.append([Paragraph(inline(cell), styles["Cell12"]) for cell in cells])
+                    rows.append(
+                        [Paragraph(inline(cell), styles["Cell12"]) for cell in cells]
+                    )
                 i += 1
             fractions = [0.25, 0.10, 0.65] if len(rows[0]) == 3 else [0.24, 0.76]
             # Bảng rubric có cột điểm hẹp; bảng RPC cần cột đầu vào rộng hơn.
             if len(rows[0]) == 3 and "RPC" in rows[0][0].text:
                 fractions = [0.20, 0.29, 0.51]
-            table = Table(rows, colWidths=[170 * mm * f for f in fractions],
-                          repeatRows=1, hAlign="LEFT")
-            table.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dfeaf1")),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#b8cbd7")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ]))
+            table = Table(
+                rows,
+                colWidths=[170 * mm * f for f in fractions],
+                repeatRows=1,
+                hAlign="LEFT",
+            )
+            table.setStyle(
+                TableStyle(
+                    [
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dfeaf1")),
+                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                        ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#b8cbd7")),
+                        ("TOPPADDING", (0, 0), (-1, -1), 6),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                    ]
+                )
+            )
             story.extend([table, Spacer(1, 4 * mm)])
             continue
         elif line.startswith("#"):
@@ -102,12 +136,23 @@ def build(output, font_dir=None):
             name = "Title" if level == 1 else "Heading1" if level == 2 else "Heading2"
             story.append(Paragraph(inline(line[level:].strip()), styles[name]))
             if level == 1:
-                story.extend([HRFlowable(width="100%", thickness=1.2,
-                                         color=colors.HexColor("#168b91")), Spacer(1, 4 * mm)])
+                story.extend(
+                    [
+                        HRFlowable(
+                            width="100%",
+                            thickness=1.2,
+                            color=colors.HexColor("#168b91"),
+                        ),
+                        Spacer(1, 4 * mm),
+                    ]
+                )
         else:
             paragraph = [line]
-            while (i + 1 < len(lines) and lines[i + 1].strip()
-                   and not lines[i + 1].startswith(("#", "|", "- ", "---"))):
+            while (
+                i + 1 < len(lines)
+                and lines[i + 1].strip()
+                and not lines[i + 1].startswith(("#", "|", "- ", "---"))
+            ):
                 i += 1
                 paragraph.append(lines[i].strip())
             text = " ".join(paragraph)
@@ -117,27 +162,49 @@ def build(output, font_dir=None):
         i += 1
     story.append(PageBreak())
     story.append(Paragraph("Phụ lục - Bằng chứng thực thi", styles["Heading1"]))
-    story.append(Paragraph(inline(f"Python {evidence['python']}; {evidence['test_count']} tests đạt. "
-                                  f"Kiểm chứng UTC: {evidence['verified_at_utc']}. "
-                                  "Demo TCP và cleanup đều đạt; source được gắn SHA-256."), styles["Normal"]))
+    story.append(
+        Paragraph(
+            inline(
+                f"Python {evidence['python']}; {evidence['test_count']} tests đạt. "
+                f"Kiểm chứng UTC: {evidence['verified_at_utc']}. "
+                "Demo TCP và cleanup đều đạt; source được gắn SHA-256."
+            ),
+            styles["Normal"],
+        )
+    )
     sample = (ROOT / "docs/evidence/demo/console.txt").read_text(encoding="utf-8")
     for line in sample.splitlines():
         if line.startswith("[EVIDENCE]"):
             line = "[EVIDENCE] docs/evidence/demo/summary.json (bản sao bằng chứng kèm bộ nộp)"
         story.append(Paragraph(escape(line), styles["Trace12"]))
-    summary = json.loads((ROOT / "docs/evidence/demo/summary.json").read_text(encoding="utf-8"))
-    story.append(Paragraph("SHA-256 file đã đọc lại: " + summary["scenarios"][0]["file_sha256"],
-                           styles["Normal"]))
+    summary = json.loads(
+        (ROOT / "docs/evidence/demo/summary.json").read_text(encoding="utf-8")
+    )
+    story.append(
+        Paragraph(
+            "SHA-256 file đã đọc lại: " + summary["scenarios"][0]["file_sha256"],
+            styles["Normal"],
+        )
+    )
     output.parent.mkdir(parents=True, exist_ok=True)
-    document = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=20 * mm,
-                                 rightMargin=20 * mm, topMargin=16 * mm, bottomMargin=19 * mm,
-                                 title="Lab 12 - Distributed File System Simulator", author="Lab HTPT")
+    document = SimpleDocTemplate(
+        str(output),
+        pagesize=A4,
+        leftMargin=20 * mm,
+        rightMargin=20 * mm,
+        topMargin=16 * mm,
+        bottomMargin=19 * mm,
+        title="Lab 12 - Distributed File System Simulator",
+        author="Lab HTPT",
+    )
 
     def footer(canvas, doc):
         canvas.saveState()
         canvas.setFont("Lab12", 8)
         canvas.setFillColor(colors.HexColor("#526875"))
-        canvas.drawString(20 * mm, 11 * mm, "INT1405 | Lab 12 - Distributed File Systems")
+        canvas.drawString(
+            20 * mm, 11 * mm, "INT1405 | Lab 12 - Distributed File Systems"
+        )
         canvas.drawRightString(190 * mm, 11 * mm, str(doc.page))
         canvas.restoreState()
 
@@ -147,7 +214,9 @@ def build(output, font_dir=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "output/pdf/lab12-design-report.pdf")
+    parser.add_argument(
+        "--output", type=Path, default=ROOT / "output/pdf/lab12-design-report.pdf"
+    )
     parser.add_argument("--font-dir", type=Path)
     options = parser.parse_args()
     build(options.output, options.font_dir)

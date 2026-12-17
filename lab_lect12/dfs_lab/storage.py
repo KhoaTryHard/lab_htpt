@@ -12,10 +12,14 @@ from .protocol import MAX_FILE, LabError
 
 NODES = ("DataNode_1", "DataNode_2", "DataNode_3")
 FILE_PATH = "/docs/file.txt"
-INITIAL_DATA = ("Lab 12 - Distributed File Systems. Initial version. "
-                "Du lieu ban dau, cache va chunk replication.\n" * 3).encode()
-UPDATED_DATA = ("Lab 12 - Distributed File Systems. Updated by CLIENT_2. "
-                "Dữ liệu mới được flush khi CLOSE; kiểm chứng hai bản sao.\n" * 3).encode()
+INITIAL_DATA = (
+    "Lab 12 - Distributed File Systems. Initial version. "
+    "Du lieu ban dau, cache va chunk replication.\n" * 3
+).encode()
+UPDATED_DATA = (
+    "Lab 12 - Distributed File Systems. Updated by CLIENT_2. "
+    "Dữ liệu mới được flush khi CLOSE; kiểm chứng hai bản sao.\n" * 3
+).encode()
 
 
 def digest(data: bytes) -> str:
@@ -38,9 +42,16 @@ class FileSystem:
 
     @staticmethod
     def normalize(path):
-        if (not isinstance(path, str) or not path.startswith("/") or "\\" in path
-                or "\x00" in path or ".." in PurePosixPath(path).parts):
-            raise LabError("BAD_PATH", "Use an absolute VFS path without '..' or backslashes")
+        if (
+            not isinstance(path, str)
+            or not path.startswith("/")
+            or "\\" in path
+            or "\x00" in path
+            or ".." in PurePosixPath(path).parts
+        ):
+            raise LabError(
+                "BAD_PATH", "Use an absolute VFS path without '..' or backslashes"
+            )
         return str(PurePosixPath(path))
 
     def chunk_path(self, node, chunk_id):
@@ -71,8 +82,13 @@ class FileSystem:
             handle = "0x" + secrets.token_hex(8).upper()
             while handle in self.files:
                 handle = "0x" + secrets.token_hex(8).upper()
-            self.files[handle] = {"handle": handle, "path": path, "mtime": 0,
-                                  "size": 0, "chunks": []}
+            self.files[handle] = {
+                "handle": handle,
+                "path": path,
+                "mtime": 0,
+                "size": 0,
+                "chunks": [],
+            }
             try:
                 self.write(handle, data)
             except BaseException:
@@ -88,26 +104,39 @@ class FileSystem:
             item = self._file(handle)
             targets = [n for n in NODES if self.active[n]][:2]
             if len(targets) < 2:
-                raise LabError("INSUFFICIENT_REPLICAS", "WRITE requires two active DataNodes")
+                raise LabError(
+                    "INSUFFICIENT_REPLICAS", "WRITE requires two active DataNodes"
+                )
             new_chunks, staged = [], []
             try:
                 for offset in range(0, len(data), self.chunk_size):
-                    block = data[offset:offset + self.chunk_size]
+                    block = data[offset : offset + self.chunk_size]
                     chunk_id = self.next_chunk
                     self.next_chunk += 1
                     for node in targets:
                         destination = self.chunk_path(node, chunk_id)
                         staged.append(destination)
                         self._store(destination, block)
-                    new_chunks.append({"id": chunk_id, "size": len(block),
-                                       "sha256": digest(block), "nodes": targets.copy()})
+                    new_chunks.append(
+                        {
+                            "id": chunk_id,
+                            "size": len(block),
+                            "sha256": digest(block),
+                            "nodes": targets.copy(),
+                        }
+                    )
             except OSError as exc:
                 for destination in staged:
                     destination.unlink(missing_ok=True)
-                raise LabError("STORAGE_ERROR", "Chunk write failed; old file is preserved") from exc
+                raise LabError(
+                    "STORAGE_ERROR", "Chunk write failed; old file is preserved"
+                ) from exc
             old_chunks = item["chunks"]
-            item.update(chunks=new_chunks, size=len(data),
-                        mtime=max(time.time_ns(), item["mtime"] + 1))
+            item.update(
+                chunks=new_chunks,
+                size=len(data),
+                mtime=max(time.time_ns(), item["mtime"] + 1),
+            )
             # Metadata chỉ công bố sau khi tất cả chunk mới có đủ hai bản.
             for chunk in old_chunks:
                 for node in chunk["nodes"]:
@@ -137,17 +166,29 @@ class FileSystem:
             data = self.chunk_path(node, chunk["id"]).read_bytes()
         except OSError:
             return None
-        return data if len(data) == chunk["size"] and digest(data) == chunk["sha256"] else None
+        return (
+            data
+            if len(data) == chunk["size"] and digest(data) == chunk["sha256"]
+            else None
+        )
 
     def read(self, handle):
         with self.lock:
             item = self._file(handle)
             blocks = []
             for chunk in item["chunks"]:
-                block = next((data for n in chunk["nodes"]
-                              if (data := self._valid(chunk, n)) is not None), None)
+                block = next(
+                    (
+                        data
+                        for n in chunk["nodes"]
+                        if (data := self._valid(chunk, n)) is not None
+                    ),
+                    None,
+                )
                 if block is None:
-                    raise LabError("DATA_UNAVAILABLE", f"No valid replica for Chunk {chunk['id']}")
+                    raise LabError(
+                        "DATA_UNAVAILABLE", f"No valid replica for Chunk {chunk['id']}"
+                    )
                 blocks.append(block)
             return b"".join(blocks), self.attrs(handle)
 
@@ -159,26 +200,39 @@ class FileSystem:
             repairs = []
             for item in self.files.values():
                 for chunk in item["chunks"]:
-                    healthy = [n for n in chunk["nodes"] if self._valid(chunk, n) is not None]
+                    healthy = [
+                        n for n in chunk["nodes"] if self._valid(chunk, n) is not None
+                    ]
                     if len(healthy) == 1:
                         source = healthy[0]
                         for target in NODES:
                             if self.active[target] and target not in healthy:
                                 try:
-                                    self._store(self.chunk_path(target, chunk["id"]),
-                                                self._valid(chunk, source))
+                                    self._store(
+                                        self.chunk_path(target, chunk["id"]),
+                                        self._valid(chunk, source),
+                                    )
                                 except OSError:
                                     continue
                                 if self._valid(chunk, target) is not None:
                                     healthy.append(target)
-                                    repairs.append({"chunk_id": chunk["id"], "source": source,
-                                                    "target": target, "restored": True})
+                                    repairs.append(
+                                        {
+                                            "chunk_id": chunk["id"],
+                                            "source": source,
+                                            "target": target,
+                                            "restored": True,
+                                        }
+                                    )
                                     break
                     # Loại node lỗi khỏi vị trí hợp lệ; không lấy file ở node đã fail.
                     chunk["nodes"] = healthy
             status = self.status()
-            return {"failed_node": node, "repairs": repairs,
-                    "under_replicated": status["under_replicated"]}
+            return {
+                "failed_node": node,
+                "repairs": repairs,
+                "under_replicated": status["under_replicated"],
+            }
 
     def status(self):
         with self.lock:
@@ -186,9 +240,14 @@ class FileSystem:
             under = []
             for item in items:
                 for chunk in item["chunks"]:
-                    chunk["healthy_nodes"] = [n for n in chunk["nodes"]
-                                               if self._valid(chunk, n) is not None]
+                    chunk["healthy_nodes"] = [
+                        n for n in chunk["nodes"] if self._valid(chunk, n) is not None
+                    ]
                     if len(chunk["healthy_nodes"]) < 2:
                         under.append(chunk["id"])
-            return {"nodes": self.active.copy(), "chunk_size": self.chunk_size,
-                    "files": items, "under_replicated": under}
+            return {
+                "nodes": self.active.copy(),
+                "chunk_size": self.chunk_size,
+                "files": items,
+                "under_replicated": under,
+            }

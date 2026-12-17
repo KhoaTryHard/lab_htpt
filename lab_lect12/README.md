@@ -61,6 +61,14 @@ py -3.12 tools/prepare_submission.py
 py -3.12 tools/verify_submission.py
 ```
 
+Kiểm tra định dạng trước khi commit (dependency phát triển được ghim phiên bản):
+
+```powershell
+py -3.12 -m pip install -r requirements-dev.txt
+py -3.12 -m ruff check dfs_lab tests tools
+py -3.12 -m ruff format --check dfs_lab tests tools
+```
+
 `verify.py` chạy tests và demo mới. ReportLab chỉ dùng tạo lại PDF; PDF đã có
 sẵn. Builder dùng Arial/DejaVu Sans, hỗ trợ `--font-dir <dir>`.
 Xuất bộ nộp yêu cầu source khớp hash đã kiểm chứng. Thư mục xuất cần chưa tồn
@@ -74,6 +82,12 @@ bàn giao. Chứng nhận bộ nộp được tạo mới sau kiểm thử độ
 - [Báo cáo thiết kế](docs/design-report.md)
 - [Kiểm chứng source](docs/verification.json)
 - [Kiểm chứng bộ nộp độc lập](docs/submission-verification.json)
+- [Tổng hợp kiểm chứng bản nộp](VERIFY.md)
+
+GitHub Actions kiểm tra Ruff và toàn bộ unittest trên Python 3.12, Windows và
+Linux cho các thay đổi Lab 12. Bằng chứng lưu trong Git chỉ có console, summary,
+hai snapshot trước/sau lỗi và bốn trace JSONL; chunk, địa chỉ TCP và log tạm
+chỉ nằm trong lần chạy thực tế.
 
 ## 4. Lệnh bổ sung khi giảng viên hỏi
 

@@ -31,7 +31,9 @@ class DFSServer(socketserver.ThreadingTCPServer):
             data, attrs = self.storage.read(request["handle"])
             return {"data_b64": encode_data(data), "attrs": attrs}
         if op == "WRITE":
-            attrs = self.storage.write(request["handle"], decode_data(request["data_b64"]))
+            attrs = self.storage.write(
+                request["handle"], decode_data(request["data_b64"])
+            )
             self.trace.record("write_committed", **attrs)
             return attrs
         if op == "STATUS":
@@ -39,7 +41,9 @@ class DFSServer(socketserver.ThreadingTCPServer):
         if op == "FAIL_DATANODE":
             result = self.storage.fail_node(request["node"])
             for repair in result["repairs"]:
-                self.trace.record("replica_restored", failed_node=request["node"], **repair)
+                self.trace.record(
+                    "replica_restored", failed_node=request["node"], **repair
+                )
             if result["under_replicated"]:
                 self.trace.record("under_replicated", chunks=result["under_replicated"])
             return result
@@ -56,20 +60,31 @@ class Handler(socketserver.BaseRequestHandler):
         try:
             request = receive_frame(self.request)
             request_id, op = request.get("request_id"), request.get("op")
-            if (not isinstance(request_id, str) or not request_id
-                    or len(request_id) > 128 or not isinstance(op, str)):
+            if (
+                not isinstance(request_id, str)
+                or not request_id
+                or len(request_id) > 128
+                or not isinstance(op, str)
+            ):
                 raise LabError("BAD_REQUEST", "request_id and op must be strings")
             self.server.trace.record("rpc_receive", request_id=request_id, op=op)
             result = self.server.dispatch(op, request)
             response = {"request_id": request_id, "ok": True, "result": result}
         except (KeyError, TypeError) as exc:
-            response = self.error(request_id, "BAD_REQUEST", f"Invalid or missing field: {exc}")
+            response = self.error(
+                request_id, "BAD_REQUEST", f"Invalid or missing field: {exc}"
+            )
         except LabError as exc:
             response = self.error(request_id, exc.code, str(exc))
         except OSError as exc:
             response = self.error(request_id, "IO_ERROR", str(exc))
-        self.server.trace.record("rpc_send", request_id=request_id, op=op,
-                                 ok=response["ok"], error=response.get("error"))
+        self.server.trace.record(
+            "rpc_send",
+            request_id=request_id,
+            op=op,
+            ok=response["ok"],
+            error=response.get("error"),
+        )
         try:
             send_frame(self.request, response)
         except (OSError, LabError):
@@ -77,28 +92,43 @@ class Handler(socketserver.BaseRequestHandler):
 
     @staticmethod
     def error(request_id, code, message):
-        return {"request_id": request_id, "ok": False,
-                "error": {"code": code, "message": message}}
+        return {
+            "request_id": request_id,
+            "ok": False,
+            "error": {"code": code, "message": message},
+        }
 
 
 def serve(host, port, directory, chunk_size=64, verbose=False, worker=False):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     if any((directory / "storage").glob("DataNode_*/*")):
-        raise LabError("OUTPUT_NOT_EMPTY", "Use a fresh storage directory for a new server")
+        raise LabError(
+            "OUTPUT_NOT_EMPTY", "Use a fresh storage directory for a new server"
+        )
     trace = Trace(directory / "trace", "SERVER", verbose=verbose)
     storage = FileSystem(directory / "storage", chunk_size=chunk_size)
     storage.create(FILE_PATH, INITIAL_DATA)
     with DFSServer((host, port), storage, trace) as server:
         actual_host, actual_port = server.server_address
-        ready = {"ready": True, "role": "SERVER", "pid": os.getpid(),
-                 "host": actual_host, "port": actual_port}
+        ready = {
+            "ready": True,
+            "role": "SERVER",
+            "pid": os.getpid(),
+            "host": actual_host,
+            "port": actual_port,
+        }
         trace.record("ready", address=[actual_host, actual_port])
-        (directory / "address.json").write_text(json.dumps(ready, indent=2), encoding="utf-8")
+        (directory / "address.json").write_text(
+            json.dumps(ready, indent=2), encoding="utf-8"
+        )
         if worker:
             print(json.dumps(ready), flush=True)
         else:
-            print(f"[SERVER] PID={os.getpid()} TCP {actual_host}:{actual_port}", flush=True)
+            print(
+                f"[SERVER] PID={os.getpid()} TCP {actual_host}:{actual_port}",
+                flush=True,
+            )
             print(f"[SERVER] Storage: {storage.root.resolve()}", flush=True)
         try:
             server.serve_forever(poll_interval=0.05)
@@ -106,5 +136,7 @@ def serve(host, port, directory, chunk_size=64, verbose=False, worker=False):
             pass
         finally:
             (directory / "final-status.json").write_text(
-                json.dumps(storage.status(), ensure_ascii=False, indent=2), encoding="utf-8")
+                json.dumps(storage.status(), ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
             trace.record("stopped")

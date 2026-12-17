@@ -17,11 +17,19 @@ class Trace:
         self.lock = threading.Lock()
 
     def record(self, event: str, **fields):
-        row = {"time_ns": time.time_ns(), "pid": os.getpid(), "role": self.role,
-               "event": event, **fields}
+        row = {
+            "time_ns": time.time_ns(),
+            "pid": os.getpid(),
+            "role": self.role,
+            "event": event,
+            **fields,
+        }
         with self.lock:
             with self.path.open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
             if self.verbose:
-                print(f"[{self.role}] {event} " + json.dumps(fields, ensure_ascii=False),
-                      file=sys.stderr, flush=True)
+                print(
+                    f"[{self.role}] {event} " + json.dumps(fields, ensure_ascii=False),
+                    file=sys.stderr,
+                    flush=True,
+                )

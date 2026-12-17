@@ -34,9 +34,14 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(thread.is_alive())
 
     def test_invalid_lengths_json_and_truncated_connection(self):
-        frames = [struct.pack("!I", 0), struct.pack("!I", MAX_FRAME + 1),
-                  struct.pack("!I", 2) + b"[]", struct.pack("!I", 1) + b"{",
-                  struct.pack("!I", 3) + b"ab", struct.pack("!I", 1) + b"\xff"]
+        frames = [
+            struct.pack("!I", 0),
+            struct.pack("!I", MAX_FRAME + 1),
+            struct.pack("!I", 2) + b"[]",
+            struct.pack("!I", 1) + b"{",
+            struct.pack("!I", 3) + b"ab",
+            struct.pack("!I", 1) + b"\xff",
+        ]
         for frame in frames:
             with self.subTest(frame=frame[:12]):
                 left, right = socket.socketpair()
@@ -69,7 +74,9 @@ class ProtocolTests(unittest.TestCase):
                         receive_frame(sock)
                         received.set()
                         if mismatch:
-                            send_frame(sock, {"request_id": "wrong", "ok": True, "result": {}})
+                            send_frame(
+                                sock, {"request_id": "wrong", "ok": True, "result": {}}
+                            )
                         else:
                             release.wait(timeout=2)
 
@@ -78,7 +85,10 @@ class ProtocolTests(unittest.TestCase):
                 try:
                     with self.assertRaises(LabError) as ctx:
                         rpc(listener.getsockname(), "READ", timeout=0.2)
-                    self.assertEqual(ctx.exception.code, "BAD_RESPONSE" if mismatch else "RPC_TIMEOUT")
+                    self.assertEqual(
+                        ctx.exception.code,
+                        "BAD_RESPONSE" if mismatch else "RPC_TIMEOUT",
+                    )
                     self.assertTrue(received.is_set())
                 finally:
                     release.set()

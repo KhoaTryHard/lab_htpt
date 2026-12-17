@@ -33,9 +33,14 @@ class Cluster:
             self.streams.append(stream)
         process = subprocess.Popen(
             [sys.executable, "-E", "-S", "-B", "-u", "-m", "dfs_lab", *arguments],
-            cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=stream, text=True, encoding="utf-8",
-            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+            cwd=ROOT,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=stream,
+            text=True,
+            encoding="utf-8",
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+        )
         self.processes[role] = process
         output = queue.Queue()
         self.queues[role] = output
@@ -60,26 +65,49 @@ class Cluster:
             raise LabError("PROCESS_TIMEOUT", f"No response from {role}") from exc
         if line is None:
             log = self.directory / f"{role}.stderr.log"
-            detail = log.read_text(encoding="utf-8", errors="replace")[-2000:] if log.exists() else ""
+            detail = (
+                log.read_text(encoding="utf-8", errors="replace")[-2000:]
+                if log.exists()
+                else ""
+            )
             raise LabError("PROCESS_EXITED", f"{role} exited. {detail}")
         try:
             return json.loads(line)
         except ValueError as exc:
-            raise LabError("BAD_WORKER_OUTPUT", f"Invalid response from {role}: {line}") from exc
+            raise LabError(
+                "BAD_WORKER_OUTPUT", f"Invalid response from {role}: {line}"
+            ) from exc
 
     def __enter__(self):
         self.directory.mkdir(parents=True, exist_ok=True)
         try:
-            arguments = ["server", "--port", "0", "--storage-dir", str(self.directory),
-                         "--chunk-size", str(self.chunk_size), "--worker"]
+            arguments = [
+                "server",
+                "--port",
+                "0",
+                "--storage-dir",
+                str(self.directory),
+                "--chunk-size",
+                str(self.chunk_size),
+                "--worker",
+            ]
             if self.verbose:
                 arguments.append("--verbose")
             ready = self._spawn("SERVER", arguments)
             self.address = (ready["host"], ready["port"])
             for role in CLIENTS:
-                arguments = ["client", "--id", role, "--port", str(ready["port"]),
-                             "--ttl", str(self.ttl), "--trace-dir", str(self.directory / "trace"),
-                             "--worker"]
+                arguments = [
+                    "client",
+                    "--id",
+                    role,
+                    "--port",
+                    str(ready["port"]),
+                    "--ttl",
+                    str(self.ttl),
+                    "--trace-dir",
+                    str(self.directory / "trace"),
+                    "--worker",
+                ]
                 if self.verbose:
                     arguments.append("--verbose")
                 self._spawn(role, arguments)
@@ -94,7 +122,9 @@ class Cluster:
     def command(self, role, op, **fields):
         process = self.processes[role]
         try:
-            process.stdin.write(json.dumps({"op": op, **fields}, ensure_ascii=False) + "\n")
+            process.stdin.write(
+                json.dumps({"op": op, **fields}, ensure_ascii=False) + "\n"
+            )
             process.stdin.flush()
         except OSError as exc:
             raise LabError("PROCESS_EXITED", f"Cannot send command to {role}") from exc
@@ -138,5 +168,6 @@ class Cluster:
             with socket.socket() as probe:
                 probe.settimeout(0.3)
                 closed = probe.connect_ex(self.address) != 0
-        self.cleanup_verified = (all(p.poll() is not None for p in self.processes.values())
-                                 and closed)
+        self.cleanup_verified = (
+            all(p.poll() is not None for p in self.processes.values()) and closed
+        )

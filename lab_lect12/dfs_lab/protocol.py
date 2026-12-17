@@ -76,16 +76,22 @@ def rpc(address: tuple[str, int], op: str, *, trace=None, timeout=5.0, **fields)
     except TimeoutError as exc:
         if trace:
             trace.record("rpc_error", request_id=request_id, op=op, code="RPC_TIMEOUT")
-        raise LabError("RPC_TIMEOUT", f"{op} timed out; write outcome may be uncertain") from exc
+        raise LabError(
+            "RPC_TIMEOUT", f"{op} timed out; write outcome may be uncertain"
+        ) from exc
     except OSError as exc:
         if trace:
             trace.record("rpc_error", request_id=request_id, op=op, code="UNAVAILABLE")
         raise LabError("UNAVAILABLE", f"Cannot complete {op}: {exc}") from exc
-    if response.get("request_id") != request_id or not isinstance(response.get("ok"), bool):
+    if response.get("request_id") != request_id or not isinstance(
+        response.get("ok"), bool
+    ):
         raise LabError("BAD_RESPONSE", "RPC response identity or status is invalid")
     if trace:
         trace.record("rpc_receive", request_id=request_id, op=op, ok=response["ok"])
     if not response["ok"]:
         error = response.get("error", {})
-        raise LabError(error.get("code", "REMOTE_ERROR"), error.get("message", "RPC failed"))
+        raise LabError(
+            error.get("code", "REMOTE_ERROR"), error.get("message", "RPC failed")
+        )
     return response["result"]

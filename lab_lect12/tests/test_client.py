@@ -21,12 +21,18 @@ class ClientCacheTests(unittest.TestCase):
         root = Path(self.temp.name)
         self.fs = FileSystem(root / "storage", 8)
         self.attrs = self.fs.create("/file", b"initial")
-        self.server = DFSServer(("127.0.0.1", 0), self.fs, Trace(root / "trace", "SERVER"))
-        self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.01})
+        self.server = DFSServer(
+            ("127.0.0.1", 0), self.fs, Trace(root / "trace", "SERVER")
+        )
+        self.thread = threading.Thread(
+            target=self.server.serve_forever, kwargs={"poll_interval": 0.01}
+        )
         self.thread.start()
         self.addCleanup(self.stop_server)
         self.now = 100.0
-        self.client = Client(self.server.server_address, "CLIENT_1", ttl=3, clock=lambda: self.now)
+        self.client = Client(
+            self.server.server_address, "CLIENT_1", ttl=3, clock=lambda: self.now
+        )
         self.handle = self.client.execute({"op": "OPEN", "path": "/file"})["handle"]
 
     def stop_server(self):
@@ -64,7 +70,9 @@ class ClientCacheTests(unittest.TestCase):
         opened = self.command("OPEN", path="/file")
         self.assertTrue(opened["refetched"])
         self.assertEqual(opened["mtime"], attrs["mtime"])
-        self.assertEqual(self.command("READ")["data_b64"], encode_data(b"new after close"))
+        self.assertEqual(
+            self.command("READ")["data_b64"], encode_data(b"new after close")
+        )
 
     def test_write_is_local_until_close_and_own_dirty_reads_survive_expiry(self):
         self.command("WRITE", data_b64=encode_data(b"local dirty"))
@@ -101,7 +109,9 @@ class ClientCacheTests(unittest.TestCase):
 
     def test_disconnected_server_cannot_silently_validate_old_cache(self):
         self.now += 4
-        with patch("dfs_lab.client.rpc", side_effect=LabError("UNAVAILABLE", "offline")):
+        with patch(
+            "dfs_lab.client.rpc", side_effect=LabError("UNAVAILABLE", "offline")
+        ):
             with self.assertRaises(LabError) as ctx:
                 self.command("READ")
         self.assertEqual(ctx.exception.code, "UNAVAILABLE")
