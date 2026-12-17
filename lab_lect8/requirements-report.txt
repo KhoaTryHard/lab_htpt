@@ -1,0 +1,2 @@
+# Chỉ dùng khi tạo lại PDF; demo và tests dùng thư viện chuẩn.
+reportlab==4.4.4

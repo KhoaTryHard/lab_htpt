@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+.github/
+runs/
+tmp/
+*.egg-info/
+build/
+/output/*.zip
+/output/submission/
+/Lect08_consistency_protocols and quorum_systems.pdf
+/Distributed systems principles and paradigms 2nd edition.pdf
