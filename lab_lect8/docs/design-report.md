@@ -183,7 +183,9 @@ Ngày 17/12/2026, Python 3.12.10: **40/40 tests PASS** trong
 303.75 giây, gồm 12 chính sách quorum và 321 tổ hợp đọc/ghi TCP.
 Demo mặc định đạt 3/3 phần trên một cụm; bộ mở rộng đạt 8/8 ca. Ruff, format và
 cú pháp đều PASS. Các ca lỗi/Ctrl+C kiểm tra cả cleanup và mã thoát.
-Chi tiết lệnh chạy, hash và kết quả nằm trong docs/verification.json.
+Checkout sạch từ commit chạy demo trên Python 3.11.15 đạt 3/3 phần, output
+36 dòng; hash source và LF khớp, cleanup đầy đủ. Chi tiết lệnh chạy và kết quả
+nằm trong docs/verification.json.
 
 Xuất source nộp bài bằng tools/prepare_submission.py. Demo được điều phối trong
 một module riêng, lưu summary tại một nơi; số phần lấy từ danh sách kịch bản.

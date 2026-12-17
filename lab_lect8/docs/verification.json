@@ -168,5 +168,19 @@
     "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
     "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
   },
-  "log_directory": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\final-verification"
+  "log_directory": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\final-verification",
+  "checkout_validation": {
+    "passed": true,
+    "python": "3.11.15",
+    "seconds": 22.313,
+    "checked_commit": "07a34f5f6278dc0411764c73071ac7f34097715d",
+    "source_hashes_match": true,
+    "lf_verified": true,
+    "pythonpath_removed": true,
+    "site_disabled": true,
+    "cleanup_verified": true,
+    "cluster_count": 1,
+    "stdout_lines": 36,
+    "output_sha256": "cf3cb786f88479dd2bbadc245a85d3ab34cbbb551c436c05e4b6cc87e97aaa88"
+  }
 }
