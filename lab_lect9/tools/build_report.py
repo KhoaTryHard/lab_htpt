@@ -13,6 +13,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from verify import configure_utf8
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -49,6 +50,7 @@ def inline(text):
 
 
 def main():
+    configure_utf8()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font-dir", type=Path)
     args = parser.parse_args()

@@ -101,6 +101,21 @@ BAD_MAC; phát lại gói ghi bị REPLAY. Mỗi phần kiểm tra value/revisio
 hợp lệ. Sửa gói không đổi store, phát lại không tạo revision mới. Kết quả chỉ
 in sau kiểm chứng; nonce/PID/cổng đều là giá trị thực của lần chạy.
 
+Output mặc định dùng tiếng Việt có dấu, giữ nhãn CLIENT/KDC/SERVER và tên
+AES-CBC, HMAC-SHA256 theo slide. Tối đa 30 dòng không rỗng. Phần đầu hiện PID
+của ba vai trò; nonce chỉ hiển thị 8 ký tự đầu và 4 ký tự cuối, giá trị đầy đủ
+vẫn dùng trong giao thức/trace. Bước Alice gửi R_B - 1 và Bob xác minh được
+trình bày riêng. Thông báo đã gửi chỉ xuất sau send thành công; thông báo ghi
+thành công chỉ xuất sau phản hồi đã được xác thực. Read kiểm tra có một dòng
+kết quả riêng, không lặp thông báo HMAC chung.
+
+Trong phần toàn vẹn, Balance=999 là dữ liệu định ghi của gói bị sửa, còn giá
+trị sau kiểm tra vẫn là 500 với revision 1 -> 1. Trong phần replay, một Write
+hợp lệ chuẩn bị làm revision tăng lên 2, sau đó phát lại nguyên gói/cùng nonce
+trên cùng phiên. Revision 2 -> 2 chứng minh không thực thi thêm. Các con số
+được lấy từ phản hồi, không hardcode. CLI và công cụ kiểm chứng dùng UTF-8
+kể cả khi stdout/stderr được chuyển qua pipe trên Windows.
+
 | Hạng mục | Trọng số | Bằng chứng nghiệm thu |
 |---|---|---|
 | KDC handshake và ticket | 35% | Năm bước, challenge, sai khóa/nonce/danh tính, ticket sai/hết hạn |

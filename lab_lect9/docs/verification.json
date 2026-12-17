@@ -1,16 +1,18 @@
 {
   "passed": true,
-  "verified_at": "2026-12-17T18:46:24.331698+07:00",
+  "verified_at": "2026-12-17T19:12:14.530397+07:00",
   "python": "3.12.10",
   "cryptography": "50.0.2",
   "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
-  "branch": "version/20261217-181950-complete-lab9-secure-rpc",
-  "base_commit": "2a685155e312cac7415927a0be77d01c06b8552a",
+  "branch": "version/20261217-190238-lab9-presentation-submit",
+  "base_commit": "ecf9ac616ce0da7a37b1cc3d25ea868c52b12051",
   "checks": {
     "tests": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
@@ -21,22 +23,24 @@
         "-v"
       ],
       "returncode": 0,
-      "seconds": 66.5,
-      "output_sha256": "0eef48dcddc704fa835c1d0895214306c351839b765931eb7372a353fd3d9b68",
-      "total": 43
+      "seconds": 74.156,
+      "output_sha256": "e3be916391d697b0c1b650060c58dc3374848ad4186c1947c5a663675a8ea49f",
+      "total": 45
     },
     "default_demo": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
         "secure_rpc_lab"
       ],
       "returncode": 0,
-      "seconds": 1.156,
-      "output_sha256": "7bada6a8d285911f8ddc6be665c9c99d65ced4e983a40e03e616a9fb193c0db6",
+      "seconds": 8.625,
+      "output_sha256": "260e05d726e33ef6de512f0e6b2a15c0ae05d2f0738f7c1495932ec1720b9288",
       "scenarios": [
         "slide40",
         "integrity",
@@ -44,16 +48,24 @@
       ],
       "cleanup_verified": true,
       "process_ids": {
-        "Alice": 424,
-        "KDC": 41680,
-        "Bob": 9392
+        "Alice": 22784,
+        "KDC": 45784,
+        "Bob": 9520
       },
-      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\20261217-114730-0a901c2f\\summary.json"
+      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\20261217-121330-de9efd93\\summary.json"
+    },
+    "presentation": {
+      "passed": true,
+      "encoding": "utf-8",
+      "nonempty_lines": 24,
+      "line_limit": 30
     },
     "all_demo": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
@@ -63,11 +75,11 @@
         "all",
         "--quiet",
         "--output-dir",
-        "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-184624-7004e1\\all-demo"
+        "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-191214-35af0e\\all-demo"
       ],
       "returncode": 0,
-      "seconds": 16.5,
-      "output_sha256": "79b1bb5c8ac6be4da107b9bae837572deac5c4faf4bf34fad65e15c93c695650",
+      "seconds": 9.281,
+      "output_sha256": "3e2eea83072a0621c8248d92e6abc2366d1d9afc80006cc9e064bffa18b2421d",
       "scenarios": [
         "slide40",
         "integrity",
@@ -79,16 +91,18 @@
       ],
       "cleanup_verified": true,
       "process_ids": {
-        "Alice": 8864,
-        "KDC": 28724,
-        "Bob": 17620
+        "Alice": 19992,
+        "KDC": 38968,
+        "Bob": 23768
       },
-      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-184624-7004e1\\all-demo\\summary.json"
+      "summary_file": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-191214-35af0e\\all-demo\\summary.json"
     },
     "lint": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
@@ -100,13 +114,15 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 5.031,
+      "seconds": 2.141,
       "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
     },
     "format": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
@@ -119,13 +135,15 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 2.391,
-      "output_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa"
+      "seconds": 2.203,
+      "output_sha256": "37c44e3c541f952bfef4bd8a6bef640b548ef20e76674da09517c0dfcb0e512e"
     },
     "dependencies": {
       "passed": true,
       "command": [
         "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
         "-E",
         "-B",
         "-m",
@@ -133,7 +151,7 @@
         "check"
       ],
       "returncode": 0,
-      "seconds": 0.578,
+      "seconds": 2.453,
       "output_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
     },
     "syntax": {
@@ -148,6 +166,8 @@
       "passed": true,
       "write_read_value": 500,
       "role_configs": true,
+      "encoding": "utf-8",
+      "legacy_python_mode": true,
       "cleanup_verified": true
     }
   },
@@ -158,33 +178,34 @@
     "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "requirements-dev.txt": "3f818786d35f565f322611fee839424c814d0f6db38dce61d4d7500a35d4910c",
     "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
-    "README.md": "62734f14b83450f61a0c75e35fa13b786963906b922a5bac7f141db72ccb17db",
-    "docs/design-report.md": "b511f07f3ca434e59ccbb2bd11786f240ef3907cf24c9c1b08dd8f571e5fc7b2",
-    "docs/sample-traces.md": "7b6b7bd58e9ded96f7bdc826bd581e179884d1a16c98a8485ff6c023db868ce5",
+    "README.md": "0f6379ed269c01ee69ab1d4caa8ae1987d264ea8fe78cd29cf7cd9b4358ee5e5",
+    "docs/design-report.md": "39f9103db3fcdcf83c8266f42dce78bfb26e94f5c4e6ba1b92bdfd78c5a4929f",
+    "docs/sample-traces.md": "493d1559a806cde055d7fd7be385ea6c1e626f3c7cfb1cf345f374e60cfc4f6a",
     "secure_rpc_lab/__init__.py": "cd8c67b7df9c55f8bc5027916fb8350435e62ca585159e65ad6b8cdc118011cd",
     "secure_rpc_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "secure_rpc_lab/cli.py": "7f4576c92fb7fc4bb0110a3ab33b72115064d577d9cc7d1a5b9d2f1e7fd96453",
-    "secure_rpc_lab/client.py": "8b1de484dc0cc79715e90ac355dca3b8c9fea00da9d3e150e1aa45d45633b788",
+    "secure_rpc_lab/cli.py": "9c44d02c6f3918dce2589b35e53d99a4ce09b35df058bbd69604d35f9f47336a",
+    "secure_rpc_lab/client.py": "8e80fdb12209ff9291768560067c9a89e5dc5f94431dd2c3084ddc064501389a",
     "secure_rpc_lab/config.py": "bbe34ddfe8d3ac45bd6abef912317dc0428c4f1055bc90156a364e3a6038f69a",
     "secure_rpc_lab/crypto.py": "a031e53626201beedacaacdc95ebeff474205f6389d5492c9d83081e74c26cec",
-    "secure_rpc_lab/demo.py": "6cad3b6863e13c853523ccadaa4db7567b0007aa9128cc263a4d226a915be079",
-    "secure_rpc_lab/harness.py": "d79d76d6973d2a0e7c35224b48ac4b78c2d671700489e588646ffb3e7eadb3a4",
+    "secure_rpc_lab/demo.py": "97f04c6f5289c0f98acdbcf19700e467af0957fc27cf2bbbc24ad844eded71e7",
+    "secure_rpc_lab/harness.py": "7a699165e6f9bfecacc6a205fe67f807f7abf645aa4f53e6d86a04e06d1bcba0",
     "secure_rpc_lab/model.py": "cee8a5c148d07797b95be7d94d870548f8207ff779736f98cff886506c2f36d5",
+    "secure_rpc_lab/presentation.py": "b5480b0ae72dc164514a16073e5d7e312d26410bee788e68fb72d6c8324fa288",
     "secure_rpc_lab/protocol.py": "6c8336526e0e6e40352f23dc530f27343cbe70d1d172a069af912b7d15c16b0a",
-    "secure_rpc_lab/scenarios.py": "e279b1ebdc34090e9769dd1b4e60aba5be02fa594f50be7848816a3d26b6d76e",
+    "secure_rpc_lab/scenarios.py": "1bbcc27b58f65e151341da8e0f258cbdb28ff9559f52d5dbba5e57c9ff739241",
     "secure_rpc_lab/services.py": "48a59e080c6728936c1ad1124fcbbb6619a6645c801c874bd09955a9a2a38d20",
     "secure_rpc_lab/trace.py": "a1d62413fb2c3d987f0f89e45e5ba4934ed6823e5ffdc7c12ea305077e70df09",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_crypto.py": "8e83b481ff3c47eac782b298bdd60e641f6909da141c506ec8644c9f91923adb",
     "tests/test_integration.py": "f7663b762a4773897313a8fed10c265d1882dcce9ffc55d8b124c667a686ffc9",
     "tests/test_model_protocol.py": "895d4a3a6358e083c2b57500780599fcfb78df03b49d876e10c4a76ec44ec17d",
-    "tests/test_presentation.py": "ad19ed2d0c32ed5f66c357b681faee0702011b870892bd88c563f4716de5c162",
-    "tools/build_report.py": "245f7e1b8c4d626c5c266906b5181cfe0b1297627a0d4c9afca0e740665c373f",
-    "tools/prepare_submission.py": "88fcf68197810fad1446159e9d69038910d5544a009522b59d864fabf5e3d7c8",
-    "tools/verify.py": "8cd39fbfd271a270e6181ce0ce3e397324f1953a02772bc6cc336cdbf8b9d62a",
-    "tools/verify_submission.py": "eab626535b505ff0a6a955c254689ffdd9e14e453044a5efbf2b511d0795d418"
+    "tests/test_presentation.py": "281059daee163256dfb2b848e3d49df2c2e560e62848dbbbb22f1c1100a2d3c2",
+    "tools/build_report.py": "4b3edbcfc7f6dc794a0905267fa9e1d3a018857597af9522875e301d9a7e7914",
+    "tools/prepare_submission.py": "549941a49f105a2d709cebbfafb1e5fcc5972ce132ba5056c2d41bd9ffa2dbc6",
+    "tools/verify.py": "f10c24fc6cd549286b7c03ee754c3db26aa75aac406e06e9b1f5c656b55c36d3",
+    "tools/verify_submission.py": "7ba5dd54fa0e356624c272eac8910bc3781faab640d670648f862c9e5b286ac3"
   },
-  "log_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-184624-7004e1",
+  "log_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\verify-20261217-191214-35af0e",
   "source_document": {
     "file": "lect09_security_concepts.pdf",
     "sha256": "76dd1d0a455ded40153149764d7157a8443b2d308e4ac8be7d7cd4ddcfc1fe4e",

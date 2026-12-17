@@ -5,6 +5,7 @@ import socket
 from .config import Config
 from .crypto import Rejected, nonce, open_envelope, seal, unb64, valid_nonce
 from .model import ReplayWindow
+from .presentation import short_nonce
 from .protocol import recv_frame, request, send_frame
 from .services import check_lifetime
 from .trace import Trace
@@ -30,7 +31,7 @@ class Client:
     def grant(self):
         self.ra = nonce()
         self.emit(
-            f"[CLIENT] Requesting Session Key for Server_Bob from KDC (Nonce R_A = {self.ra})..."
+            f"[CLIENT] Xin khóa phiên cho Server_Bob | R_A={short_nonce(self.ra)}."
         )
         envelope = request(
             self.config.addresses["KDC"],
@@ -65,7 +66,7 @@ class Client:
             raise Rejected("BAD_TICKET")
         self.sid = payload["session_id"]
         self.ticket = payload["ticket"]
-        self.emit("[KDC] Ticket_Bob Generated | Session Key K_AB Created.")
+        self.emit("[KDC] Đã tạo khóa phiên K_AB và Ticket_Bob.")
         self.trace.event("grant_verified", session_id=self.sid, ra=self.ra)
         return payload
 
@@ -76,13 +77,15 @@ class Client:
                 self.config.addresses["Bob"], self.config.timeout
             )
             opening = self.opening()
-            self.emit(
-                "[CLIENT] Decrypted Response | Ticket_Bob Forwarded to Server_Bob."
-            )
             send_frame(self.sock, opening)
+            self.emit("[CLIENT] Đã kiểm tra R_A/Bob và chuyển Ticket_Bob đến server.")
             challenge = recv_frame(self.sock)
             proof = self.answer_challenge(challenge)
+            self.emit(
+                f"[SERVER] Đã giải mã ticket; gửi challenge R_B={short_nonce(self.rb)}."
+            )
             send_frame(self.sock, proof)
+            self.emit("[CLIENT] Đã gửi đáp án R_B - 1 (mã hóa bằng K_AB).")
             ack = recv_frame(self.sock)
             payload = open_envelope(self.key, ack, "ESTABLISHED", "bob:alice", self.sid)
             if (
@@ -98,10 +101,8 @@ class Client:
             )
             self.sequence = 1
             self.trace.event("established", session_id=self.sid)
-            self.emit(
-                f"[SERVER] Ticket_Bob Decrypted | Nonce Challenge R_B = {self.rb} Verified."
-            )
-            self.emit("[CLIENT] Secure Channel Established with Server_Bob!")
+            self.emit("[SERVER] Đáp án R_B - 1 hợp lệ; xác thực hai phía hoàn tất.")
+            self.emit("[CLIENT] Đã thiết lập Secure Channel với Server_Bob.")
             return self
         except BaseException:
             self.close()
@@ -160,32 +161,39 @@ class Client:
         self.received.accept(envelope["meta"])
         return payload["result"]
 
-    def exchange(self, envelope):
+    def exchange(self, envelope, *, sent_message=None):
         if self.sock is None:
             raise RuntimeError("establish the channel first")
         self.last_request = envelope
         send_frame(self.sock, envelope)
+        if sent_message is not None:
+            self.emit(sent_message)
         self.last_response = recv_frame(self.sock)
         result = self.accept_response(self.last_response, envelope)
         self.sequence += 1
         return result
 
     def rpc(self, operation: str, key: str, value=None):
+        sent_message = None
         if operation == "Write":
-            self.emit(
-                f"[CLIENT] Executing Secure RPC: Write('{key}', {value}) | Encrypted Payload + HMAC Sent."
+            sent_message = (
+                f"[CLIENT] Đã gửi Write({key!r}, {value!r}) | AES-CBC + HMAC-SHA256."
             )
         try:
-            result = self.exchange(self.prepare(operation, key, value))
+            result = self.exchange(
+                self.prepare(operation, key, value), sent_message=sent_message
+            )
         except (OSError, EOFError, Rejected) as exc:
             self.close()
             if operation == "Write":
                 raise UncertainWrite(
-                    "WRITE_UNCERTAIN: chua co ACK hop le; doc kiem tra bang phien moi, khong tu retry"
+                    "WRITE_UNCERTAIN: chưa có ACK hợp lệ; đọc kiểm tra bằng phiên mới, không tự retry"
                 ) from exc
             raise
-        if result.get("ok"):
-            self.emit("[SERVER] HMAC Verified OK | Decrypted RPC Execution Successful.")
+        if result.get("ok") and operation == "Write":
+            self.emit(
+                f"[SERVER] HMAC-SHA256 hợp lệ; đã giải mã và ghi {key}={value!r}."
+            )
         return result
 
     def close(self):

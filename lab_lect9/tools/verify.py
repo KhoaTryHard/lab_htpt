@@ -36,6 +36,12 @@ def source_hashes(root=ROOT):
     }
 
 
+def configure_utf8():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def run(command, log):
     print("Checking: " + " ".join(command), flush=True)
     start = time.monotonic()
@@ -87,11 +93,12 @@ def scan_keys(directories):
 
 
 def main():
+    configure_utf8()
     current = datetime.now(timezone(timedelta(hours=7)))
     directory = ROOT / "runs" / f"verify-{current:%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
     directory.mkdir(parents=True)
     before = source_hashes()
-    python = [sys.executable, "-E", "-B"]
+    python = [sys.executable, "-X", "utf8", "-E", "-B"]
     checks = {}
     checks["tests"] = run(
         [*python, "-m", "unittest", "discover", "-s", "tests", "-v"],
@@ -103,9 +110,20 @@ def main():
     checks["default_demo"] = run(
         [*python, "-m", "secure_rpc_lab"], directory / "default-demo.log"
     )
-    default_text = (directory / "default-demo.log").read_text(
-        encoding="utf-8", errors="replace"
+    default_text = (directory / "default-demo.log").read_text(encoding="utf-8")
+    presentation_lines = len(
+        [line for line in default_text.splitlines() if line.strip()]
     )
+    if "\ufffd" in default_text or presentation_lines > 30:
+        raise RuntimeError(
+            "default presentation must be valid UTF-8 and at most 30 nonempty lines"
+        )
+    checks["presentation"] = {
+        "passed": True,
+        "encoding": "utf-8",
+        "nonempty_lines": presentation_lines,
+        "line_limit": 30,
+    }
     summaries = re.findall(r"^\[LOG\] (.+)$", default_text, re.MULTILINE)
     if len(summaries) != 1:
         raise RuntimeError("missing default demo summary")

@@ -11,10 +11,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from verify import ROOT, source_hashes, test_count
+from verify import ROOT, configure_utf8, source_hashes, test_count
 
 
 def main():
+    configure_utf8()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submission", type=Path, required=True)
     args = parser.parse_args()
@@ -71,7 +72,20 @@ def main():
     python = str(venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
     execute("install", [python, "-m", "pip", "install", "-r", "requirements.txt"])
     _, tests = execute(
-        "tests", [python, "-E", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+        "tests",
+        [
+            python,
+            "-X",
+            "utf8",
+            "-E",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v",
+        ],
     )
     checks["tests"]["total"] = test_count(tests)
     for name, arguments in (
@@ -79,13 +93,22 @@ def main():
         ("all-demo", ["demo", "--scenario", "all", "--quiet"]),
     ):
         stdout, _ = execute(
-            name, [python, "-E", "-B", "-m", "secure_rpc_lab", *arguments]
+            name, [python, "-X", "utf8", "-E", "-B", "-m", "secure_rpc_lab", *arguments]
         )
+        # Doc nghiem ngat output demo; loi Unicode khong duoc bi che boi replacement.
+        demo_bytes = (directory / f"{name}.log").read_bytes()
+        demo_bytes.decode("utf-8")
         if name == "all-demo":
             summary = json.loads(stdout)
         else:
             import re
 
+            lines = len([line for line in stdout.splitlines() if line.strip()])
+            if "\ufffd" in stdout or lines > 30:
+                raise RuntimeError(
+                    "standalone presentation must be UTF-8 and at most 30 nonempty lines"
+                )
+            checks[name].update(encoding="utf-8", nonempty_lines=lines)
             paths = re.findall(r"^\[LOG\] (.+)$", stdout, re.MULTILINE)
             if len(paths) != 1:
                 raise RuntimeError("standalone demo summary missing")

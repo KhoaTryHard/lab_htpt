@@ -38,6 +38,8 @@ class Cluster:
                 self.processes[role] = subprocess.Popen(
                     [
                         sys.executable,
+                        "-X",
+                        "utf8",
                         "-E",
                         "-B",
                         "-u",

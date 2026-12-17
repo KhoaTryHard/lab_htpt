@@ -6,6 +6,7 @@ import time
 
 from .crypto import b64, canonical, open_envelope, seal, unb64
 from .harness import require
+from .presentation import short_nonce
 from .protocol import recv_frame, send_frame
 
 
@@ -51,7 +52,9 @@ def slide40(cluster, emit):
         ),
         "Bob trace missing",
     )
-    emit(f"[CHECK] Read('Balance') = 500 | revision={read['revision']} | DAT")
+    emit(
+        f"[CHECK] Read('Balance') = {read['value']} | revision={read['revision']} | ĐẠT."
+    )
     return {"write": written, "read": read, "session_id": sid}
 
 
@@ -62,12 +65,16 @@ def integrity(cluster, emit):
         send_frame(
             client.sock, flip(client.prepare("Write", "Balance", 999), "ciphertext")
         )
+        emit(
+            "[CLIENT] Đã gửi Write('Balance', 999) bị sửa 1 bit ciphertext (giữ MAC cũ)."
+        )
         expect_closed(client.sock)
         event = cluster.rejection("BAD_MAC", offset)
+        emit("[SERVER] BAD_MAC - từ chối gói bị sửa trước khi thực thi.")
     after = cluster.read("Balance")
     require(before == after, "tampered RPC changed the store")
     emit(
-        f"[SERVER] Goi RPC bi sua -> BAD_MAC | value/revision khong doi ({after['revision']}) | DAT"
+        f"[CHECK] Balance={after['value']!r} | revision trước={before['revision']}, sau={after['revision']} | ĐẠT."
     )
     return {"reason": event["reason"], "before": before, "after": after}
 
@@ -76,14 +83,21 @@ def replay(cluster, emit):
     with cluster.client() as client:
         accepted = client.rpc("Write", "Balance", 500)
         packet = copy.deepcopy(client.last_request)
+        emit(
+            f"[CLIENT] Ghi hợp lệ Balance={accepted['value']} | nonce={short_nonce(packet['meta']['nonce'])} | revision={accepted['revision']}."
+        )
         offset = len(cluster.events())
         send_frame(client.sock, packet)
+        emit(
+            f"[CLIENT] Đã phát lại nguyên gói vừa ghi | cùng nonce={short_nonce(packet['meta']['nonce'])}."
+        )
         expect_closed(client.sock)
         event = cluster.rejection("REPLAY", offset)
+        emit("[SERVER] REPLAY - nonce đã dùng, từ chối thực thi lần hai.")
     after = cluster.read("Balance")
     require(after == accepted, "replayed RPC executed a second time")
     emit(
-        f"[SERVER] Phat lai nguyen goi RPC -> REPLAY | revision={after['revision']} chi ghi mot lan | DAT"
+        f"[CHECK] Balance={after['value']!r} | revision trước phát lại={accepted['revision']}, sau={after['revision']} | ĐẠT."
     )
     return {"reason": event["reason"], "accepted": accepted, "after": after}
 
@@ -104,7 +118,7 @@ def confidentiality(cluster, emit):
         )
         result = client.exchange(first)
         require(result["value"] == sentinel, "confidentiality request failed")
-    emit("[CHECK] IV moi; ciphertext khac; wire khong co plaintext/khoa | DAT")
+    emit("[CHECK] IV mới, ciphertext khác; gói tin không lộ plaintext/khóa | ĐẠT.")
     return {"fresh_iv": True, "plaintext_absent": True, "session_key_absent": True}
 
 
@@ -132,7 +146,7 @@ def authentication(cluster, emit):
         )
         expect_closed(sock)
     event = cluster.rejection("CHALLENGE", offset)
-    emit("[CHECK] Tra loi sai R_B - 1 bi tu choi truoc RPC | DAT")
+    emit("[CHECK] Đáp án R_B - 1 sai bị từ chối trước RPC | ĐẠT.")
     return {"reason": event["reason"]}
 
 
@@ -153,7 +167,7 @@ def expiry(cluster, emit):
         send_frame(sock, client.opening())
         expect_closed(sock)
     event = cluster.rejection("EXPIRED", offset)
-    emit("[CHECK] Ticket co MAC hop le nhung het han bi tu choi | DAT")
+    emit("[CHECK] Ticket có MAC hợp lệ nhưng hết hạn bị từ chối | ĐẠT.")
     return {"reason": event["reason"]}
 
 
@@ -167,7 +181,7 @@ def network(cluster, emit):
     cluster.rejection("BAD_FRAME", offset)
     result = cluster.read("Balance")
     require(result["ok"], "Bob did not recover after malformed frame")
-    emit("[CHECK] Frame qua lon bi tu choi; Bob van phuc vu phien moi | DAT")
+    emit("[CHECK] Frame quá lớn bị từ chối; Bob vẫn phục vụ phiên mới | ĐẠT.")
     return {"reason": "BAD_FRAME", "recovered": True}
 
 

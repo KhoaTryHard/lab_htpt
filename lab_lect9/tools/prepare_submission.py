@@ -9,10 +9,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from verify import ROOT, source_hashes
+from verify import ROOT, configure_utf8, source_hashes
 
 
 def main():
+    configure_utf8()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()

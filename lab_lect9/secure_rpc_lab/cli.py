@@ -8,20 +8,24 @@ from pathlib import Path
 from .client import Client
 from .config import Config, initialize
 from .demo import run_demo
+from .presentation import configure_utf8
 from .scenarios import SCENARIOS
 from .services import serve
 
 
 def main(argv=None):
+    configure_utf8()
     parser = argparse.ArgumentParser(
         description="Lect09 - Secure RPC & KDC Authentication Proxy Simulator"
     )
     commands = parser.add_subparsers(dest="command")
-    demo = commands.add_parser("demo", help="demo slide40, sua goi va phat lai")
+    demo = commands.add_parser(
+        "demo", help="trình bày slide 40, sửa gói tin và chống phát lại"
+    )
     demo.add_argument("--scenario", choices=[*SCENARIOS, "all"])
     demo.add_argument("--output-dir", type=Path)
     demo.add_argument("--quiet", action="store_true")
-    init = commands.add_parser("init", help="sinh khoa va cau hinh cho ba vai tro")
+    init = commands.add_parser("init", help="sinh khóa và cấu hình cho ba vai trò")
     init.add_argument("--output-dir", type=Path, required=True)
     for name in ("kdc", "server", "client"):
         command = commands.add_parser(name)
@@ -59,10 +63,10 @@ def main(argv=None):
             )
         return 0
     except KeyboardInterrupt:
-        print("Stopped by user", file=sys.stderr)
+        print("Đã dừng theo yêu cầu người dùng.", file=sys.stderr)
         return 130
     except Exception as exc:
-        print(f"CHUA DAT: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"CHƯA ĐẠT: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
 

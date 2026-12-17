@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .harness import ROOT, Cluster
+from .presentation import SCENARIO_TITLES
 from .scenarios import DEFAULT_SCENARIOS, SCENARIOS
 
 
@@ -38,9 +39,13 @@ def run_demo(output=None, scenario=None, quiet=False):
         cluster = Cluster(output / "cluster")
         with cluster:
             summary["startup"] = cluster.startup
-            emit("[LAB09] KDC + Client Alice + Server Bob | 3 tien trinh TCP that")
-            for name in selected:
-                emit(f"\n[DEMO] {name}")
+            pids = cluster.startup["process_ids"]
+            emit(
+                f"[LAB09] 3 tiến trình TCP | Alice={pids['Alice']} | KDC={pids['KDC']} | Bob={pids['Bob']}"
+            )
+            emit("[INFO] Nonce hiển thị rút gọn; giá trị đầy đủ có trong trace.")
+            for index, name in enumerate(selected, 1):
+                emit(f"\n[PHẦN {index}] {SCENARIO_TITLES[name]}")
                 result = {"scenario": name, "passed": False}
                 summary["scenarios"].append(result)
                 result["evidence"] = SCENARIOS[name](cluster, emit)
@@ -55,9 +60,17 @@ def run_demo(output=None, scenario=None, quiet=False):
         summary["passed"] = summary["passed"] and summary["cleanup_verified"]
         path = output / "summary.json"
         path.write_text(
-            json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        passed = sum(item["passed"] for item in summary["scenarios"])
+        cleanup = (
+            "KDC/Bob đã dừng, cổng TCP đã đóng."
+            if summary["cleanup_verified"]
+            else "Tiến trình/cổng chưa đóng hết."
         )
         emit(
-            f"\n[RESULT] {'DAT' if summary['passed'] else 'CHUA DAT'} | cleanup={summary['cleanup_verified']}"
+            f"\n[RESULT] {'ĐẠT' if summary['passed'] else 'CHƯA ĐẠT'} {passed}/{len(selected)} phần | {cleanup}"
         )
         emit(f"[LOG] {path}")
