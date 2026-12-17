@@ -15,6 +15,7 @@ from order_service_lab.api import create_app
 from order_service_lab.auth import issue_token
 from order_service_lab.contract import (
     load_contract,
+    template_for_path,
     validate_contract,
     validate_response,
     yaml_text,
@@ -44,11 +45,7 @@ class HTTPTests(unittest.TestCase):
     def request(self, method, path, expected, **kwargs):
         response = self.client.request(method, path, **kwargs)
         self.assertEqual(response.status_code, expected, response.text)
-        suffix = path.removeprefix("/api/v1/orders").strip("/").split("/")
-        template = "/api/v1/orders" + ("/{id}" if path != "/api/v1/orders" else "")
-        if len(suffix) == 2:
-            template += "/" + suffix[1]
-        validate_response(response, template, method)
+        validate_response(response, template_for_path(path, method), method)
         event = self.service.event(response)
         self.assertEqual(event["status"], response.status_code)
         self.assertEqual(event["jwt_validated"], expected != 401)

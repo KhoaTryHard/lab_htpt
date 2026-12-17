@@ -1,6 +1,7 @@
 """Contract OpenAPI 3.0.3 là nguồn chung cho YAML, JSON và Swagger UI."""
 
 from importlib.resources import files
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft4Validator
@@ -23,6 +24,22 @@ def validate_contract():
         raise ValueError("The lab requires OpenAPI 3.0.3")
     validate(contract)
     return contract
+
+
+def template_for_path(path, method):
+    """Tìm operation trong contract, gồm cả ID lỗi để kiểm chứng response 400."""
+    segments = urlsplit(path).path.split("/")
+    for template, operations in load_contract()["paths"].items():
+        parts = template.split("/")
+        if method.lower() not in operations or len(parts) != len(segments):
+            continue
+        if all(
+            expected == actual
+            or (expected.startswith("{") and expected.endswith("}") and bool(actual))
+            for expected, actual in zip(parts, segments, strict=True)
+        ):
+            return template
+    raise ValueError(f"Operation absent from contract: {method} {path}")
 
 
 def resolve(document, node):

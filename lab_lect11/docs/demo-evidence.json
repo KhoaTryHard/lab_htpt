@@ -9,16 +9,6 @@
   ],
   "responses": [
     {
-      "event": {
-        "time": "2026-12-17T16:41:50.993603+00:00",
-        "request_id": "9351e76889a34d539d2d14d931b2bb1c",
-        "method": "GET",
-        "path": "/api/v1/orders/102",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "Payload + HATEOAS _links returned.",
-        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
-      },
       "body": {
         "id": 102,
         "customer": "Nguyễn Văn An",
@@ -58,92 +48,9 @@
           }
         }
       },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "511",
-        "content-type": "application/json",
-        "x-request-id": "9351e76889a34d539d2d14d931b2bb1c",
-        "cache-control": "no-store"
-      }
-    },
-    {
       "event": {
-        "time": "2026-12-17T16:41:51.017920+00:00",
-        "request_id": "9ad48849a7354f2ab18b42991758ae80",
-        "method": "POST",
-        "path": "/api/v1/orders/102/pay",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "State Updated to PAID.",
-        "console": "[HTTP POST /api/v1/orders/102/pay] -> JWT Validated | State Updated to PAID."
-      },
-      "body": {
-        "id": 102,
-        "customer": "Nguyễn Văn An",
-        "items": [
-          {
-            "name": "Giáo trình Hệ thống phân tán",
-            "quantity": 1,
-            "unit_price": 200000
-          }
-        ],
-        "total": 200000,
-        "status": "PAID",
-        "_links": {
-          "self": {
-            "href": "/api/v1/orders/102",
-            "method": "GET"
-          },
-          "collection": {
-            "href": "/api/v1/orders",
-            "method": "GET"
-          },
-          "ship": {
-            "href": "/api/v1/orders/102/ship",
-            "method": "POST"
-          }
-        }
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "337",
-        "content-type": "application/json",
-        "x-request-id": "9ad48849a7354f2ab18b42991758ae80",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.044600+00:00",
-        "request_id": "be6de86992034fa59450d01c576ec929",
-        "method": "DELETE",
-        "path": "/api/v1/orders/102",
-        "status": 409,
-        "jwt_validated": true,
-        "message": "Cannot delete paid order.",
-        "console": "[HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order."
-      },
-      "body": {
-        "error": {
-          "code": "STATE_CONFLICT",
-          "message": "Cannot delete paid order."
-        }
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "73",
-        "content-type": "application/json",
-        "x-request-id": "be6de86992034fa59450d01c576ec929",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.069678+00:00",
-        "request_id": "37d5b801240444b79a47d79a6dae4e3c",
+        "time": "2026-12-17T16:54:16.838790+00:00",
+        "request_id": "38b0531ccf3e4fa6bce2c1bac33d9d05",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -151,6 +58,16 @@
         "message": "Payload + HATEOAS _links returned.",
         "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
       },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
+        "server": "uvicorn",
+        "content-length": "511",
+        "content-type": "application/json",
+        "x-request-id": "38b0531ccf3e4fa6bce2c1bac33d9d05",
+        "cache-control": "no-store"
+      }
+    },
+    {
       "body": {
         "id": 102,
         "customer": "Nguyễn Văn An",
@@ -178,26 +95,99 @@
           }
         }
       },
+      "event": {
+        "time": "2026-12-17T16:54:16.931666+00:00",
+        "request_id": "6ff88dc601dc46dcbb9d048b45177553",
+        "method": "POST",
+        "path": "/api/v1/orders/102/pay",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "State Updated to PAID.",
+        "console": "[HTTP POST /api/v1/orders/102/pay] -> JWT Validated | State Updated to PAID."
+      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
         "server": "uvicorn",
         "content-length": "337",
         "content-type": "application/json",
-        "x-request-id": "37d5b801240444b79a47d79a6dae4e3c",
+        "x-request-id": "6ff88dc601dc46dcbb9d048b45177553",
         "cache-control": "no-store"
       }
     },
     {
+      "body": {
+        "error": {
+          "code": "STATE_CONFLICT",
+          "message": "Cannot delete paid order."
+        }
+      },
       "event": {
-        "time": "2026-12-17T16:41:51.093915+00:00",
-        "request_id": "a11bc69e855c48a8a59537d64957789f",
+        "time": "2026-12-17T16:54:17.026007+00:00",
+        "request_id": "c441a960b9c6493ca5170ad26493b9f8",
+        "method": "DELETE",
+        "path": "/api/v1/orders/102",
+        "status": 409,
+        "jwt_validated": true,
+        "message": "Cannot delete paid order.",
+        "console": "[HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order."
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
+        "server": "uvicorn",
+        "content-length": "73",
+        "content-type": "application/json",
+        "x-request-id": "c441a960b9c6493ca5170ad26493b9f8",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "PAID",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "ship": {
+            "href": "/api/v1/orders/102/ship",
+            "method": "POST"
+          }
+        }
+      },
+      "event": {
+        "time": "2026-12-17T16:54:17.124019+00:00",
+        "request_id": "68b7a33f3b3f4d3c95324297572f2b14",
         "method": "GET",
-        "path": "/api/v1/orders",
+        "path": "/api/v1/orders/102",
         "status": 200,
         "jwt_validated": true,
-        "message": "Order collection + HATEOAS _links returned.",
-        "console": "[HTTP GET /api/v1/orders] -> 200 OK | Order collection + HATEOAS _links returned."
+        "message": "Payload + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
       },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "content-length": "337",
+        "content-type": "application/json",
+        "x-request-id": "68b7a33f3b3f4d3c95324297572f2b14",
+        "cache-control": "no-store"
+      }
+    },
+    {
       "body": {
         "orders": [
           {
@@ -239,26 +229,26 @@
           }
         }
       },
+      "event": {
+        "time": "2026-12-17T16:54:17.228002+00:00",
+        "request_id": "7f28615aa2174a0d95b232d94fe2b14e",
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order collection + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders] -> 200 OK | Order collection + HATEOAS _links returned."
+      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "content-length": "460",
         "content-type": "application/json",
-        "x-request-id": "a11bc69e855c48a8a59537d64957789f",
+        "x-request-id": "7f28615aa2174a0d95b232d94fe2b14e",
         "cache-control": "no-store"
       }
     },
     {
-      "event": {
-        "time": "2026-12-17T16:41:51.119651+00:00",
-        "request_id": "51cebcc329f94d35b22c56b47a337769",
-        "method": "POST",
-        "path": "/api/v1/orders",
-        "status": 201,
-        "jwt_validated": true,
-        "message": "Order created in CREATED state.",
-        "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
-      },
       "body": {
         "id": 103,
         "customer": "Trần Minh Khoa",
@@ -298,188 +288,9 @@
           }
         }
       },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "location": "/api/v1/orders/103",
-        "content-length": "480",
-        "content-type": "application/json",
-        "x-request-id": "51cebcc329f94d35b22c56b47a337769",
-        "cache-control": "no-store"
-      }
-    },
-    {
       "event": {
-        "time": "2026-12-17T16:41:51.145350+00:00",
-        "request_id": "4c811f2b130144be975472248b33fe04",
-        "method": "PUT",
-        "path": "/api/v1/orders/103",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "Order fully replaced.",
-        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
-      },
-      "body": {
-        "id": 103,
-        "customer": "Nguyễn Thị Bình",
-        "items": [
-          {
-            "name": "Sách",
-            "quantity": 2,
-            "unit_price": 150000
-          }
-        ],
-        "total": 300000,
-        "status": "CREATED",
-        "_links": {
-          "self": {
-            "href": "/api/v1/orders/103",
-            "method": "GET"
-          },
-          "collection": {
-            "href": "/api/v1/orders",
-            "method": "GET"
-          },
-          "update": {
-            "href": "/api/v1/orders/103",
-            "method": "PUT"
-          },
-          "delete": {
-            "href": "/api/v1/orders/103",
-            "method": "DELETE"
-          },
-          "pay": {
-            "href": "/api/v1/orders/103/pay",
-            "method": "POST"
-          },
-          "cancel": {
-            "href": "/api/v1/orders/103/cancel",
-            "method": "POST"
-          }
-        }
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "484",
-        "content-type": "application/json",
-        "x-request-id": "4c811f2b130144be975472248b33fe04",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.170947+00:00",
-        "request_id": "3eb661123332472bae24b1dfc0d8bbec",
-        "method": "PUT",
-        "path": "/api/v1/orders/103",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "Order fully replaced.",
-        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
-      },
-      "body": {
-        "id": 103,
-        "customer": "Nguyễn Thị Bình",
-        "items": [
-          {
-            "name": "Sách",
-            "quantity": 2,
-            "unit_price": 150000
-          }
-        ],
-        "total": 300000,
-        "status": "CREATED",
-        "_links": {
-          "self": {
-            "href": "/api/v1/orders/103",
-            "method": "GET"
-          },
-          "collection": {
-            "href": "/api/v1/orders",
-            "method": "GET"
-          },
-          "update": {
-            "href": "/api/v1/orders/103",
-            "method": "PUT"
-          },
-          "delete": {
-            "href": "/api/v1/orders/103",
-            "method": "DELETE"
-          },
-          "pay": {
-            "href": "/api/v1/orders/103/pay",
-            "method": "POST"
-          },
-          "cancel": {
-            "href": "/api/v1/orders/103/cancel",
-            "method": "POST"
-          }
-        }
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "484",
-        "content-type": "application/json",
-        "x-request-id": "3eb661123332472bae24b1dfc0d8bbec",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.197895+00:00",
-        "request_id": "d53bb0a5ec824156b392d82d75334955",
-        "method": "DELETE",
-        "path": "/api/v1/orders/103",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "Order deleted.",
-        "console": "[HTTP DELETE /api/v1/orders/103] -> 200 OK | Order deleted."
-      },
-      "body": {
-        "id": 103,
-        "deleted": true
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "25",
-        "content-type": "application/json",
-        "x-request-id": "d53bb0a5ec824156b392d82d75334955",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.225827+00:00",
-        "request_id": "7e5814c99ab64e95a65525b196a25d7c",
-        "method": "GET",
-        "path": "/api/v1/orders/103",
-        "status": 404,
-        "jwt_validated": true,
-        "message": "Order not found.",
-        "console": "[HTTP GET /api/v1/orders/103] -> 404 Not Found | Order not found."
-      },
-      "body": {
-        "error": {
-          "code": "ORDER_NOT_FOUND",
-          "message": "Order not found."
-        }
-      },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "content-length": "65",
-        "content-type": "application/json",
-        "x-request-id": "7e5814c99ab64e95a65525b196a25d7c",
-        "cache-control": "no-store"
-      }
-    },
-    {
-      "event": {
-        "time": "2026-12-17T16:41:51.250439+00:00",
-        "request_id": "a13fe9e32014436d909cfc7be084054b",
+        "time": "2026-12-17T16:54:17.355115+00:00",
+        "request_id": "e51f7d4a537741b5be33c20b89b51f95",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 201,
@@ -487,6 +298,185 @@
         "message": "Order created in CREATED state.",
         "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
       },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "location": "/api/v1/orders/103",
+        "content-length": "480",
+        "content-type": "application/json",
+        "x-request-id": "e51f7d4a537741b5be33c20b89b51f95",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "body": {
+        "id": 103,
+        "customer": "Nguyễn Thị Bình",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/103",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/103",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/103",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/103/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/103/cancel",
+            "method": "POST"
+          }
+        }
+      },
+      "event": {
+        "time": "2026-12-17T16:54:17.474255+00:00",
+        "request_id": "d2ffdbb04f58499894c1e6c89938a6f1",
+        "method": "PUT",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order fully replaced.",
+        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "content-length": "484",
+        "content-type": "application/json",
+        "x-request-id": "d2ffdbb04f58499894c1e6c89938a6f1",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "body": {
+        "id": 103,
+        "customer": "Nguyễn Thị Bình",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/103",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/103",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/103",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/103/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/103/cancel",
+            "method": "POST"
+          }
+        }
+      },
+      "event": {
+        "time": "2026-12-17T16:54:17.573552+00:00",
+        "request_id": "000bc06d47f94a05839f73a59d89273d",
+        "method": "PUT",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order fully replaced.",
+        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "content-length": "484",
+        "content-type": "application/json",
+        "x-request-id": "000bc06d47f94a05839f73a59d89273d",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "body": {
+        "id": 103,
+        "deleted": true
+      },
+      "event": {
+        "time": "2026-12-17T16:54:17.667568+00:00",
+        "request_id": "a7f750c9d99f4587be40cf1e465faa62",
+        "method": "DELETE",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order deleted.",
+        "console": "[HTTP DELETE /api/v1/orders/103] -> 200 OK | Order deleted."
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "content-length": "25",
+        "content-type": "application/json",
+        "x-request-id": "a7f750c9d99f4587be40cf1e465faa62",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "body": {
+        "error": {
+          "code": "ORDER_NOT_FOUND",
+          "message": "Order not found."
+        }
+      },
+      "event": {
+        "time": "2026-12-17T16:54:17.753973+00:00",
+        "request_id": "59244090f2d44e0ab0ed468efe183725",
+        "method": "GET",
+        "path": "/api/v1/orders/103",
+        "status": 404,
+        "jwt_validated": true,
+        "message": "Order not found.",
+        "console": "[HTTP GET /api/v1/orders/103] -> 404 Not Found | Order not found."
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "server": "uvicorn",
+        "content-length": "65",
+        "content-type": "application/json",
+        "x-request-id": "59244090f2d44e0ab0ed468efe183725",
+        "cache-control": "no-store"
+      }
+    },
+    {
       "body": {
         "id": 104,
         "customer": "Trần Minh Khoa",
@@ -526,27 +516,27 @@
           }
         }
       },
+      "event": {
+        "time": "2026-12-17T16:54:17.825192+00:00",
+        "request_id": "ecfb713e63884e8ab952df902f1afa39",
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "status": 201,
+        "jwt_validated": true,
+        "message": "Order created in CREATED state.",
+        "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
+      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "location": "/api/v1/orders/104",
         "content-length": "480",
         "content-type": "application/json",
-        "x-request-id": "a13fe9e32014436d909cfc7be084054b",
+        "x-request-id": "ecfb713e63884e8ab952df902f1afa39",
         "cache-control": "no-store"
       }
     },
     {
-      "event": {
-        "time": "2026-12-17T16:41:51.279629+00:00",
-        "request_id": "6affd69b12e84df586a4f8e8867385ac",
-        "method": "POST",
-        "path": "/api/v1/orders/104/cancel",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "State Updated to CANCELLED.",
-        "console": "[HTTP POST /api/v1/orders/104/cancel] -> JWT Validated | State Updated to CANCELLED."
-      },
       "body": {
         "id": 104,
         "customer": "Trần Minh Khoa",
@@ -574,19 +564,33 @@
           }
         }
       },
+      "event": {
+        "time": "2026-12-17T16:54:17.903961+00:00",
+        "request_id": "1b3bc86ede284b43abbc645061b35105",
+        "method": "POST",
+        "path": "/api/v1/orders/104/cancel",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "State Updated to CANCELLED.",
+        "console": "[HTTP POST /api/v1/orders/104/cancel] -> JWT Validated | State Updated to CANCELLED."
+      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "content-length": "310",
         "content-type": "application/json",
-        "x-request-id": "6affd69b12e84df586a4f8e8867385ac",
+        "x-request-id": "1b3bc86ede284b43abbc645061b35105",
         "cache-control": "no-store"
       }
     },
     {
+      "body": {
+        "id": 104,
+        "deleted": true
+      },
       "event": {
-        "time": "2026-12-17T16:41:51.310228+00:00",
-        "request_id": "4bb690582596473381a48f051fe294e9",
+        "time": "2026-12-17T16:54:17.962981+00:00",
+        "request_id": "226ca67a5a904ae28a7e65890e65057a",
         "method": "DELETE",
         "path": "/api/v1/orders/104",
         "status": 200,
@@ -594,23 +598,42 @@
         "message": "Order deleted.",
         "console": "[HTTP DELETE /api/v1/orders/104] -> 200 OK | Order deleted."
       },
-      "body": {
-        "id": 104,
-        "deleted": true
-      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "content-length": "25",
         "content-type": "application/json",
-        "x-request-id": "4bb690582596473381a48f051fe294e9",
+        "x-request-id": "226ca67a5a904ae28a7e65890e65057a",
         "cache-control": "no-store"
       }
     },
     {
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "SHIPPED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          }
+        }
+      },
       "event": {
-        "time": "2026-12-17T16:41:51.345955+00:00",
-        "request_id": "b5449a49c52044bb802570dbadf388f2",
+        "time": "2026-12-17T16:54:18.030111+00:00",
+        "request_id": "f1084fb556a440669718f112c99a70cd",
         "method": "POST",
         "path": "/api/v1/orders/102/ship",
         "status": 200,
@@ -618,42 +641,25 @@
         "message": "State Updated to SHIPPED.",
         "console": "[HTTP POST /api/v1/orders/102/ship] -> JWT Validated | State Updated to SHIPPED."
       },
-      "body": {
-        "id": 102,
-        "customer": "Nguyễn Văn An",
-        "items": [
-          {
-            "name": "Giáo trình Hệ thống phân tán",
-            "quantity": 1,
-            "unit_price": 200000
-          }
-        ],
-        "total": 200000,
-        "status": "SHIPPED",
-        "_links": {
-          "self": {
-            "href": "/api/v1/orders/102",
-            "method": "GET"
-          },
-          "collection": {
-            "href": "/api/v1/orders",
-            "method": "GET"
-          }
-        }
-      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "content-length": "282",
         "content-type": "application/json",
-        "x-request-id": "b5449a49c52044bb802570dbadf388f2",
+        "x-request-id": "f1084fb556a440669718f112c99a70cd",
         "cache-control": "no-store"
       }
     },
     {
+      "body": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "Invalid request data."
+        }
+      },
       "event": {
-        "time": "2026-12-17T16:41:51.385539+00:00",
-        "request_id": "caadfc5b852d4d01b429dec2f3b10345",
+        "time": "2026-12-17T16:54:18.121513+00:00",
+        "request_id": "0448e72d07a441cd99c5676a33e05504",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 400,
@@ -661,25 +667,25 @@
         "message": "Invalid request data.",
         "console": "[HTTP POST /api/v1/orders] -> 400 Bad Request | Invalid request data."
       },
-      "body": {
-        "error": {
-          "code": "BAD_REQUEST",
-          "message": "Invalid request data."
-        }
-      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
         "server": "uvicorn",
         "content-length": "66",
         "content-type": "application/json",
-        "x-request-id": "caadfc5b852d4d01b429dec2f3b10345",
+        "x-request-id": "0448e72d07a441cd99c5676a33e05504",
         "cache-control": "no-store"
       }
     },
     {
+      "body": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "A valid Bearer token is required."
+        }
+      },
       "event": {
-        "time": "2026-12-17T16:41:51.419606+00:00",
-        "request_id": "b2d9d14073e840f0b93fd30eba324733",
+        "time": "2026-12-17T16:54:18.232655+00:00",
+        "request_id": "b5fb4f3a043c49b7bfc3492e3fcf01f4",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -687,26 +693,26 @@
         "message": "A valid Bearer token is required.",
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "79",
+        "content-type": "application/json",
+        "x-request-id": "b5fb4f3a043c49b7bfc3492e3fcf01f4",
+        "cache-control": "no-store"
+      }
+    },
+    {
       "body": {
         "error": {
           "code": "UNAUTHORIZED",
           "message": "A valid Bearer token is required."
         }
       },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "www-authenticate": "Bearer",
-        "content-length": "79",
-        "content-type": "application/json",
-        "x-request-id": "b2d9d14073e840f0b93fd30eba324733",
-        "cache-control": "no-store"
-      }
-    },
-    {
       "event": {
-        "time": "2026-12-17T16:41:51.447745+00:00",
-        "request_id": "33c843d5e1dd430b9351034ba75b1ba4",
+        "time": "2026-12-17T16:54:18.291106+00:00",
+        "request_id": "6c94223c8d114880a1987f4de50ed91d",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -714,26 +720,26 @@
         "message": "A valid Bearer token is required.",
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "79",
+        "content-type": "application/json",
+        "x-request-id": "6c94223c8d114880a1987f4de50ed91d",
+        "cache-control": "no-store"
+      }
+    },
+    {
       "body": {
         "error": {
           "code": "UNAUTHORIZED",
           "message": "A valid Bearer token is required."
         }
       },
-      "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
-        "server": "uvicorn",
-        "www-authenticate": "Bearer",
-        "content-length": "79",
-        "content-type": "application/json",
-        "x-request-id": "33c843d5e1dd430b9351034ba75b1ba4",
-        "cache-control": "no-store"
-      }
-    },
-    {
       "event": {
-        "time": "2026-12-17T16:41:51.479447+00:00",
-        "request_id": "cd1a293a832d445ba72be12a1937f2e9",
+        "time": "2026-12-17T16:54:18.349686+00:00",
+        "request_id": "63961cb84f1e45caa8beefcac3c488d1",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -741,33 +747,17 @@
         "message": "A valid Bearer token is required.",
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
-      "body": {
-        "error": {
-          "code": "UNAUTHORIZED",
-          "message": "A valid Bearer token is required."
-        }
-      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
         "server": "uvicorn",
         "www-authenticate": "Bearer",
         "content-length": "79",
         "content-type": "application/json",
-        "x-request-id": "cd1a293a832d445ba72be12a1937f2e9",
+        "x-request-id": "63961cb84f1e45caa8beefcac3c488d1",
         "cache-control": "no-store"
       }
     },
     {
-      "event": {
-        "time": "2026-12-17T16:41:51.505685+00:00",
-        "request_id": "3626b7713fd84402bdc1aacc736e46c5",
-        "method": "GET",
-        "path": "/api/v1/orders/102",
-        "status": 200,
-        "jwt_validated": true,
-        "message": "Payload + HATEOAS _links returned.",
-        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
-      },
       "body": {
         "id": 102,
         "customer": "Nguyễn Văn An",
@@ -791,19 +781,29 @@
           }
         }
       },
+      "event": {
+        "time": "2026-12-17T16:54:18.407067+00:00",
+        "request_id": "c02046ef601643c1ad90a7be6c83ca04",
+        "method": "GET",
+        "path": "/api/v1/orders/102",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Payload + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
+      },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
         "server": "uvicorn",
         "content-length": "282",
         "content-type": "application/json",
-        "x-request-id": "3626b7713fd84402bdc1aacc736e46c5",
+        "x-request-id": "c02046ef601643c1ad90a7be6c83ca04",
         "cache-control": "no-store"
       }
     }
   ],
-  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-234149-533f45",
-  "server_pid": 28040,
-  "server_port": 60263,
+  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-235412-d44826",
+  "server_pid": 13212,
+  "server_port": 61761,
   "openapi": {
     "version": "3.0.3",
     "file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\openapi.yaml"

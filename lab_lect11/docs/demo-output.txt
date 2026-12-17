@@ -19,4 +19,4 @@
 [JWT] thiếu=401, sai chữ ký=401, hết hạn=401 (Unauthorized); dữ liệu không đổi.
 [OPENAPI] 3.0.3 YAML hợp lệ | File nộp: openapi.yaml
 [KẾT QUẢ] ĐẠT | Đóng server/cổng TCP: OK
-[LOG] runs/demo-20261217-234149-533f45/summary.json
+[LOG] runs/demo-20261217-235412-d44826/summary.json

@@ -11,7 +11,7 @@ from starlette.exceptions import HTTPException
 from .auth import authenticate
 from .config import Settings
 from .contract import load_contract, yaml_text
-from .domain import OrderError, OrderStore, OrderWrite
+from .domain import TRANSITIONS, OrderError, OrderStore, OrderWrite
 from .trace import Trace
 
 OrderId = Annotated[int, Path(ge=1)]
@@ -136,7 +136,7 @@ def create_app(settings: Settings | None = None, *, seed_demo=False, trace_path=
 
         return endpoint
 
-    for action in ("pay", "cancel", "ship"):
+    for action in TRANSITIONS:
         router.add_api_route(
             "/{id}/" + action,
             action_endpoint(action),

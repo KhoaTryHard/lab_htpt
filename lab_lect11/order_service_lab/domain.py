@@ -10,6 +10,13 @@ Text = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
 ]
 
+# Cùng quy tắc cho nghiệp vụ, các link được phép và đăng ký route HTTP.
+TRANSITIONS = {
+    "pay": ("CREATED", "PAID"),
+    "cancel": ("CREATED", "CANCELLED"),
+    "ship": ("PAID", "SHIPPED"),
+}
+
 
 class Item(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
@@ -41,13 +48,12 @@ def representation(order):
         links.update(
             update={"href": path, "method": "PUT"},
             delete={"href": path, "method": "DELETE"},
-            pay={"href": path + "/pay", "method": "POST"},
-            cancel={"href": path + "/cancel", "method": "POST"},
         )
-    elif order["status"] == "PAID":
-        links["ship"] = {"href": path + "/ship", "method": "POST"}
     elif order["status"] == "CANCELLED":
         links["delete"] = {"href": path, "method": "DELETE"}
+    for action, (source, _) in TRANSITIONS.items():
+        if order["status"] == source:
+            links[action] = {"href": f"{path}/{action}", "method": "POST"}
     result["_links"] = links
     return result
 
@@ -124,12 +130,7 @@ class OrderStore:
             return {"id": order_id, "deleted": True}
 
     def transition(self, order_id, action):
-        transitions = {
-            "pay": ("CREATED", "PAID"),
-            "cancel": ("CREATED", "CANCELLED"),
-            "ship": ("PAID", "SHIPPED"),
-        }
-        source, target = transitions[action]
+        source, target = TRANSITIONS[action]
         with self._lock:
             order = self._find(order_id)
             if order["status"] != source:

@@ -48,6 +48,7 @@ Không cần nộp venv, cache, log runtime hay slide/giáo trình nguồn.
 Trong bộ nộp, cài và chạy đúng ba lệnh ở mục 1. File báo cáo nằm tại
 `output/pdf/lab11-design-report.pdf`; output tham khảo tại `docs/demo-output.txt`.
 Không cần chạy lại các công cụ xuất bài trước khi nộp bộ đã bàn giao.
+Nếu đang mở README trong bộ đã xuất, nộp chính thư mục chứa README này.
 
 ## Tham khảo: demo riêng và bằng chứng
 
@@ -147,6 +148,12 @@ Contract được viết riêng theo **3.0.3**, không dùng mặc định 3.1 c
 Tests gồm nghiệp vụ, mọi chuyển trạng thái, HATEOAS, HTTP thật, JWT,
 400 thay 422, idempotency, Pay/Delete đồng thời, contract, output và cleanup.
 `Ran 0 tests` không được tính là đạt. Tests chỉ cần `requirements.txt`.
+CI của PR và nhánh main chạy tests, lint/format, contract và demo trên Windows/Python 3.12.
+
+Mã demo chia theo từng phần trình bày; DemoClient trả body/headers/trace của
+mỗi HTTP exchange. Bảng TRANSITIONS dùng chung cho nghiệp vụ, link và route.
+Hai YAML giữ vai trò contract trong package và file xuất để nộp; tests kiểm tra
+chúng đồng nhất. Cache, log, bản xuất cũ và metadata công cụ được bỏ qua bởi Git.
 
 Tạo lại bằng chứng, PDF và bộ nộp:
 
