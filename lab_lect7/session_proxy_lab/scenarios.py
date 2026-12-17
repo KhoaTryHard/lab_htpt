@@ -272,16 +272,69 @@ SCENARIOS = {
 LAB_SCENARIOS = ("slide38", "monotonic-reads", "wait-recovery")
 
 
+def _run_scenario(name: str, directory: Path, quiet: bool) -> dict:
+    cluster = Cluster(
+        directory / name,
+        replication=name == "background-replication",
+        replication_delay=1.0 if name == "background-replication" else 0.3,
+        operation_timeout=3.0 if name == "wait-recovery" else 1.5,
+    )
+    try:
+        with cluster:
+            nodes_ready = {node: cluster.call(node, "PING")["ready"] for node in NODES}
+            require(all(nodes_ready.values()), "Cluster is not ready")
+            if not quiet:
+                print(
+                    "[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).",
+                    flush=True,
+                )
+            evidence = SCENARIOS[name](cluster)
+            evidence["console_trace"] = trace_lines(name, evidence)
+        return {
+            "passed": True,
+            "cleanup_verified": cluster.cleanup_verified,
+            "nodes_ready": nodes_ready,
+            "evidence": evidence,
+        }
+    except (
+        AssertionError,
+        RuntimeError,
+        OSError,
+        TimeoutError,
+        ValueError,
+        KeyError,
+    ) as exc:
+        return {
+            "passed": False,
+            "cleanup_verified": cluster.cleanup_verified,
+            "error": str(exc),
+            "diagnostics": cluster.diagnostics(),
+        }
+
+
+def _print_summary(summary: dict) -> None:
+    print("\nKET QUA", flush=True)
+    for name, result in summary["scenarios"].items():
+        print(
+            f"{'PASS' if result['passed'] else 'FAIL':4} | {PARTS[name][0]}",
+            flush=True,
+        )
+    if all(item["cleanup_verified"] for item in summary["scenarios"].values()):
+        print("Da dong cac tien trinh va giai phong cong.", flush=True)
+    else:
+        print("FAIL - Chua dong duoc toan bo cum; xem chan doan.", flush=True)
+    print(f"Bang chung: {summary['output_dir']}")
+
+
 def run_demo(
     scenario: str = "lab", output_dir: Path | None = None, quiet: bool = False
 ) -> dict:
-    selected = (
-        LAB_SCENARIOS
-        if scenario == "lab"
-        else tuple(SCENARIOS)
-        if scenario == "all"
-        else (scenario,)
-    )
+    if scenario == "lab":
+        selected = LAB_SCENARIOS
+    elif scenario == "all":
+        selected = tuple(SCENARIOS)
+    else:
+        selected = (scenario,)
     directory = Path(
         output_dir
         or Path("runs") / f"{datetime.now():%Y%m%d_%H%M%S}_{uuid.uuid4().hex[:8]}"
@@ -299,46 +352,8 @@ def run_demo(
         if not quiet:
             print(f"\n=== PHAN {index}/{len(selected)}: {title} ===", flush=True)
             print(f"Muc tieu: {conclusion}", flush=True)
-        cluster = Cluster(
-            directory / name,
-            replication=name == "background-replication",
-            replication_delay=1.0 if name == "background-replication" else 0.3,
-            operation_timeout=3.0 if name == "wait-recovery" else 1.5,
-        )
-        try:
-            with cluster:
-                nodes_ready = {
-                    node: cluster.call(node, "PING")["ready"] for node in NODES
-                }
-                require(all(nodes_ready.values()), "Cluster is not ready")
-                if not quiet:
-                    print(
-                        "[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).",
-                        flush=True,
-                    )
-                evidence = SCENARIOS[name](cluster)
-                evidence["console_trace"] = trace_lines(name, evidence)
-            result = {
-                "passed": True,
-                "cleanup_verified": cluster.cleanup_verified,
-                "nodes_ready": nodes_ready,
-                "evidence": evidence,
-            }
-        except (
-            AssertionError,
-            RuntimeError,
-            OSError,
-            TimeoutError,
-            ValueError,
-            KeyError,
-        ) as exc:
-            result = {
-                "passed": False,
-                "cleanup_verified": cluster.cleanup_verified,
-                "error": str(exc),
-                "diagnostics": cluster.diagnostics(),
-            }
-            summary["passed"] = False
+        result = _run_scenario(name, directory, quiet)
+        summary["passed"] = summary["passed"] and result["passed"]
         summary["scenarios"][name] = result
         if not quiet:
             for line in result.get("evidence", {}).get("console_trace", []):
@@ -353,15 +368,5 @@ def run_demo(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     if not quiet:
-        print("\nKET QUA", flush=True)
-        for name, result in summary["scenarios"].items():
-            print(
-                f"{'PASS' if result['passed'] else 'FAIL':4} | {PARTS[name][0]}",
-                flush=True,
-            )
-        if all(item["cleanup_verified"] for item in summary["scenarios"].values()):
-            print("Da dong cac tien trinh va giai phong cong.", flush=True)
-        else:
-            print("FAIL - Chua dong duoc toan bo cum; xem chan doan.", flush=True)
-        print(f"Bang chung: {directory}")
+        _print_summary(summary)
     return summary

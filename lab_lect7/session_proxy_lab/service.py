@@ -24,6 +24,13 @@ from .model import (
 from .protocol import MAX_FRAME, ProtocolError, encode, read_message, request
 from .trace import Trace
 
+MAX_VALUE_BYTES = 8 * 1024
+
+
+def _validate_value(value) -> None:
+    if len(encode({"value": value})) > MAX_VALUE_BYTES:
+        raise ValueError("Value exceeds 8 KiB")
+
 
 class Node:
     def __init__(self, config: Config, node: str) -> None:
@@ -159,8 +166,7 @@ class Replica(Node):
                 for name in ("session", "request_id", "key")
             }
             value = message["value"]
-            if len(encode({"value": value})) > 8192:
-                raise ValueError("Value exceeds 8 KiB")
+            _validate_value(value)
             item = self.store.write(version=version, value=value, **fields)
             self.trace.emit("write_ack", write=item.to_dict(), vector=self.store.clock)
             return {"write": item.to_dict(), "vector": list(self.store.clock)}
@@ -289,8 +295,7 @@ class Proxy(Node):
         if old and not same_json({k: old[k] for k in payload}, payload):
             raise ValueError("Request ID reused with a different write or target")
         if old is None:
-            if len(encode({"value": payload["value"]})) > 8192:
-                raise ValueError("Value exceeds 8 KiB")
+            _validate_value(payload["value"])
             self.version += 1
             old = {**payload, "version": self.version}
             self.write_attempts[attempt_key] = old

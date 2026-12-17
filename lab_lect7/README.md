@@ -98,7 +98,9 @@ ruff format --check session_proxy_lab tests tools
 
 PDF cần Arial hoặc DejaVu Sans; công cụ nhận `--font-dir`. Dependency báo cáo tách
 khỏi chương trình demo. [Kết quả kiểm chứng](docs/verification.json) lưu số test,
-kết quả demo và hash source của bản đã kiểm tra.
+kết quả từng demo, kiểm tra đóng cụm và hash source của bản đã kiểm tra. Log kiểm
+chứng đầy đủ của bản nộp nằm tại `runs/final-verification/` trên máy chuẩn bị bài;
+chạy lại demo hoặc test để sinh bằng chứng mới.
 
 Mô hình: một proxy, ba replica cố định, peer tin cậy, dữ liệu/session trong RAM.
 Restart bắt đầu trạng thái mới; khi chạy lại tạo cả cụm mới. Version logic do proxy

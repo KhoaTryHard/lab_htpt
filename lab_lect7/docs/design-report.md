@@ -177,6 +177,10 @@ CLI. Kết quả thực chạy được ghi trong docs/verification.json, kèm S
 và tests để nhận diện phiên bản kiểm chứng. Trace minh họa nằm trong tài liệu
 sample-traces.md; log đầy đủ lưu dưới runs/ của từng lần chạy.
 
+Code tách điều phối demo khỏi việc chạy từng kịch bản và in bảng tổng kết. Proxy
+và replica dùng chung kiểm tra giới hạn value để giữ cùng quy tắc 8 KiB. Hồ sơ
+kiểm chứng lưu kết quả gọn và hash source; log RPC chi tiết được sinh khi chạy.
+
 Kết quả: **56/56 test và 8/8 demo đạt**, gồm kiểm tra output khớp response, header
 trước startup, S3 chờ thực tế, JSON và lỗi không báo PASS. Chi tiết, hash source
 và kết quả lint/cú pháp lưu trong docs/verification.json.
