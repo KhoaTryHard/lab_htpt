@@ -10,8 +10,8 @@
   "responses": [
     {
       "event": {
-        "time": "2026-12-17T16:24:12.319130+00:00",
-        "request_id": "365f96b97cd242d58b3fe5f7d881c692",
+        "time": "2026-12-17T16:41:50.993603+00:00",
+        "request_id": "9351e76889a34d539d2d14d931b2bb1c",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -57,12 +57,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "511",
+        "content-type": "application/json",
+        "x-request-id": "9351e76889a34d539d2d14d931b2bb1c",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.356131+00:00",
-        "request_id": "7f2eea8a72a14d4f9fe8685de9b38e50",
+        "time": "2026-12-17T16:41:51.017920+00:00",
+        "request_id": "9ad48849a7354f2ab18b42991758ae80",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 200,
@@ -96,12 +104,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "337",
+        "content-type": "application/json",
+        "x-request-id": "9ad48849a7354f2ab18b42991758ae80",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.385212+00:00",
-        "request_id": "bf539c723cc54719a0278e3b9bf750c3",
+        "time": "2026-12-17T16:41:51.044600+00:00",
+        "request_id": "be6de86992034fa59450d01c576ec929",
         "method": "DELETE",
         "path": "/api/v1/orders/102",
         "status": 409,
@@ -114,12 +130,20 @@
           "code": "STATE_CONFLICT",
           "message": "Cannot delete paid order."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "73",
+        "content-type": "application/json",
+        "x-request-id": "be6de86992034fa59450d01c576ec929",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.423226+00:00",
-        "request_id": "6ba054e57cc8482984c5763a0b057c74",
+        "time": "2026-12-17T16:41:51.069678+00:00",
+        "request_id": "37d5b801240444b79a47d79a6dae4e3c",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -153,12 +177,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "337",
+        "content-type": "application/json",
+        "x-request-id": "37d5b801240444b79a47d79a6dae4e3c",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.456150+00:00",
-        "request_id": "0b92d65e30c54d8cb7c01318dc90e6c2",
+        "time": "2026-12-17T16:41:51.093915+00:00",
+        "request_id": "a11bc69e855c48a8a59537d64957789f",
         "method": "GET",
         "path": "/api/v1/orders",
         "status": 200,
@@ -206,12 +238,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "460",
+        "content-type": "application/json",
+        "x-request-id": "a11bc69e855c48a8a59537d64957789f",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.489949+00:00",
-        "request_id": "e678026c58dc4107a8ccafeeb4063cb8",
+        "time": "2026-12-17T16:41:51.119651+00:00",
+        "request_id": "51cebcc329f94d35b22c56b47a337769",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 201,
@@ -257,12 +297,21 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "location": "/api/v1/orders/103",
+        "content-length": "480",
+        "content-type": "application/json",
+        "x-request-id": "51cebcc329f94d35b22c56b47a337769",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.524451+00:00",
-        "request_id": "e934b457179a4aeca2f0c582e5b3f135",
+        "time": "2026-12-17T16:41:51.145350+00:00",
+        "request_id": "4c811f2b130144be975472248b33fe04",
         "method": "PUT",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -308,12 +357,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "484",
+        "content-type": "application/json",
+        "x-request-id": "4c811f2b130144be975472248b33fe04",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.561657+00:00",
-        "request_id": "484576bd02514bf2a724a1a9ba0b463a",
+        "time": "2026-12-17T16:41:51.170947+00:00",
+        "request_id": "3eb661123332472bae24b1dfc0d8bbec",
         "method": "PUT",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -359,12 +416,20 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "484",
+        "content-type": "application/json",
+        "x-request-id": "3eb661123332472bae24b1dfc0d8bbec",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.594989+00:00",
-        "request_id": "4961cac48bd04f7f9eafcbd444a88a45",
+        "time": "2026-12-17T16:41:51.197895+00:00",
+        "request_id": "d53bb0a5ec824156b392d82d75334955",
         "method": "DELETE",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -375,12 +440,20 @@
       "body": {
         "id": 103,
         "deleted": true
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "25",
+        "content-type": "application/json",
+        "x-request-id": "d53bb0a5ec824156b392d82d75334955",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.628028+00:00",
-        "request_id": "4142783ce628480eaa06b058313df531",
+        "time": "2026-12-17T16:41:51.225827+00:00",
+        "request_id": "7e5814c99ab64e95a65525b196a25d7c",
         "method": "GET",
         "path": "/api/v1/orders/103",
         "status": 404,
@@ -393,12 +466,20 @@
           "code": "ORDER_NOT_FOUND",
           "message": "Order not found."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "65",
+        "content-type": "application/json",
+        "x-request-id": "7e5814c99ab64e95a65525b196a25d7c",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.656776+00:00",
-        "request_id": "29172e432ddb4a8ab72e498d3a8fb446",
+        "time": "2026-12-17T16:41:51.250439+00:00",
+        "request_id": "a13fe9e32014436d909cfc7be084054b",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 201,
@@ -444,12 +525,21 @@
             "method": "POST"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "location": "/api/v1/orders/104",
+        "content-length": "480",
+        "content-type": "application/json",
+        "x-request-id": "a13fe9e32014436d909cfc7be084054b",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.689948+00:00",
-        "request_id": "9e8dde6c513c49bdb154161a023dba04",
+        "time": "2026-12-17T16:41:51.279629+00:00",
+        "request_id": "6affd69b12e84df586a4f8e8867385ac",
         "method": "POST",
         "path": "/api/v1/orders/104/cancel",
         "status": 200,
@@ -483,12 +573,20 @@
             "method": "DELETE"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "310",
+        "content-type": "application/json",
+        "x-request-id": "6affd69b12e84df586a4f8e8867385ac",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.725754+00:00",
-        "request_id": "b86fa189cf004148a090896bc824d31f",
+        "time": "2026-12-17T16:41:51.310228+00:00",
+        "request_id": "4bb690582596473381a48f051fe294e9",
         "method": "DELETE",
         "path": "/api/v1/orders/104",
         "status": 200,
@@ -499,12 +597,20 @@
       "body": {
         "id": 104,
         "deleted": true
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "25",
+        "content-type": "application/json",
+        "x-request-id": "4bb690582596473381a48f051fe294e9",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.760534+00:00",
-        "request_id": "54759468f1a44083a3dcf24cdf4fbe1c",
+        "time": "2026-12-17T16:41:51.345955+00:00",
+        "request_id": "b5449a49c52044bb802570dbadf388f2",
         "method": "POST",
         "path": "/api/v1/orders/102/ship",
         "status": 200,
@@ -534,12 +640,20 @@
             "method": "GET"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "282",
+        "content-type": "application/json",
+        "x-request-id": "b5449a49c52044bb802570dbadf388f2",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.791161+00:00",
-        "request_id": "0bebc74a313443d9b14db5c6192111e0",
+        "time": "2026-12-17T16:41:51.385539+00:00",
+        "request_id": "caadfc5b852d4d01b429dec2f3b10345",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 400,
@@ -552,12 +666,20 @@
           "code": "BAD_REQUEST",
           "message": "Invalid request data."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "66",
+        "content-type": "application/json",
+        "x-request-id": "caadfc5b852d4d01b429dec2f3b10345",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.825918+00:00",
-        "request_id": "059dcfd886284d2bba76973ff93aa972",
+        "time": "2026-12-17T16:41:51.419606+00:00",
+        "request_id": "b2d9d14073e840f0b93fd30eba324733",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -570,12 +692,21 @@
           "code": "UNAUTHORIZED",
           "message": "A valid Bearer token is required."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "79",
+        "content-type": "application/json",
+        "x-request-id": "b2d9d14073e840f0b93fd30eba324733",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.854684+00:00",
-        "request_id": "6388f16a25784ef7a6d1a1246892c823",
+        "time": "2026-12-17T16:41:51.447745+00:00",
+        "request_id": "33c843d5e1dd430b9351034ba75b1ba4",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -588,12 +719,21 @@
           "code": "UNAUTHORIZED",
           "message": "A valid Bearer token is required."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "79",
+        "content-type": "application/json",
+        "x-request-id": "33c843d5e1dd430b9351034ba75b1ba4",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.881453+00:00",
-        "request_id": "5d6dae50290842a8bb9a8ef5ce85b10d",
+        "time": "2026-12-17T16:41:51.479447+00:00",
+        "request_id": "cd1a293a832d445ba72be12a1937f2e9",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -606,12 +746,21 @@
           "code": "UNAUTHORIZED",
           "message": "A valid Bearer token is required."
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "79",
+        "content-type": "application/json",
+        "x-request-id": "cd1a293a832d445ba72be12a1937f2e9",
+        "cache-control": "no-store"
       }
     },
     {
       "event": {
-        "time": "2026-12-17T16:24:12.900550+00:00",
-        "request_id": "a157ba955676418a88529495cf869bec",
+        "time": "2026-12-17T16:41:51.505685+00:00",
+        "request_id": "3626b7713fd84402bdc1aacc736e46c5",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -641,12 +790,24 @@
             "method": "GET"
           }
         }
+      },
+      "headers": {
+        "date": "Thu, 17 Dec 2026 16:41:50 GMT",
+        "server": "uvicorn",
+        "content-length": "282",
+        "content-type": "application/json",
+        "x-request-id": "3626b7713fd84402bdc1aacc736e46c5",
+        "cache-control": "no-store"
       }
     }
   ],
-  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-232410-1e70b4",
-  "server_pid": 10900,
-  "server_port": 62089,
+  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-234149-533f45",
+  "server_pid": 28040,
+  "server_port": 60263,
+  "openapi": {
+    "version": "3.0.3",
+    "file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\openapi.yaml"
+  },
   "cleanup_verified": true,
   "forced_stop": false
 }

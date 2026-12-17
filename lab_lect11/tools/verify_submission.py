@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -91,6 +92,27 @@ def main():
         line not in default for line in SAMPLE_LINES
     ):
         raise RuntimeError("Standalone default output differs from slide")
+    if (
+        "\n".join(SAMPLE_LINES) not in default.replace("\r\n", "\n")
+        or len(default.splitlines()) > 25
+    ):
+        raise RuntimeError(
+            "Standalone output must keep consecutive sample lines and fit 25 lines"
+        )
+    paths = re.findall(r"^\[LOG\] (.+)$", default, re.MULTILINE)
+    if len(paths) != 1:
+        raise RuntimeError("Missing standalone evidence path")
+    default_path = Path(paths[0].strip())
+    if not default_path.is_absolute():
+        default_path = source / default_path
+    default_summary = json.loads(default_path.read_text(encoding="utf-8"))
+    if not default_summary["passed"] or not default_summary["cleanup_verified"]:
+        raise RuntimeError("Standalone default demo or cleanup failed")
+    checks["default_demo"].update(
+        nonempty_lines=len(default.splitlines()),
+        cleanup_verified=True,
+        relative_log_path=not Path(paths[0].strip()).is_absolute(),
+    )
     slide_text, _ = run(
         "slide39",
         [

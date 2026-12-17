@@ -8,8 +8,9 @@ from pathlib import Path
 import jwt
 
 from .auth import issue_token
-from .contract import validate_contract, validate_response
+from .contract import validate_contract, validate_response, yaml_text
 from .harness import ROOT, Service
+from .presentation import Presentation
 
 SAMPLE_LINES = (
     "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned.",
@@ -35,7 +36,8 @@ def run_demo(*, scenario="all", output: Path | None = None, quiet=False):
         output or ROOT / "runs" / f"demo-{stamp}-{secrets.token_hex(3)}"
     ).resolve()
     output.mkdir(parents=True, exist_ok=False)
-    emit = (lambda *_: None) if quiet else lambda line: print(line, flush=True)
+    presentation = Presentation(quiet=quiet)
+    emit = presentation.line
     summary = {
         "passed": False,
         "scenario": scenario,
@@ -60,7 +62,9 @@ def run_demo(*, scenario="all", output: Path | None = None, quiet=False):
         validate_response(response, template, method)
         event = service.event(response)
         check(event["status"] == expected, "Trace does not match HTTP status")
-        summary["responses"].append({"event": event, "body": response.json()})
+        summary["responses"].append(
+            {"event": event, "body": response.json(), "headers": dict(response.headers)}
+        )
         return response.json(), event
 
     def follow(order, relation, expected=200):
@@ -70,10 +74,8 @@ def run_demo(*, scenario="all", output: Path | None = None, quiet=False):
     try:
         with service:
             summary.update(server_pid=service.pid, server_port=service.port)
-            emit(
-                f"[LAB 11] RESTful Order Service | HTTP thật | server PID={service.pid}"
-            )
-            emit("[1] Trace mẫu giảng viên - slide 39")
+            emit("[LAB 11] RESTful Order Management Service")
+            emit("[1] Mẫu slide 39 và HATEOAS")
             order, event = call("GET", "/api/v1/orders/102", 200)
             check(
                 order["status"] == "CREATED"
@@ -98,76 +100,105 @@ def run_demo(*, scenario="all", output: Path | None = None, quiet=False):
             after, _ = follow(paid, "self")
             check(after == paid, "Rejected delete changed the paid order")
             summary["checks"].append("slide39")
-            emit("[CHECK] Đơn 102 vẫn PAID; chỉ còn link chuyển trạng thái ship.")
+            presentation.links(order, "Trước Pay")
+            presentation.links(paid, "Sau Pay")
+            emit(
+                f"[CHECK] Sau DELETE 409: đơn {after['id']} vẫn {after['status']}; dữ liệu không đổi."
+            )
 
             if scenario == "all":
-                emit("[2] CRUD và HATEOAS: client đi theo link server trả về")
+                emit("[2] CRUD và chuyển trạng thái")
                 collection, _ = call("GET", "/api/v1/orders", 200)
                 create = collection["_links"]["create"]
-                created, _ = call(create["method"], create["href"], 201, body=BODY)
+                created, event = call(create["method"], create["href"], 201, body=BODY)
+                location = summary["responses"][-1]["headers"]["location"]
+                check(
+                    location == created["_links"]["self"]["href"],
+                    "Location differs from resource URI",
+                )
+                presentation.http(event, f"id={created['id']}; Location={location}")
                 replacement = {**BODY, "customer": "Nguyễn Thị Bình"}
                 update = created["_links"]["update"]
-                updated, _ = call(
+                updated, event = call(
                     update["method"], update["href"], 200, body=replacement
                 )
+                check(
+                    updated["customer"] == replacement["customer"],
+                    "PUT did not replace customer",
+                )
+                presentation.http(event, f"customer={updated['customer']}.")
                 again, _ = call(update["method"], update["href"], 200, body=replacement)
                 check(updated == again, "PUT is not idempotent")
-                deleted, _ = follow(updated, "delete")
+                deleted, event = follow(updated, "delete")
                 check(deleted["deleted"], "DELETE failed")
-                call("GET", updated["_links"]["self"]["href"], 404)
-                emit(
-                    "[CHECK] POST=201 + Location; PUT=200 (lặp lại giữ nguyên); DELETE=200; đọc lại=404."
-                )
-                cancelled, _ = call("POST", "/api/v1/orders", 201, body=BODY)
-                cancelled, _ = follow(cancelled, "cancel")
+                presentation.http(event, f"deleted={json.dumps(deleted['deleted'])}.")
+                missing, event = call("GET", updated["_links"]["self"]["href"], 404)
+                presentation.http(event, missing["error"]["message"])
+                cancellable, _ = call("POST", "/api/v1/orders", 201, body=BODY)
+                cancelled, event = follow(cancellable, "cancel")
                 check(
                     cancelled["status"] == "CANCELLED"
                     and set(cancelled["_links"]) == {"self", "collection", "delete"},
                     "Cancel links incorrect",
                 )
+                presentation.transition(cancellable, cancelled, event)
                 follow(cancelled, "delete")
-                shipped, _ = follow(paid, "ship")
+                shipped, event = follow(paid, "ship")
                 check(
                     shipped["status"] == "SHIPPED"
                     and set(shipped["_links"]) == {"self", "collection"},
                     "Ship links incorrect",
                 )
-                emit(
-                    "[CHECK] Cancel -> CANCELLED (được xóa); Ship -> SHIPPED (chỉ xem)."
-                )
+                presentation.transition(paid, shipped, event)
                 summary["checks"].append("crud_hateoas")
-                emit("[3] Xử lý lỗi và bộ lọc JWT")
-                call(
+                emit("[3] Lỗi, JWT và OpenAPI 3.0")
+                invalid, event = call(
                     "POST", "/api/v1/orders", 400, body={"customer": "Lỗi", "items": []}
                 )
+                presentation.http(event, invalid["error"]["message"])
                 valid = issue_token(service.settings)
                 payload = jwt.decode(valid, options={"verify_signature": False})
                 payload["sub"] = "tampered"
                 changed = jwt.encode(payload, secrets.token_hex(32), algorithm="HS256")
-                for token in ("", changed, issue_token(service.settings, lifetime=-60)):
-                    call(
+                attempts = []
+                for label, token in (
+                    ("thiếu", ""),
+                    ("sai chữ ký", changed),
+                    ("hết hạn", issue_token(service.settings, lifetime=-60)),
+                ):
+                    _, event = call(
                         "POST",
                         "/api/v1/orders/102/pay",
                         401,
                         headers={"Authorization": "Bearer " + token if token else ""},
                     )
+                    check(not event["jwt_validated"], "Invalid JWT was accepted")
+                    attempts.append((label, event))
                 unchanged, _ = follow(shipped, "self")
                 check(unchanged == shipped, "Unauthorized operation changed state")
-                emit(
-                    "[CHECK] Dữ liệu sai=400; JWT thiếu/sai chữ ký/hết hạn=401; dữ liệu không đổi."
-                )
+                presentation.jwt_errors(attempts)
                 summary["checks"].append("errors_jwt")
 
-            validate_contract()
+            contract = validate_contract()
             remote = service.client.get("/openapi.json")
             check(
-                remote.status_code == 200 and remote.json() == validate_contract(),
+                remote.status_code == 200 and remote.json() == contract,
                 "Runtime contract differs",
             )
-            summary["checks"].append("openapi30")
-            emit(
-                "[CHECK] OpenAPI 3.0.3 YAML hợp lệ; contract khớp tài liệu HTTP đang phục vụ."
+            contract_path = ROOT / "openapi.yaml"
+            if not contract_path.is_file():
+                # Wheel đã cài dùng chính YAML được đóng gói cùng package.
+                contract_path = Path(__file__).with_name("openapi.yaml")
+            check(
+                contract_path.read_text(encoding="utf-8") == yaml_text(),
+                "Exported YAML differs from runtime contract",
             )
+            summary["openapi"] = {
+                "version": contract["openapi"],
+                "file": str(contract_path),
+            }
+            summary["checks"].append("openapi30")
+            presentation.contract(contract["openapi"], contract_path)
         check(
             service.cleanup_verified and not service.forced_stop,
             "Server cleanup failed",
@@ -184,9 +215,5 @@ def run_demo(*, scenario="all", output: Path | None = None, quiet=False):
             encoding="utf-8",
             newline="\n",
         )
-        if not quiet:
-            emit(
-                f"[KẾT QUẢ] {'ĐẠT' if summary['passed'] else 'CHƯA ĐẠT'} | Đóng server/cổng TCP: {'OK' if service.cleanup_verified else 'LỖI'}"
-            )
-            emit(f"[LOG] {output / 'summary.json'}")
+        presentation.finish(summary, output / "summary.json")
     return summary

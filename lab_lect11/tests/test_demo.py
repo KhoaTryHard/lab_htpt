@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -14,7 +16,10 @@ class DemoTests(unittest.TestCase):
     def test_live_full_demo_and_exact_slide_trace(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "full"
-            summary = run_demo(output=output, quiet=True)
+            console = io.StringIO()
+            with contextlib.redirect_stdout(console):
+                summary = run_demo(output=output)
+            text = console.getvalue()
             self.assertTrue(summary["passed"])
             self.assertTrue(summary["cleanup_verified"])
             self.assertFalse(summary["forced_stop"])
@@ -36,6 +41,38 @@ class DemoTests(unittest.TestCase):
             )
             for line in SAMPLE_LINES:
                 self.assertIn(line, server_lines)
+            self.assertIn("\n".join(SAMPLE_LINES), text)
+            self.assertNotIn("PID=", text)
+            self.assertLessEqual(len(text.splitlines()), 25)
+            responses = summary["responses"]
+            before, paid = responses[0]["body"], responses[1]["body"]
+            for label, order in [("Trước Pay", before), ("Sau Pay", paid)]:
+                for relation in ["pay", "cancel", "ship"]:
+                    if relation in order["_links"]:
+                        link = order["_links"][relation]
+                        self.assertIn(
+                            f"[HATEOAS] {label} ({order['status']}): {relation} "
+                            f"{{method={link['method']}, href={link['href']}}}",
+                            text,
+                        )
+            created = next(row for row in responses if row["event"]["status"] == 201)
+            self.assertIn(
+                f"id={created['body']['id']}; Location={created['headers']['location']}",
+                text,
+            )
+            self.assertEqual(
+                created["headers"]["location"],
+                created["body"]["_links"]["self"]["href"],
+            )
+            updated = next(row for row in responses if row["event"]["method"] == "PUT")
+            self.assertIn(f"customer={updated['body']['customer']}.", text)
+            for row in responses:
+                event = row["event"]
+                if event["path"].endswith(("/cancel", "/ship")):
+                    self.assertIn(f"_links={', '.join(row['body']['_links'])}.", text)
+            self.assertIn("thiếu=401, sai chữ ký=401, hết hạn=401", text)
+            self.assertIn("[OPENAPI] 3.0.3 YAML hợp lệ | File nộp: openapi.yaml", text)
+            self.assertEqual(Path(summary["openapi"]["file"]), ROOT / "openapi.yaml")
 
     def test_cli_default_utf8_under_legacy_environment(self):
         with tempfile.TemporaryDirectory():
@@ -48,7 +85,7 @@ class DemoTests(unittest.TestCase):
                 capture_output=True,
                 timeout=60,
             )
-            text = result.stdout.decode("utf-8")
+            text = result.stdout.decode("utf-8").replace("\r\n", "\n")
             self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
             positions = [text.index(line) for line in SAMPLE_LINES]
             self.assertEqual(positions, sorted(positions))
@@ -57,6 +94,14 @@ class DemoTests(unittest.TestCase):
             self.assertLessEqual(
                 len([line for line in text.splitlines() if line.strip()]), 25
             )
+            log_line = next(
+                line for line in text.splitlines() if line.startswith("[LOG] ")
+            )
+            log_path = Path(log_line.removeprefix("[LOG] "))
+            self.assertFalse(log_path.is_absolute())
+            summary = json.loads((ROOT / log_path).read_text(encoding="utf-8"))
+            self.assertTrue(summary["passed"] and summary["cleanup_verified"])
+            self.assertIn("\n".join(SAMPLE_LINES), text)
 
     def test_slide_only_quiet_cli_and_unicode_path(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -116,6 +161,51 @@ class DemoTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 run_demo(output=output, quiet=True)
             self.assertEqual(marker.read_text(), "keep")
+
+    def test_failed_create_validation_does_not_print_success(self):
+        from unittest.mock import patch
+
+        from order_service_lab.contract import validate_response
+
+        def reject_create(response, template, method):
+            if response.status_code == 201:
+                raise ValueError("Response contract failed")
+            return validate_response(response, template, method)
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "failure"
+            console = io.StringIO()
+            with (
+                contextlib.redirect_stdout(console),
+                patch(
+                    "order_service_lab.demo.validate_response",
+                    side_effect=reject_create,
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "Response contract failed"):
+                    run_demo(output=output)
+            self.assertNotIn("201 Created", console.getvalue())
+            self.assertIn("[KẾT QUẢ] CHƯA ĐẠT", console.getvalue())
+            summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+            self.assertFalse(summary["passed"])
+            self.assertTrue(summary["cleanup_verified"])
+
+    def test_presentation_handles_changed_link_urls_from_response(self):
+        from order_service_lab.presentation import Presentation
+
+        console = io.StringIO()
+        order = {
+            "status": "CREATED",
+            "_links": {
+                "pay": {"method": "POST", "href": "/api/v1/orders/907/custom-payment"}
+            },
+        }
+        with contextlib.redirect_stdout(console):
+            Presentation().links(order, "Trước Pay")
+        self.assertIn(
+            "method=POST, href=/api/v1/orders/907/custom-payment", console.getvalue()
+        )
+        self.assertNotIn("/102/", console.getvalue())
 
     def test_init_token_and_export_cli(self):
         with tempfile.TemporaryDirectory() as directory:

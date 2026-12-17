@@ -60,7 +60,10 @@ def main():
         raise RuntimeError("Missing default summary")
     from pathlib import Path
 
-    default = json.loads(Path(summary_path[0].strip()).read_text(encoding="utf-8"))
+    default_path = Path(summary_path[0].strip())
+    if not default_path.is_absolute():
+        default_path = ROOT / default_path
+    default = json.loads(default_path.read_text(encoding="utf-8"))
     if (
         not default["passed"]
         or not default["cleanup_verified"]
@@ -72,6 +75,8 @@ def main():
         cleanup_verified=True,
         nonempty_lines=len(text.splitlines()),
     )
+    if "\n".join(SAMPLE_LINES) not in text or "File nộp: openapi.yaml" not in text:
+        raise RuntimeError("Missing consecutive slide trace or exported YAML path")
     slide = json.loads(
         run(
             "slide39",

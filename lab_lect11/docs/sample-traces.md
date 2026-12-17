@@ -9,7 +9,7 @@ gọi HTTP thật. Các phần cần chứng minh là REST/HTTP, HATEOAS, JWT v�
 .\.venv\Scripts\python.exe -m order_service_lab
 ```
 
-## 2. Ba dòng mẫu slide 39
+## 2. Phần 1: mẫu slide 39 và HATEOAS (khoảng 1 phút)
 
 ```text
 [HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned.
@@ -22,30 +22,47 @@ pay trong response, gửi Bearer token, server xác minh JWT rồi chuyển PAID
 Xóa đơn PAID bị từ chối 409 đúng mẫu. GET kiểm tra cho thấy dữ liệu còn nguyên.
 Lúc này link pay/cancel/delete biến mất, chỉ còn chuyển trạng thái ship."
 
-"Mỗi dòng do server ghi sau xử lý; client đã kiểm tra HTTP response và đối chiếu
-request ID. Dòng pay giữ nguyên câu chữ slide, response thực tế là 200."
+Chỉ vào ba dòng `[HATEOAS]` ngay dưới mẫu:
 
-## 3. Bổ sung đủ yêu cầu chấm
+"Đây là link lấy từ hai response thật. Trước Pay, trạng thái CREATED có
+pay/cancel; sau Pay, PAID có ship. Mỗi link hiển thị method và href. Client gọi
+theo link server cung cấp. Dòng CHECK xác nhận lần xóa bị từ chối không đổi đơn."
 
-"POST tạo mới trả 201 và Location; PUT thay đủ dữ liệu đơn CREATED. Lặp PUT
-không tạo thêm đơn. DELETE thành công trả 200, đọc lại nhận 404. Dữ liệu sai
-trả 400 thay vì 422 mặc định của FastAPI."
+"Ba dòng mẫu giữ nguyên câu chữ slide; response của Pay thực tế là 200."
 
-"Cancel chuyển CREATED sang CANCELLED, có thể xóa. Ship chuyển PAID sang
-SHIPPED, sau đó chỉ có link xem. Client đi theo href và method server cung cấp."
+## 3. Phần 2: CRUD và chuyển trạng thái (khoảng 1 phút)
 
-"Token thiếu, sai chữ ký và hết hạn đều trả 401 trước xử lý body/nghiệp vụ.
-Server không giữ phiên đăng nhập. Khóa và JWT không xuất hiện trong trace."
+Chỉ lần lượt vào bốn dòng POST, PUT, DELETE, GET:
 
-## 4. Contract và kết quả
+"POST tạo đơn mới trả 201 và Location trỏ đến ID vừa tạo. PUT trả 200, thay
+customer thành Nguyễn Thị Bình. DELETE trả 200 và deleted=true. Đọc lại đúng
+URI đó nhận 404 vì tài nguyên đã xóa. Các giá trị trên màn hình là response thật."
 
-"File openapi.yaml là OpenAPI 3.0.3 được validator kiểm tra. Swagger và JSON/YAML
-dùng cùng contract; tests đối chiếu route và response thực tế. Cuối demo ĐẠT
-nghĩa là các bước đã kiểm tra thành công và server/cổng đã được đóng."
+Chỉ vào hai dòng Cancel và Ship:
+
+"Cancel chuyển CREATED sang CANCELLED, còn link delete. Ship chuyển PAID sang
+SHIPPED, chỉ còn self/collection để xem. Như vậy có đủ Pay, Cancel, Ship và
+_links thay đổi theo trạng thái."
+
+## 4. Phần 3: lỗi, JWT và OpenAPI (khoảng 1 phút)
+
+"Body có items rỗng nhận 400 Bad Request. Token hợp lệ đã được xác minh ở
+bước Pay. Ba ca thiếu token, sai chữ ký và hết hạn đều nhận 401; dữ liệu không đổi."
+
+"Dòng OPENAPI chỉ file openapi.yaml của bộ nộp, phiên bản 3.0.3 đã qua validator.
+Contract mô tả endpoint, method, request/response và bearerAuth. Cuối demo ĐẠT
+nghĩa là các bước kiểm tra thành công, server/cổng đã đóng."
+
+Nếu giảng viên muốn xem contract, mở **`openapi.yaml`**, chỉ `openapi: 3.0.3`,
+`paths`, `components.securitySchemes.bearerAuth` và ví dụ `_links`.
 
 Mở báo cáo PDF khi cần đối chiếu rubric **35% / 25% / 25% / 15%**.
 `docs/demo-output.txt` là output đã chạy; `docs/demo-evidence.json` chứa đầy đủ
-response và trace. PID/cổng/request ID/thời điểm thay đổi mỗi lần chạy.
+response và trace. `[LOG]` là đường dẫn tương đối từ thư mục chạy; PID/cổng/
+request ID/thời điểm nằm trong hồ sơ này, thay đổi mỗi lần chạy.
+
+Khi nộp: chọn nguyên **`output/submission/lab_lect11`**; dùng README trong đó
+để cài/chạy. Không cần mở Swagger hoặc chạy công cụ tạo lại hồ sơ trong buổi trình bày.
 
 ## 5. Câu hỏi thường gặp
 

@@ -184,7 +184,7 @@ def main():
                 index += 1
             story.append(Paragraph(inline(" ".join(paragraph)), body))
     story.append(Paragraph("Kết quả kiểm chứng của phiên bản bàn giao", heading))
-    text = f"Thời điểm: {evidence['verified_at']}. Python {evidence['python']}. {evidence['checks']['tests']['total']} tests đạt; demo mặc định và slide39 đạt; cleanup, OpenAPI 3.0.3, lint, format, cú pháp và dependency đều đạt. Bằng chứng cùng SHA-256 source: docs/verification.json."
+    text = f"Thời điểm: {evidence['verified_at']}. Python {evidence['python']}. {evidence['checks']['tests']['total']} tests đạt; demo mặc định {evidence['checks']['default_demo']['nonempty_lines']} dòng và slide39 đạt; cleanup, OpenAPI 3.0.3, lint, format, cú pháp và dependency đều đạt. Bằng chứng cùng SHA-256 source: docs/verification.json."
     story.append(Paragraph(inline(text), body))
 
     def footer(canvas, document):

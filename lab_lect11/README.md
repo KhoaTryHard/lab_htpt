@@ -3,7 +3,7 @@
 Python **3.12+**, FastAPI và một server HTTP thật. Bài theo **slide 38-39,
 trang PDF 43-44** của `Lect11_web_services_soa.pdf`, giảng viên Lê Hà Thanh.
 
-## 1. Cài và chạy trình bày
+## 1. Cài một lần, chạy một lệnh
 
 Mở PowerShell trong `lab_lect11`:
 
@@ -13,11 +13,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m order_service_lab
 ```
 
-Demo không cần nhập thêm. Chương trình mở server ở cổng localhost còn trống,
-tạo dữ liệu mẫu, cấp JWT, gửi HTTP thật rồi tự đóng server/cổng TCP.
+Những lần sau chỉ chạy lệnh cuối. Demo tự mở server, cấp JWT, gửi HTTP thật và
+đóng server/cổng TCP; không cần nhập thêm hoặc mở terminal thứ hai.
 Linux/macOS thay `.venv\Scripts\python.exe` bằng `.venv/bin/python`.
 
-Ba dòng đầu tiên của phần nghiệp vụ giữ đúng mẫu giảng viên:
+## 2. Trình bày ba phần trong 3-5 phút
+
+Output gồm **22 dòng**, chia ba phần. Giữ nguyên ba dòng mẫu slide 39 liên tiếp:
 
 ```text
 [HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned.
@@ -25,15 +27,29 @@ Ba dòng đầu tiên của phần nghiệp vụ giữ đúng mẫu giảng viê
 [HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order.
 ```
 
-Đơn 102 ban đầu `CREATED`; client thanh toán qua link `pay` server trả về.
-Sau lỗi xóa, client đọc lại và xác minh đơn còn nguyên ở trạng thái `PAID`.
-Dòng thanh toán giữ nguyên định dạng slide; HTTP response thực tế là **200**.
-Trace do server tạo sau xử lý, demo chuyển tiếp trace đã đối chiếu response.
+| Phần trên màn hình | Điều cần giải thích |
+|---|---|
+| 1. Mẫu slide và HATEOAS | Đơn 102: GET → Pay → xóa bị 409; vẫn PAID. Ba dòng sau hiện `method/href` của pay, cancel trước Pay và ship sau Pay. |
+| 2. CRUD và chuyển trạng thái | POST=201 kèm Location; PUT/DELETE=200; GET sau xóa=404. Cancel → CANCELLED, Ship → SHIPPED, link còn lại đúng trạng thái. |
+| 3. Lỗi, JWT và OpenAPI | Body sai=400; JWT thiếu/sai chữ ký/hết hạn=401 và dữ liệu không đổi. Mở `openapi.yaml` khi giảng viên yêu cầu contract. |
 
-Phần tiếp theo kiểm chứng POST=201 kèm Location; PUT/DELETE=200;
-400/404/409; Cancel, Ship; JWT thiếu/sai/hết hạn=401 và contract OpenAPI 3.0.3.
-Cuối output có **ĐẠT**, xác nhận đóng server và đường dẫn `summary.json`.
-PID, cổng, thời điểm và request ID thay đổi theo lần chạy.
+Mọi kết quả lấy từ response/trace đã kiểm tra. Dòng Pay giữ nguyên câu chữ slide;
+HTTP response thực tế là **200**. Các link có nhãn **Trước Pay/Sau Pay** là
+hai response tại hai thời điểm, giúp thấy link chuyển trạng thái thay đổi.
+Cuối demo phải có **ĐẠT** và đóng server/cổng TCP **OK**.
+Chi tiết lời nói: [kịch bản trình bày](docs/sample-traces.md).
+
+## 3. Nộp nguyên một thư mục
+
+Nộp **`output/submission/lab_lect11`** đã kiểm chứng độc lập. Thư mục có source,
+tests, requirements, `openapi.yaml`, README, báo cáo PDF và bằng chứng có hash.
+Không cần nộp venv, cache, log runtime hay slide/giáo trình nguồn.
+
+Trong bộ nộp, cài và chạy đúng ba lệnh ở mục 1. File báo cáo nằm tại
+`output/pdf/lab11-design-report.pdf`; output tham khảo tại `docs/demo-output.txt`.
+Không cần chạy lại các công cụ xuất bài trước khi nộp bộ đã bàn giao.
+
+## Tham khảo: demo riêng và bằng chứng
 
 ```powershell
 # Chỉ chạy mẫu slide 39
@@ -45,9 +61,11 @@ PID, cổng, thời điểm và request ID thay đổi theo lần chạy.
 `--output-dir <dir>` chọn thư mục mới, không ghi đè thư mục đã có.
 Lỗi trả exit code 1; Ctrl+C trả 130 và thu hồi tiến trình con.
 Mỗi lần demo có `summary.json`, `server/trace.jsonl`, `server/server.log`.
+Đường dẫn `[LOG]` tính từ thư mục chạy. PID, cổng, thời điểm và request ID chỉ
+nằm trong bằng chứng chi tiết; chúng thay đổi theo lần chạy.
 `server/runtime.json` chứa khóa cục bộ, thuộc dữ liệu chạy và không nằm trong bộ nộp.
 
-## 2. API và quy tắc trạng thái
+## Tham khảo: API và quy tắc trạng thái
 
 Mọi `/api/v1/orders...` cần `Authorization: Bearer <JWT>`.
 
@@ -85,7 +103,7 @@ GET không đổi tài nguyên; PUT lặp lại giữ cùng trạng thái; DELET
 Trạng thái nằm trong RAM, reset khi mở server mới. Một khóa bảo vệ thao tác
 kiểm tra/cập nhật; lab chạy **một worker**, không cấu hình nhiều worker chia RAM riêng.
 
-## 3. Chạy thủ công và Swagger UI
+## Tham khảo: chạy thủ công và Swagger UI
 
 Terminal 1:
 
@@ -115,7 +133,7 @@ Token HS256 có `sub/iat/exp/iss/aud`, hạn 15 phút; khóa ngẫu nhiên 256 b
 CLI cấp token là tiện ích lab có quyền đọc cấu hình, không phải dịch vụ đăng nhập.
 Không có phân quyền theo người dùng hoặc tích hợp thanh toán/vận chuyển thật.
 
-## 4. OpenAPI 3.0 và kiểm thử
+## Tham khảo: OpenAPI, kiểm thử và tạo lại hồ sơ
 
 [`openapi.yaml`](openapi.yaml) là file xuất để nộp. Nguồn contract nằm trong
 package; `/openapi.json`, `/openapi.yaml` và Swagger dùng cùng nội dung.
@@ -141,13 +159,11 @@ Tạo lại bằng chứng, PDF và bộ nộp:
 .\.venv\Scripts\python.exe tools/prepare_submission.py
 ```
 
-Nộp nguyên thư mục **`output/submission/lab_lect11`**. Có source, tests,
-dependency đã khóa phiên bản, YAML, README, báo cáo PDF, bằng chứng và SHA256SUMS.json.
-Tạo venv/cài requirements bên trong bộ nộp rồi chạy lệnh ở mục 1.
-Bản xuất yêu cầu thư mục mới; khi xuất lại hãy dùng `--output-dir` khác.
-Source khác hash đã kiểm chứng sẽ bị từ chối xuất; PDF cũ cũng bị phát hiện.
+Bản xuất yêu cầu thư mục mới; khi xuất lại hãy dùng `--output-dir` khác hoặc
+chuyển bộ xuất cũ sang thư mục tạm trước khi xuất bộ cuối. Source khác hash đã
+kiểm chứng sẽ bị từ chối xuất; PDF cũ cũng bị phát hiện.
 
-## 5. Hồ sơ đối chiếu rubric
+## Tham khảo: hồ sơ đối chiếu rubric
 
 - [Báo cáo thiết kế](docs/design-report.md) và [PDF](output/pdf/lab11-design-report.pdf).
 - [Lời trình bày 3-5 phút](docs/sample-traces.md).

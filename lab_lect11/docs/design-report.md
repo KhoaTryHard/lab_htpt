@@ -79,11 +79,13 @@ Demo chuẩn bị đơn 102 CREATED, cấp token hợp lệ rồi gửi GET, POS
 
 Dòng POST giữ nguyên mẫu slide; response HTTP thực tế vẫn là 200 OK. GET đầu có link pay/cancel; sau Pay, payload PAID chỉ còn link chuyển trạng thái ship. GET kiểm chứng sau DELETE xác nhận đơn 102 vẫn PAID và toàn bộ biểu diễn không đổi. Bằng chứng JSON có event server, status thực, jwt_validated, request ID và response từng bước.
 
-Demo đầy đủ bổ sung tạo/sửa/xóa, lặp PUT, đọc tài nguyên bị xóa, Cancel, Ship, body sai và JWT lỗi. Terminal trình bày ngắn bằng tiếng Việt, giữ trace tiếng Anh theo slide. Log chi tiết và summary lưu riêng từng lần chạy, không cần đọc toàn bộ log khi thuyết trình.
+Demo mặc định gồm 22 dòng, chia ba phần để trình bày trong 3-5 phút. Phần 1 giữ ba dòng mẫu liên tiếp, sau đó hiện method/href của pay và cancel ở response CREATED trước Pay, cùng ship ở response PAID sau Pay. Nhãn Trước Pay/Sau Pay chỉ hai response tại hai thời điểm; CHECK xác nhận xóa bị từ chối không làm mất đơn. Phần 2 hiện từng request POST/PUT/DELETE/GET với status, ID, Location hoặc trường được thay đổi; Cancel và Ship hiển thị trạng thái cùng các link còn lại. Phần 3 hiện body sai nhận 400, ba lỗi JWT nhận 401 và vị trí file openapi.yaml đã được kiểm định.
+
+Định dạng trình bày tách khỏi điều phối kịch bản. Dữ liệu hiển thị được đọc từ response/trace đã kiểm tra; mọi dòng thành công chỉ xuất sau kiểm tra tương ứng. Kiểm tra lặp PUT tiếp tục thực hiện nội bộ. PID và cổng nằm trong summary, đường dẫn LOG mặc định tương đối theo thư mục chạy. Server log và response đầy đủ vẫn được lưu riêng để giải thích khi cần, không xen vào màn hình trình bày.
 
 ## 8. Kiểm thử và bàn giao
 
-Tests kiểm tra biên dữ liệu, tính tổng, snapshot độc lập, mọi chuyển trạng thái cấm, HATEOAS, idempotency và tranh chấp Pay/Delete. HTTP tests dùng tiến trình server thật, kiểm tra CRUD/status, JWT bảo vệ đủ endpoint, malformed JSON trả 400, response khớp schema và không lộ token trong trace. Demo tests kiểm tra ba dòng slide, UTF-8 trên môi trường legacy, đường dẫn tiếng Việt và cleanup khi có lỗi/Ctrl+C.
+Tests kiểm tra biên dữ liệu, tính tổng, snapshot độc lập, mọi chuyển trạng thái cấm, HATEOAS, idempotency và tranh chấp Pay/Delete. HTTP tests dùng tiến trình server thật, kiểm tra CRUD/status, JWT bảo vệ đủ endpoint, malformed JSON trả 400, response khớp schema và không lộ token trong trace. Demo tests đối chiếu link, customer và Location được trình bày với response thật, kiểm tra ba dòng mẫu liên tiếp, giới hạn 25 dòng, đường dẫn LOG tương đối, UTF-8 và cleanup khi lỗi/Ctrl+C. Một ca lỗi kiểm tra response xác nhận chương trình không in thành công trước khi kiểm chứng xong.
 
 Quy trình verify chạy tests có số lượng lớn hơn 0, demo mặc định, demo riêng slide39, contract validator, Ruff, cú pháp và pip check. Kết quả có hash source để phát hiện bằng chứng cũ. Bộ nộp được xuất theo danh sách cho phép và SHA256SUMS.json; không chứa venv, cache, khóa runtime hoặc giáo trình nguồn.
 

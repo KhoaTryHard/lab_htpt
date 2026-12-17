@@ -1,14 +1,22 @@
-[LAB 11] RESTful Order Service | HTTP thật | server PID=10900
-[1] Trace mẫu giảng viên - slide 39
+[LAB 11] RESTful Order Management Service
+[1] Mẫu slide 39 và HATEOAS
 [HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned.
 [HTTP POST /api/v1/orders/102/pay] -> JWT Validated | State Updated to PAID.
 [HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order.
-[CHECK] Đơn 102 vẫn PAID; chỉ còn link chuyển trạng thái ship.
-[2] CRUD và HATEOAS: client đi theo link server trả về
-[CHECK] POST=201 + Location; PUT=200 (lặp lại giữ nguyên); DELETE=200; đọc lại=404.
-[CHECK] Cancel -> CANCELLED (được xóa); Ship -> SHIPPED (chỉ xem).
-[3] Xử lý lỗi và bộ lọc JWT
-[CHECK] Dữ liệu sai=400; JWT thiếu/sai chữ ký/hết hạn=401; dữ liệu không đổi.
-[CHECK] OpenAPI 3.0.3 YAML hợp lệ; contract khớp tài liệu HTTP đang phục vụ.
+[HATEOAS] Trước Pay (CREATED): pay {method=POST, href=/api/v1/orders/102/pay}
+[HATEOAS] Trước Pay (CREATED): cancel {method=POST, href=/api/v1/orders/102/cancel}
+[HATEOAS] Sau Pay (PAID): ship {method=POST, href=/api/v1/orders/102/ship}
+[CHECK] Sau DELETE 409: đơn 102 vẫn PAID; dữ liệu không đổi.
+[2] CRUD và chuyển trạng thái
+[HTTP POST /api/v1/orders] -> 201 Created | id=103; Location=/api/v1/orders/103
+[HTTP PUT /api/v1/orders/103] -> 200 OK | customer=Nguyễn Thị Bình.
+[HTTP DELETE /api/v1/orders/103] -> 200 OK | deleted=true.
+[HTTP GET /api/v1/orders/103] -> 404 Not Found | Order not found.
+[HTTP POST /api/v1/orders/104/cancel] -> 200 OK | CREATED -> CANCELLED; _links=self, collection, delete.
+[HTTP POST /api/v1/orders/102/ship] -> 200 OK | PAID -> SHIPPED; _links=self, collection.
+[3] Lỗi, JWT và OpenAPI 3.0
+[HTTP POST /api/v1/orders] -> 400 Bad Request | Invalid request data.
+[JWT] thiếu=401, sai chữ ký=401, hết hạn=401 (Unauthorized); dữ liệu không đổi.
+[OPENAPI] 3.0.3 YAML hợp lệ | File nộp: openapi.yaml
 [KẾT QUẢ] ĐẠT | Đóng server/cổng TCP: OK
-[LOG] C:\Users\LENOVO\.codex\worktrees\lab11-rest-openapi\lab_htpt\lab_lect11\runs\demo-20261217-232410-1e70b4\summary.json
+[LOG] runs/demo-20261217-234149-533f45/summary.json
