@@ -1,0 +1,19 @@
+{"time_ns": 1797525317082907600, "pid": 6368, "role": "CLIENT_2", "event": "ready", "ttl": 3.0}
+{"time_ns": 1797525317370474000, "pid": 6368, "role": "CLIENT_2", "event": "command", "op": "OPEN"}
+{"time_ns": 1797525317371011400, "pid": 6368, "role": "CLIENT_2", "event": "rpc_send", "request_id": "589f25b3116041ed91cf9824ddf5abce", "op": "LOOKUP"}
+{"time_ns": 1797525317377027600, "pid": 6368, "role": "CLIENT_2", "event": "rpc_receive", "request_id": "589f25b3116041ed91cf9824ddf5abce", "op": "LOOKUP", "ok": true}
+{"time_ns": 1797525317377027600, "pid": 6368, "role": "CLIENT_2", "event": "rpc_send", "request_id": "16479b415f3c441ba4506803f967c0fc", "op": "GETATTR"}
+{"time_ns": 1797525317389572400, "pid": 6368, "role": "CLIENT_2", "event": "rpc_receive", "request_id": "16479b415f3c441ba4506803f967c0fc", "op": "GETATTR", "ok": true}
+{"time_ns": 1797525317390567900, "pid": 6368, "role": "CLIENT_2", "event": "rpc_send", "request_id": "319c3737dd344fa0843772fd0de208f6", "op": "READ"}
+{"time_ns": 1797525317416215400, "pid": 6368, "role": "CLIENT_2", "event": "rpc_receive", "request_id": "319c3737dd344fa0843772fd0de208f6", "op": "READ", "ok": true}
+{"time_ns": 1797525317417217400, "pid": 6368, "role": "CLIENT_2", "event": "cache_open", "handle": "0x281279B589879E0B", "mtime": 1797525316708057600, "refetched": true}
+{"time_ns": 1797525317417217400, "pid": 6368, "role": "CLIENT_2", "event": "command_complete", "op": "OPEN"}
+{"time_ns": 1797525317417217400, "pid": 6368, "role": "CLIENT_2", "event": "command", "op": "WRITE"}
+{"time_ns": 1797525317417217400, "pid": 6368, "role": "CLIENT_2", "event": "write_buffered", "handle": "0x281279B589879E0B", "size": 390}
+{"time_ns": 1797525317418331900, "pid": 6368, "role": "CLIENT_2", "event": "command_complete", "op": "WRITE"}
+{"time_ns": 1797525317436942500, "pid": 6368, "role": "CLIENT_2", "event": "command", "op": "CLOSE"}
+{"time_ns": 1797525317436942500, "pid": 6368, "role": "CLIENT_2", "event": "rpc_send", "request_id": "5de6bd15862246e0988544dd36373d79", "op": "WRITE"}
+{"time_ns": 1797525317484284000, "pid": 6368, "role": "CLIENT_2", "event": "rpc_receive", "request_id": "5de6bd15862246e0988544dd36373d79", "op": "WRITE", "ok": true}
+{"time_ns": 1797525317485285000, "pid": 6368, "role": "CLIENT_2", "event": "cache_close", "handle": "0x281279B589879E0B", "flushed": true, "mtime": 1797525317482287000}
+{"time_ns": 1797525317485285000, "pid": 6368, "role": "CLIENT_2", "event": "command_complete", "op": "CLOSE"}
+{"time_ns": 1797525320522502600, "pid": 6368, "role": "CLIENT_2", "event": "stopped"}

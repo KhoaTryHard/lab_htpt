@@ -14,6 +14,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
 | [lab_lect8](lab_lect8/README.md) | Gossip và quorum | 5 replica TCP, Gifford voting, Push-Pull hai giây, tombstone, demo và báo cáo |
 | [lab_lect9](lab_lect9/README.md) | Security: Secure RPC và KDC | 3 tiến trình TCP, Needham-Schroeder, AES-CBC, HMAC-SHA256, nonce chống phát lại, demo và báo cáo |
+| [lab_lect12](lab_lect12/README.md) | Distributed File Systems | Server và 3 client TCP, FileHandle/VFS, Close-to-Open/TTL, chunk replication 2x, recovery và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
 
@@ -130,6 +131,19 @@ Pop-Location
 Demo tự chạy ba tiến trình Client/KDC/Bob, trình bày trace slide 40, sửa gói tin
 và phát lại bị từ chối. Xem [hướng dẫn Lab 9](lab_lect9/README.md) để chạy ba
 terminal độc lập, đọc báo cáo PDF và xuất thư mục nộp bài có hash.
+
+### Lab 12 — Distributed File System Simulator
+
+```powershell
+Push-Location lab_lect12
+python -m dfs_lab
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+Python 3.12+, chỉ dùng thư viện chuẩn. Demo tự mở server cùng ba client TCP,
+trình bày cache Close-to-Open/TTL và khôi phục hai replica chunk khi DataNode lỗi.
+Xem [hướng dẫn Lab 12](lab_lect12/README.md) để đọc báo cáo, xem trace và xuất bộ nộp độc lập.
 
 ## Kiểm tra đã ghi nhận khi gom repo
 

@@ -1,0 +1,26 @@
+LAB 12 - Distributed File System (NFS/HDFS Protocol) Simulator
+[ARCH] SERVER PID=3664 | CLIENT_1 PID=39124 | CLIENT_2 PID=6368 | CLIENT_3 PID=18212
+--- 1. File Handle, Close-to-Open và TTL ---
+[CLIENT_1] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x281279B589879E0B.
+[CLIENT_1] OPEN -> Fetched Attributes (mtime=1797525316708057600). Cached locally.
+[CLIENT_2] WRITE buffered locally -> Server file unchanged until CLOSE.
+[CLIENT_2] WRITE FileHandle 0x281279B589879E0B -> Modified server file (mtime=1797525317482287000).
+[SERVER] RPC WRITE acknowledged after storing two replicas of every new chunk.
+[CLIENT_1] READ -> TTL valid. Cached old version (stale read allowed).
+[CLIENT_3] OPEN -> GETATTR despite valid TTL; fetched new version after CLIENT_2 CLOSE.
+[CLIENT_1] Waiting 2.81s for the real monotonic TTL to expire...
+[CLIENT_1] READ -> TTL expired. Re-validated mtime (1797525317482287000 != 1797525316708057600). Local cache invalidated!
+--- 2. Chunk slicing, 2x replication và phục hồi ---
+[HDFS_MASTER] 390 bytes -> 7 chunks (chunk_size=64 bytes).
+[HDFS_MASTER] Chunks 105, 106, 107, 108, 109, 110, 111 -> DataNode_1 + DataNode_2 (2x verified on disk).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 105 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 106 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 107 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 108 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 109 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 110 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 111 to DataNode_3 (2x restored).
+[CLIENT_3] Fresh READ after failure -> Full file matches SHA-256; DataNode_1 + DataNode_3.
+[KẾT QUẢ] ĐẠT
+[CLEANUP] Server và ba client đã dừng; cổng TCP đã đóng.
+[EVIDENCE] C:\Users\LENOVO\AppData\Local\Temp\lab12-verify-swd007nz\demo\summary.json

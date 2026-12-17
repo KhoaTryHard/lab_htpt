@@ -1,0 +1,31 @@
+test_clean_close_sends_no_write_and_closed_file_cannot_be_read (test_client.ClientCacheTests.test_clean_close_sends_no_write_and_closed_file_cannot_be_read) ... ok
+test_disconnected_server_cannot_silently_validate_old_cache (test_client.ClientCacheTests.test_disconnected_server_cannot_silently_validate_old_cache) ... ok
+test_expired_but_unchanged_mtime_does_not_refetch_bytes (test_client.ClientCacheTests.test_expired_but_unchanged_mtime_does_not_refetch_bytes) ... ok
+test_failed_close_keeps_dirty_open_cache (test_client.ClientCacheTests.test_failed_close_keeps_dirty_open_cache) ... ok
+test_open_revalidates_before_ttl_expiry (test_client.ClientCacheTests.test_open_revalidates_before_ttl_expiry) ... ok
+test_stale_read_within_ttl_then_invalidate_after_expiry (test_client.ClientCacheTests.test_stale_read_within_ttl_then_invalidate_after_expiry) ... ok
+test_write_is_local_until_close_and_own_dirty_reads_survive_expiry (test_client.ClientCacheTests.test_write_is_local_until_close_and_own_dirty_reads_survive_expiry) ... ok
+test_bad_requests_do_not_crash_server (test_integration.ProcessIntegrationTests.test_bad_requests_do_not_crash_server) ... ok
+test_cli_all_scenarios_quiet_json_and_nonempty_output_protection (test_integration.ProcessIntegrationTests.test_cli_all_scenarios_quiet_json_and_nonempty_output_protection) ... ok
+test_failed_demo_has_non_success_summary_and_no_child_processes (test_integration.ProcessIntegrationTests.test_failed_demo_has_non_success_summary_and_no_child_processes) ... ok
+test_interrupt_is_recorded_and_cleans_up (test_integration.ProcessIntegrationTests.test_interrupt_is_recorded_and_cleans_up) ... ok
+test_isolated_client_caches_and_concurrent_server_writes (test_integration.ProcessIntegrationTests.test_isolated_client_caches_and_concurrent_server_writes) ... ok
+test_live_demo_matches_slide_and_has_correlated_rpc_evidence (test_integration.ProcessIntegrationTests.test_live_demo_matches_slide_and_has_correlated_rpc_evidence) ... ok
+test_server_disconnect_produces_error_and_cleanup (test_integration.ProcessIntegrationTests.test_server_disconnect_produces_error_and_cleanup) ... ok
+test_data_rejects_invalid_base64_and_non_string (test_protocol.ProtocolTests.test_data_rejects_invalid_base64_and_non_string) ... ok
+test_fragmented_header_and_payload (test_protocol.ProtocolTests.test_fragmented_header_and_payload) ... ok
+test_invalid_lengths_json_and_truncated_connection (test_protocol.ProtocolTests.test_invalid_lengths_json_and_truncated_connection) ... ok
+test_timeout_and_mismatched_request_id (test_protocol.ProtocolTests.test_timeout_and_mismatched_request_id) ... ok
+test_chunk_boundaries_and_binary_round_trip (test_storage.StorageTests.test_chunk_boundaries_and_binary_round_trip) ... ok
+test_corrupt_replica_is_skipped_and_not_reported_healthy (test_storage.StorageTests.test_corrupt_replica_is_skipped_and_not_reported_healthy) ... ok
+test_failed_node_files_cannot_be_used_as_source (test_storage.StorageTests.test_failed_node_files_cannot_be_used_as_source) ... ok
+test_failed_write_preserves_old_bytes_attributes_and_metadata (test_storage.StorageTests.test_failed_write_preserves_old_bytes_attributes_and_metadata) ... ok
+test_insufficient_nodes_rejects_write_without_commit (test_storage.StorageTests.test_insufficient_nodes_rejects_write_without_commit) ... ok
+test_invalid_paths_handles_and_unknown_file (test_storage.StorageTests.test_invalid_paths_handles_and_unknown_file) ... ok
+test_lookup_shared_handle_and_monotonic_mtime (test_storage.StorageTests.test_lookup_shared_handle_and_monotonic_mtime) ... ok
+test_recovery_copies_all_chunks_to_third_directory (test_storage.StorageTests.test_recovery_copies_all_chunks_to_third_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 23.069s
+
+OK
