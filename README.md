@@ -14,6 +14,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
 | [lab_lect8](lab_lect8/README.md) | Gossip và quorum | 5 replica TCP, Gifford voting, Push-Pull hai giây, tombstone, demo và báo cáo |
 | [lab_lect9](lab_lect9/README.md) | Security: Secure RPC và KDC | 3 tiến trình TCP, Needham-Schroeder, AES-CBC, HMAC-SHA256, nonce chống phát lại, demo và báo cáo |
+| [lab_lect10](lab_lect10/README.md) | Secure Group Multicast và ABAC | LKH nhị phân, 9 tiến trình TCP, AES-256-GCM, ABAC, demo slide 39 và báo cáo |
 | [lab_lect11](lab_lect11/README.md) | RESTful Web Service và OpenAPI | FastAPI, CRUD đơn hàng, JWT Bearer, HATEOAS Pay/Cancel/Ship, OpenAPI 3.0.3, demo và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
@@ -131,6 +132,22 @@ Pop-Location
 Demo tự chạy ba tiến trình Client/KDC/Bob, trình bày trace slide 40, sửa gói tin
 và phát lại bị từ chối. Xem [hướng dẫn Lab 9](lab_lect9/README.md) để chạy ba
 terminal độc lập, đọc báo cáo PDF và xuất thư mục nộp bài có hash.
+
+### Lab 10 — Secure Group Multicast và ABAC
+
+```powershell
+Push-Location lab_lect10
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m secure_group_lab
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Pop-Location
+```
+
+Demo chạy Key Server và tám client TCP, giữ output mẫu slide 39 với Join ba
+block và Leave sáu block mã hóa thật. Kiểm chứng Join/Leave secrecy bằng
+AES-GCM và ABAC theo role, action, giờ server. Xem [hướng dẫn Lab 10](lab_lect10/README.md)
+để đọc báo cáo và xuất bộ source nộp bài độc lập.
 
 ### Lab 11 — RESTful Order Management và OpenAPI
 

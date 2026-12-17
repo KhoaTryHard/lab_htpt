@@ -1,0 +1,7 @@
+{"time": "2026-12-17T17:02:38.571909+00:00", "event": "INITIALIZED", "capacity": 2, "height": 1}
+{"time": "2026-12-17T17:02:38.780318+00:00", "event": "CONNECTED", "member": 1}
+{"time": "2026-12-17T17:02:39.022568+00:00", "event": "CONNECTED", "member": 2}
+{"time": "2026-12-17T17:02:39.023569+00:00", "event": "ABAC", "member": 1, "role": "Publisher", "action": "MULTICAST", "evaluated_time": "19:00:00", "allowed": false, "reason": "TIME_DENIED"}
+{"time": "2026-12-17T17:02:39.025566+00:00", "event": "CONNECTION_CLOSED", "member": 1, "reason": "EOFError"}
+{"time": "2026-12-17T17:02:39.039663+00:00", "event": "CONNECTION_CLOSED", "member": 2, "reason": "EOFError"}
+{"time": "2026-12-17T17:02:39.057408+00:00", "event": "STOPPED"}

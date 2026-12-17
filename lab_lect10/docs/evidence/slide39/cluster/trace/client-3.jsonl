@@ -1,0 +1,3 @@
+{"time": "2026-12-17T17:02:37.713919+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
+{"time": "2026-12-17T17:02:37.720466+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 3, "decrypted_blocks": 1, "root": "096f2cecf7cfa4ab63626668483929da645ca17302d87cd5854d55ad21221247"}
+{"time": "2026-12-17T17:02:37.724773+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin sau khi Client_7 rời", "epoch": 3}

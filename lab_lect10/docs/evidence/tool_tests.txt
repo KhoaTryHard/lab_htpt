@@ -1,0 +1,13 @@
+test_new_evidence_replaces_all_old_files (test_submission_tools.EvidencePublicationTests.test_new_evidence_replaces_all_old_files) ... ok
+test_refuses_publication_from_source_directory (test_submission_tools.EvidencePublicationTests.test_refuses_publication_from_source_directory) ... ok
+test_accepts_exact_files_and_hashes (test_submission_tools.ManifestTests.test_accepts_exact_files_and_hashes) ... ok
+test_rejects_changed_content (test_submission_tools.ManifestTests.test_rejects_changed_content) ... ok
+test_rejects_empty_manifest_and_invalid_digest (test_submission_tools.ManifestTests.test_rejects_empty_manifest_and_invalid_digest) ... ok
+test_rejects_missing_file (test_submission_tools.ManifestTests.test_rejects_missing_file) ... ok
+test_rejects_path_escape_and_noncanonical_names (test_submission_tools.ManifestTests.test_rejects_path_escape_and_noncanonical_names) ... ok
+test_rejects_unlisted_file (test_submission_tools.ManifestTests.test_rejects_unlisted_file) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.067s
+
+OK

@@ -1,0 +1,18 @@
+LAB 10 - SECURE GROUP MULTICAST & ABAC
+Kết quả: ĐẠT
+Cây 8 lá, h=3; TCP; AES-256-GCM. Giờ kiểm thử server: 10:00 UTC+7.
+Join Client_3: 3 block mã hóa thực tế.
+Leave Client_7: 6 block mã hóa thực tế.
+Trước Leave: client [1, 2, 3, 4, 5, 6, 7, 8] giải mã đúng "Xin chào nhóm".
+Sau Leave: client [1, 2, 3, 4, 5, 6, 8] giải mã đúng "Tin sau khi Client_7 rời".
+ĐẠT: Client_3 không đọc được tin trước Join (InvalidTag).
+ĐẠT: Client_7 không đọc được tin sau Leave (InvalidTag).
+ABAC: Publisher, Action=MULTICAST, 08:00:00 <= Time <= 18:00:00.
+[ABAC] Client_1 | Publisher | MULTICAST | 10:00 -> ALLOW: đã giao tin.
+[ABAC] Client_2 | Subscriber | MULTICAST | 10:00 -> DENY: không phát tin.
+[ABAC] Client_1 | Publisher | WRITE | 10:00 -> DENY: không phát tin.
+[ABAC] Client_1 | Publisher | MULTICAST | 19:00 -> DENY: không phát tin.
+GCM từ chối ciphertext bị sửa: True.
+Đóng tiến trình và cổng TCP: ĐẠT.
+Chi tiết: summary.json
+Console: console.txt
