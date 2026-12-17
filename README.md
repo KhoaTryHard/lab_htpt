@@ -16,6 +16,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect9](lab_lect9/README.md) | Security: Secure RPC và KDC | 3 tiến trình TCP, Needham-Schroeder, AES-CBC, HMAC-SHA256, nonce chống phát lại, demo và báo cáo |
 | [lab_lect10](lab_lect10/README.md) | Secure Group Multicast và ABAC | LKH nhị phân, 9 tiến trình TCP, AES-256-GCM, ABAC, demo slide 39 và báo cáo |
 | [lab_lect11](lab_lect11/README.md) | RESTful Web Service và OpenAPI | FastAPI, CRUD đơn hàng, JWT Bearer, HATEOAS Pay/Cancel/Ship, OpenAPI 3.0.3, demo và báo cáo |
+| [lab_lect12](lab_lect12/README.md) | Distributed File Systems | Server và 3 client TCP, FileHandle/VFS, Close-to-Open/TTL, chunk replication 2x, recovery và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
 
@@ -163,6 +164,19 @@ Pop-Location
 Demo gọi HTTP thật, trình bày đúng ba dòng trace slide 39 cho đơn 102, rồi kiểm
 chứng CRUD, HATEOAS, JWT và OpenAPI 3.0.3. Xem [hướng dẫn Lab 11](lab_lect11/README.md)
 để thử Swagger, đọc báo cáo PDF và xuất thư mục nộp đã kiểm chứng độc lập.
+
+### Lab 12 — Distributed File System Simulator
+
+```powershell
+Push-Location lab_lect12
+python -m dfs_lab
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+Python 3.12+, chỉ dùng thư viện chuẩn. Demo tự mở server cùng ba client TCP,
+trình bày cache Close-to-Open/TTL và khôi phục hai replica chunk khi DataNode lỗi.
+Xem [hướng dẫn Lab 12](lab_lect12/README.md) để đọc báo cáo, xem trace và xuất bộ nộp độc lập.
 
 ## Kiểm tra đã ghi nhận khi gom repo
 

@@ -1,0 +1,58 @@
+{"time_ns": 1797526998215332600, "pid": 25496, "role": "SERVER", "event": "ready", "address": ["127.0.0.1", 62050]}
+{"time_ns": 1797526999453075200, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "b860a524be844b6d83d8f45ba9fa5ced", "op": "LOOKUP"}
+{"time_ns": 1797526999453075200, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "b860a524be844b6d83d8f45ba9fa5ced", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797526999457086200, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "3d8d65f8cdde4fd8ba8261273546fdb7", "op": "LOOKUP"}
+{"time_ns": 1797526999457086200, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "3d8d65f8cdde4fd8ba8261273546fdb7", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797526999463645500, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "20fabd5d35e8425fad2d0b298ed209e9", "op": "GETATTR"}
+{"time_ns": 1797526999464628000, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "20fabd5d35e8425fad2d0b298ed209e9", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797526999468630500, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "46b321366ed640a186a0d67839f9f589", "op": "READ"}
+{"time_ns": 1797526999486715500, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "46b321366ed640a186a0d67839f9f589", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797526999496242000, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "0c370780c9494880bd6680a693926839", "op": "LOOKUP"}
+{"time_ns": 1797526999496242000, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "0c370780c9494880bd6680a693926839", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797526999522317000, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "aaa2bd02c33e4518b5b4bc45047ff0ce", "op": "GETATTR"}
+{"time_ns": 1797526999522317000, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "aaa2bd02c33e4518b5b4bc45047ff0ce", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797526999537840900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "ebbb282a43374fa9ad59138c3b1fc1c8", "op": "READ"}
+{"time_ns": 1797526999539350500, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "ebbb282a43374fa9ad59138c3b1fc1c8", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797526999552437900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "e261c9769ab54d72b0bc9cab16ef0a81", "op": "LOOKUP"}
+{"time_ns": 1797526999553435000, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "e261c9769ab54d72b0bc9cab16ef0a81", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797526999556437900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "4ea289a9f0d7449ca5338e3384f60e5c", "op": "GETATTR"}
+{"time_ns": 1797526999557440200, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "4ea289a9f0d7449ca5338e3384f60e5c", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797526999584564700, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "3a5723c53d174598b75be45b9c2ab6d8", "op": "READ"}
+{"time_ns": 1797526999586567900, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "3a5723c53d174598b75be45b9c2ab6d8", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797526999615176400, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "4a4720b9aa024647a75720844f4b6935", "op": "STATUS"}
+{"time_ns": 1797526999624711500, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "4a4720b9aa024647a75720844f4b6935", "op": "STATUS", "ok": true, "error": null}
+{"time_ns": 1797526999630232400, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "b8650548f26e4a87b848bfab9928eff9", "op": "WRITE"}
+{"time_ns": 1797526999668866600, "pid": 25496, "role": "SERVER", "event": "write_committed", "handle": "0xC55EBFE284D248B0", "path": "/docs/file.txt", "mtime": 1797526999666356300, "size": 390}
+{"time_ns": 1797526999668866600, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "b8650548f26e4a87b848bfab9928eff9", "op": "WRITE", "ok": true, "error": null}
+{"time_ns": 1797526999674888700, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "3841af311be44565907cccde5ff1e11a", "op": "LOOKUP"}
+{"time_ns": 1797526999674888700, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "3841af311be44565907cccde5ff1e11a", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797526999693931400, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "f3e547360b874acfa6c43dd6ecd09447", "op": "GETATTR"}
+{"time_ns": 1797526999693931400, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "f3e547360b874acfa6c43dd6ecd09447", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797526999696932800, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "7f184a27f8e347fe885e90537dd9fed4", "op": "READ"}
+{"time_ns": 1797526999704454800, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "7f184a27f8e347fe885e90537dd9fed4", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797527002525020600, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "ec4023ded2ae4f929aa8d2586dde3d4b", "op": "GETATTR"}
+{"time_ns": 1797527002525020600, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "ec4023ded2ae4f929aa8d2586dde3d4b", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797527002540058400, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "1ccd56f6659a4db285c161c8a602d793", "op": "READ"}
+{"time_ns": 1797527002540058400, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "1ccd56f6659a4db285c161c8a602d793", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797527002565262900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "fe20ea0cd7c04c22a9d8c56903f14b2e", "op": "STATUS"}
+{"time_ns": 1797527002577293900, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "fe20ea0cd7c04c22a9d8c56903f14b2e", "op": "STATUS", "ok": true, "error": null}
+{"time_ns": 1797527002584259100, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "7670ad6a2de741b89a7cfdd366bbff2e", "op": "FAIL_DATANODE"}
+{"time_ns": 1797527002617977800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 105, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002617977800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 106, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002617977800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 107, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002617977800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 108, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002618982800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 109, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002618982800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 110, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002618982800, "pid": 25496, "role": "SERVER", "event": "replica_restored", "failed_node": "DataNode_2", "chunk_id": 111, "source": "DataNode_1", "target": "DataNode_3", "restored": true}
+{"time_ns": 1797527002618982800, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "7670ad6a2de741b89a7cfdd366bbff2e", "op": "FAIL_DATANODE", "ok": true, "error": null}
+{"time_ns": 1797527002638947600, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "4341e90ac16a4bbdb490f77c3e1b0e5f", "op": "STATUS"}
+{"time_ns": 1797527002642051100, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "4341e90ac16a4bbdb490f77c3e1b0e5f", "op": "STATUS", "ok": true, "error": null}
+{"time_ns": 1797527002673170700, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "855d6b9d256c46e7a68a261fa6415ca7", "op": "LOOKUP"}
+{"time_ns": 1797527002674238000, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "855d6b9d256c46e7a68a261fa6415ca7", "op": "LOOKUP", "ok": true, "error": null}
+{"time_ns": 1797527002688970000, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "2bd12aa302da434dbe7b1acc0b9719b4", "op": "GETATTR"}
+{"time_ns": 1797527002689979800, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "2bd12aa302da434dbe7b1acc0b9719b4", "op": "GETATTR", "ok": true, "error": null}
+{"time_ns": 1797527002692747900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "4cffcaea82e745ea98a880627263eeb7", "op": "READ"}
+{"time_ns": 1797527002696109200, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "4cffcaea82e745ea98a880627263eeb7", "op": "READ", "ok": true, "error": null}
+{"time_ns": 1797527002714733900, "pid": 25496, "role": "SERVER", "event": "rpc_receive", "request_id": "e841f312c2f1402cbdfa61cf05719261", "op": "SHUTDOWN"}
+{"time_ns": 1797527002717090200, "pid": 25496, "role": "SERVER", "event": "rpc_send", "request_id": "e841f312c2f1402cbdfa61cf05719261", "op": "SHUTDOWN", "ok": true, "error": null}
+{"time_ns": 1797527002768788900, "pid": 25496, "role": "SERVER", "event": "stopped"}

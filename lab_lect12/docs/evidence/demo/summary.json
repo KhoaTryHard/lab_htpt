@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "scenario": "slide39",
+  "output_dir": ".",
+  "scenarios": [
+    {
+      "scenario": "slide39",
+      "passed": true,
+      "handle": "0xC55EBFE284D248B0",
+      "old_mtime": 1797526998214309800,
+      "new_mtime": 1797526999666356300,
+      "write_buffered_before_close": true,
+      "stale_within_ttl": true,
+      "reopen_within_ttl_saw_new": true,
+      "ttl_invalidated": true,
+      "file_sha256": "fc13426ba0441a9917ef482e41689dc5569e5b1b7dc36a60804c5c0f31663cdf",
+      "before_audit": [
+        {
+          "chunk_id": 105,
+          "node": "DataNode_1",
+          "sha256": "b5eb03b493d7b0ed8dd96ee254813a84be42fae7fae9a8a5ab05c433e8a224eb"
+        },
+        {
+          "chunk_id": 105,
+          "node": "DataNode_2",
+          "sha256": "b5eb03b493d7b0ed8dd96ee254813a84be42fae7fae9a8a5ab05c433e8a224eb"
+        },
+        {
+          "chunk_id": 106,
+          "node": "DataNode_1",
+          "sha256": "9670e0944a55e84e73e3692f64a195aa1cc59b8a88ffa03e30951ab8c741d25a"
+        },
+        {
+          "chunk_id": 106,
+          "node": "DataNode_2",
+          "sha256": "9670e0944a55e84e73e3692f64a195aa1cc59b8a88ffa03e30951ab8c741d25a"
+        },
+        {
+          "chunk_id": 107,
+          "node": "DataNode_1",
+          "sha256": "c4aff3b01bb35950ea9c265bbcbfc6a7328feb3754d1714c4d77141d37b29708"
+        },
+        {
+          "chunk_id": 107,
+          "node": "DataNode_2",
+          "sha256": "c4aff3b01bb35950ea9c265bbcbfc6a7328feb3754d1714c4d77141d37b29708"
+        },
+        {
+          "chunk_id": 108,
+          "node": "DataNode_1",
+          "sha256": "111acb27151f9f8244e67c6046eb498baee2ec6b939cd496336e20daf519b5f8"
+        },
+        {
+          "chunk_id": 108,
+          "node": "DataNode_2",
+          "sha256": "111acb27151f9f8244e67c6046eb498baee2ec6b939cd496336e20daf519b5f8"
+        },
+        {
+          "chunk_id": 109,
+          "node": "DataNode_1",
+          "sha256": "ae850d6ac6e7b1ed012c3dcdc3dc997aa58d6d2645769e13aa042d8784035932"
+        },
+        {
+          "chunk_id": 109,
+          "node": "DataNode_2",
+          "sha256": "ae850d6ac6e7b1ed012c3dcdc3dc997aa58d6d2645769e13aa042d8784035932"
+        },
+        {
+          "chunk_id": 110,
+          "node": "DataNode_1",
+          "sha256": "57338ca9c2518c7a8c065437026e3f86ba79d61d2bc90a56156e241c9e80c00d"
+        },
+        {
+          "chunk_id": 110,
+          "node": "DataNode_2",
+          "sha256": "57338ca9c2518c7a8c065437026e3f86ba79d61d2bc90a56156e241c9e80c00d"
+        },
+        {
+          "chunk_id": 111,
+          "node": "DataNode_1",
+          "sha256": "9978960e6d73db414b4bf14954943037a49b466bca6138c57593c0ebe8ac6276"
+        },
+        {
+          "chunk_id": 111,
+          "node": "DataNode_2",
+          "sha256": "9978960e6d73db414b4bf14954943037a49b466bca6138c57593c0ebe8ac6276"
+        }
+      ],
+      "after_audit": [
+        {
+          "chunk_id": 105,
+          "node": "DataNode_1",
+          "sha256": "b5eb03b493d7b0ed8dd96ee254813a84be42fae7fae9a8a5ab05c433e8a224eb"
+        },
+        {
+          "chunk_id": 105,
+          "node": "DataNode_3",
+          "sha256": "b5eb03b493d7b0ed8dd96ee254813a84be42fae7fae9a8a5ab05c433e8a224eb"
+        },
+        {
+          "chunk_id": 106,
+          "node": "DataNode_1",
+          "sha256": "9670e0944a55e84e73e3692f64a195aa1cc59b8a88ffa03e30951ab8c741d25a"
+        },
+        {
+          "chunk_id": 106,
+          "node": "DataNode_3",
+          "sha256": "9670e0944a55e84e73e3692f64a195aa1cc59b8a88ffa03e30951ab8c741d25a"
+        },
+        {
+          "chunk_id": 107,
+          "node": "DataNode_1",
+          "sha256": "c4aff3b01bb35950ea9c265bbcbfc6a7328feb3754d1714c4d77141d37b29708"
+        },
+        {
+          "chunk_id": 107,
+          "node": "DataNode_3",
+          "sha256": "c4aff3b01bb35950ea9c265bbcbfc6a7328feb3754d1714c4d77141d37b29708"
+        },
+        {
+          "chunk_id": 108,
+          "node": "DataNode_1",
+          "sha256": "111acb27151f9f8244e67c6046eb498baee2ec6b939cd496336e20daf519b5f8"
+        },
+        {
+          "chunk_id": 108,
+          "node": "DataNode_3",
+          "sha256": "111acb27151f9f8244e67c6046eb498baee2ec6b939cd496336e20daf519b5f8"
+        },
+        {
+          "chunk_id": 109,
+          "node": "DataNode_1",
+          "sha256": "ae850d6ac6e7b1ed012c3dcdc3dc997aa58d6d2645769e13aa042d8784035932"
+        },
+        {
+          "chunk_id": 109,
+          "node": "DataNode_3",
+          "sha256": "ae850d6ac6e7b1ed012c3dcdc3dc997aa58d6d2645769e13aa042d8784035932"
+        },
+        {
+          "chunk_id": 110,
+          "node": "DataNode_1",
+          "sha256": "57338ca9c2518c7a8c065437026e3f86ba79d61d2bc90a56156e241c9e80c00d"
+        },
+        {
+          "chunk_id": 110,
+          "node": "DataNode_3",
+          "sha256": "57338ca9c2518c7a8c065437026e3f86ba79d61d2bc90a56156e241c9e80c00d"
+        },
+        {
+          "chunk_id": 111,
+          "node": "DataNode_1",
+          "sha256": "9978960e6d73db414b4bf14954943037a49b466bca6138c57593c0ebe8ac6276"
+        },
+        {
+          "chunk_id": 111,
+          "node": "DataNode_3",
+          "sha256": "9978960e6d73db414b4bf14954943037a49b466bca6138c57593c0ebe8ac6276"
+        }
+      ],
+      "recovery": {
+        "failed_node": "DataNode_2",
+        "repairs": [
+          {
+            "chunk_id": 105,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 106,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 107,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 108,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 109,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 110,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          },
+          {
+            "chunk_id": 111,
+            "source": "DataNode_1",
+            "target": "DataNode_3",
+            "restored": true
+          }
+        ],
+        "under_replicated": []
+      }
+    }
+  ],
+  "process_ids": {
+    "SERVER": 25496,
+    "CLIENT_1": 16468,
+    "CLIENT_2": 33340,
+    "CLIENT_3": 15076
+  },
+  "cleanup_verified": true,
+  "exit_codes": {
+    "SERVER": 0,
+    "CLIENT_1": 0,
+    "CLIENT_2": 0,
+    "CLIENT_3": 0
+  }
+}

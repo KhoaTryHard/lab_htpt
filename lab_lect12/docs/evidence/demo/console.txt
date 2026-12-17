@@ -1,0 +1,21 @@
+LAB 12 - Distributed File System (NFS/HDFS Protocol) Simulator
+[ARCH] SERVER PID=25496 | CLIENT_1 PID=16468 | CLIENT_2 PID=33340 | CLIENT_3 PID=15076
+--- 1. File Handle, Close-to-Open và TTL ---
+[CLIENT_1] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0xC55EBFE284D248B0.
+[CLIENT_1] OPEN -> Fetched Attributes (mtime=1797526998214309800). Cached locally.
+[CLIENT_2] WRITE buffered locally -> Server file unchanged until CLOSE.
+[CLIENT_2] CLOSE -> Dirty buffers flushed; server acknowledged.
+[CLIENT_2] WRITE FileHandle 0xC55EBFE284D248B0 -> Modified server file (mtime=1797526999666356300).
+[SERVER] RPC WRITE acknowledged; all chunks stored with 2x replication.
+[CLIENT_1] READ -> TTL valid. Cached old version (stale read allowed).
+[CLIENT_3] OPEN -> GETATTR despite valid TTL; fetched new version after CLIENT_2 CLOSE.
+[CLIENT_1] Waiting 2.78s for the real monotonic TTL to expire...
+[CLIENT_1] READ -> TTL expired. Re-validated mtime (1797526999666356300 != 1797526998214309800). Local cache invalidated!
+--- 2. Chunk slicing, 2x replication và phục hồi ---
+[HDFS_MASTER] 390 bytes -> 7 chunks of up to 64 bytes; DataNode_1 + DataNode_2 (2x verified).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 105 to DataNode_3 (2x restored).
+[HDFS_MASTER] Recovered 7/7 chunks -> DataNode_1 + DataNode_3 (2x verified).
+[CLIENT_3] Fresh READ after failure -> Full file matches SHA-256; DataNode_1 + DataNode_3.
+[KẾT QUẢ] ĐẠT
+[CLEANUP] Server và ba client đã dừng; cổng TCP đã đóng.
+[EVIDENCE] summary.json (relative to this console.txt)

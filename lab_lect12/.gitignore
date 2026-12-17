@@ -1,0 +1,6 @@
+runs/
+output/submission/
+tmp/
+__pycache__/
+*.pyc
+.ruff_cache/

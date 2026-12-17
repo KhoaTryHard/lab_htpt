@@ -1,0 +1,41 @@
+name: Lab 12
+
+on:
+  pull_request:
+    paths:
+      - "lab_lect12/**"
+      - ".github/workflows/lab12.yml"
+  push:
+    branches: [main, "version/**"]
+    paths:
+      - "lab_lect12/**"
+      - ".github/workflows/lab12.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab12-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python 3.12 (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab_lect12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check dfs_lab tests tools
+      - run: python -m ruff format --check dfs_lab tests tools
+      - run: python -E -S -B -m unittest discover -s tests -v

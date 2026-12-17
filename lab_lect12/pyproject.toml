@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distributed-file-system-lab12"
+version = "1.0.0"
+description = "Four TCP processes: VFS, close-to-open caching and 2x chunk recovery"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+dfs-lab = "dfs_lab.cli:main"
+
+[tool.setuptools]
+packages = ["dfs_lab"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
