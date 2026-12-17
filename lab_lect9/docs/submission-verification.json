@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-17T18:48:33.051721+07:00",
+  "fresh_venv": true,
+  "pythonpath_removed": true,
+  "runtime_dependencies_only": true,
+  "source_hashes": {
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    ".gitignore": "9fc9a4f8ad00079d4b8c02c49c0f18742b405c0e8f4bd97e74b5c2d7fd37247c",
+    "pyproject.toml": "52ea2fc979a11dad9add8456c2d1cdfa976b84e137b902c5b8ccc8324d6b3538",
+    "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+    "requirements-dev.txt": "3f818786d35f565f322611fee839424c814d0f6db38dce61d4d7500a35d4910c",
+    "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
+    "README.md": "62734f14b83450f61a0c75e35fa13b786963906b922a5bac7f141db72ccb17db",
+    "docs/design-report.md": "b511f07f3ca434e59ccbb2bd11786f240ef3907cf24c9c1b08dd8f571e5fc7b2",
+    "docs/sample-traces.md": "7b6b7bd58e9ded96f7bdc826bd581e179884d1a16c98a8485ff6c023db868ce5",
+    "secure_rpc_lab/__init__.py": "cd8c67b7df9c55f8bc5027916fb8350435e62ca585159e65ad6b8cdc118011cd",
+    "secure_rpc_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "secure_rpc_lab/cli.py": "7f4576c92fb7fc4bb0110a3ab33b72115064d577d9cc7d1a5b9d2f1e7fd96453",
+    "secure_rpc_lab/client.py": "8b1de484dc0cc79715e90ac355dca3b8c9fea00da9d3e150e1aa45d45633b788",
+    "secure_rpc_lab/config.py": "bbe34ddfe8d3ac45bd6abef912317dc0428c4f1055bc90156a364e3a6038f69a",
+    "secure_rpc_lab/crypto.py": "a031e53626201beedacaacdc95ebeff474205f6389d5492c9d83081e74c26cec",
+    "secure_rpc_lab/demo.py": "6cad3b6863e13c853523ccadaa4db7567b0007aa9128cc263a4d226a915be079",
+    "secure_rpc_lab/harness.py": "d79d76d6973d2a0e7c35224b48ac4b78c2d671700489e588646ffb3e7eadb3a4",
+    "secure_rpc_lab/model.py": "cee8a5c148d07797b95be7d94d870548f8207ff779736f98cff886506c2f36d5",
+    "secure_rpc_lab/protocol.py": "6c8336526e0e6e40352f23dc530f27343cbe70d1d172a069af912b7d15c16b0a",
+    "secure_rpc_lab/scenarios.py": "e279b1ebdc34090e9769dd1b4e60aba5be02fa594f50be7848816a3d26b6d76e",
+    "secure_rpc_lab/services.py": "48a59e080c6728936c1ad1124fcbbb6619a6645c801c874bd09955a9a2a38d20",
+    "secure_rpc_lab/trace.py": "a1d62413fb2c3d987f0f89e45e5ba4934ed6823e5ffdc7c12ea305077e70df09",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_crypto.py": "8e83b481ff3c47eac782b298bdd60e641f6909da141c506ec8644c9f91923adb",
+    "tests/test_integration.py": "f7663b762a4773897313a8fed10c265d1882dcce9ffc55d8b124c667a686ffc9",
+    "tests/test_model_protocol.py": "895d4a3a6358e083c2b57500780599fcfb78df03b49d876e10c4a76ec44ec17d",
+    "tests/test_presentation.py": "ad19ed2d0c32ed5f66c357b681faee0702011b870892bd88c563f4716de5c162",
+    "tools/build_report.py": "245f7e1b8c4d626c5c266906b5181cfe0b1297627a0d4c9afca0e740665c373f",
+    "tools/prepare_submission.py": "88fcf68197810fad1446159e9d69038910d5544a009522b59d864fabf5e3d7c8",
+    "tools/verify.py": "8cd39fbfd271a270e6181ce0ce3e397324f1953a02772bc6cc336cdbf8b9d62a",
+    "tools/verify_submission.py": "eab626535b505ff0a6a955c254689ffdd9e14e453044a5efbf2b511d0795d418"
+  },
+  "files": {
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    ".gitignore": "9fc9a4f8ad00079d4b8c02c49c0f18742b405c0e8f4bd97e74b5c2d7fd37247c",
+    "pyproject.toml": "52ea2fc979a11dad9add8456c2d1cdfa976b84e137b902c5b8ccc8324d6b3538",
+    "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
+    "requirements-dev.txt": "3f818786d35f565f322611fee839424c814d0f6db38dce61d4d7500a35d4910c",
+    "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
+    "README.md": "62734f14b83450f61a0c75e35fa13b786963906b922a5bac7f141db72ccb17db",
+    "docs/design-report.md": "b511f07f3ca434e59ccbb2bd11786f240ef3907cf24c9c1b08dd8f571e5fc7b2",
+    "docs/sample-traces.md": "7b6b7bd58e9ded96f7bdc826bd581e179884d1a16c98a8485ff6c023db868ce5",
+    "secure_rpc_lab/__init__.py": "cd8c67b7df9c55f8bc5027916fb8350435e62ca585159e65ad6b8cdc118011cd",
+    "secure_rpc_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "secure_rpc_lab/cli.py": "7f4576c92fb7fc4bb0110a3ab33b72115064d577d9cc7d1a5b9d2f1e7fd96453",
+    "secure_rpc_lab/client.py": "8b1de484dc0cc79715e90ac355dca3b8c9fea00da9d3e150e1aa45d45633b788",
+    "secure_rpc_lab/config.py": "bbe34ddfe8d3ac45bd6abef912317dc0428c4f1055bc90156a364e3a6038f69a",
+    "secure_rpc_lab/crypto.py": "a031e53626201beedacaacdc95ebeff474205f6389d5492c9d83081e74c26cec",
+    "secure_rpc_lab/demo.py": "6cad3b6863e13c853523ccadaa4db7567b0007aa9128cc263a4d226a915be079",
+    "secure_rpc_lab/harness.py": "d79d76d6973d2a0e7c35224b48ac4b78c2d671700489e588646ffb3e7eadb3a4",
+    "secure_rpc_lab/model.py": "cee8a5c148d07797b95be7d94d870548f8207ff779736f98cff886506c2f36d5",
+    "secure_rpc_lab/protocol.py": "6c8336526e0e6e40352f23dc530f27343cbe70d1d172a069af912b7d15c16b0a",
+    "secure_rpc_lab/scenarios.py": "e279b1ebdc34090e9769dd1b4e60aba5be02fa594f50be7848816a3d26b6d76e",
+    "secure_rpc_lab/services.py": "48a59e080c6728936c1ad1124fcbbb6619a6645c801c874bd09955a9a2a38d20",
+    "secure_rpc_lab/trace.py": "a1d62413fb2c3d987f0f89e45e5ba4934ed6823e5ffdc7c12ea305077e70df09",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_crypto.py": "8e83b481ff3c47eac782b298bdd60e641f6909da141c506ec8644c9f91923adb",
+    "tests/test_integration.py": "f7663b762a4773897313a8fed10c265d1882dcce9ffc55d8b124c667a686ffc9",
+    "tests/test_model_protocol.py": "895d4a3a6358e083c2b57500780599fcfb78df03b49d876e10c4a76ec44ec17d",
+    "tests/test_presentation.py": "ad19ed2d0c32ed5f66c357b681faee0702011b870892bd88c563f4716de5c162",
+    "tools/build_report.py": "245f7e1b8c4d626c5c266906b5181cfe0b1297627a0d4c9afca0e740665c373f",
+    "tools/prepare_submission.py": "88fcf68197810fad1446159e9d69038910d5544a009522b59d864fabf5e3d7c8",
+    "tools/verify.py": "8cd39fbfd271a270e6181ce0ce3e397324f1953a02772bc6cc336cdbf8b9d62a",
+    "tools/verify_submission.py": "eab626535b505ff0a6a955c254689ffdd9e14e453044a5efbf2b511d0795d418",
+    "docs/verification.json": "a7e73c3289ea63bdaa95ba8d99643dcfc4f3e7f242815aab1ae4313947142bb9",
+    "output/pdf/lab9-design-report.pdf": "6fa58cb0616cdc3e2a1924cc12071a410fe457815a12ac01d6cd955bfa4c870d"
+  },
+  "checks": {
+    "create-venv": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "install": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "b2d3354c5cafb90153d94e1dfa84dead74a977fc4b0ad6cf22b16b125647916f"
+    },
+    "tests": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "baae45bccab10efe6e33b584922e3734d37694094835866e443d7dea19e74cc5",
+      "total": 43
+    },
+    "default-demo": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "c4a648fbd096fbffe0dbe06dcaaf274ca5b61e8abb9dd15d28a2939555d5abac",
+      "cleanup_verified": true
+    },
+    "all-demo": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "f7bc78c2fb926df50fc03578a85717b79ec34743445fd838560a4b7123f0cfc7",
+      "cleanup_verified": true
+    },
+    "pip-check": {
+      "passed": true,
+      "returncode": 0,
+      "output_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    }
+  },
+  "log_directory": "D:\\University\\nam4_ki1\\HTPT\\lab_htpt\\lab_lect9\\runs\\standalone-20261217-184833-bc1e0a",
+  "pdf_review": {
+    "pages": 3,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3
+    ],
+    "sha256": "6fa58cb0616cdc3e2a1924cc12071a410fe457815a12ac01d6cd955bfa4c870d"
+  },
+  "git_checkout_export": {
+    "passed": true,
+    "source_hashes_match_staged_blobs": true,
+    "lf_evidence": true,
+    "prepare_submission_succeeded": true
+  }
+}

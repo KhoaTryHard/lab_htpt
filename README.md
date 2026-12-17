@@ -13,6 +13,7 @@ Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab
 | [lab_lect5](lab_lect5/) | Transactions and fault tolerance | Chỉ có tài liệu PDF; chưa có mã triển khai |
 | [lab_lect7](lab_lect7/README.md) | Client-centric consistency | Proxy TCP và 3 replica, Monotonic Reads, Read-Your-Writes, demo và báo cáo |
 | [lab_lect8](lab_lect8/README.md) | Gossip và quorum | 5 replica TCP, Gifford voting, Push-Pull hai giây, tombstone, demo và báo cáo |
+| [lab_lect9](lab_lect9/README.md) | Security: Secure RPC và KDC | 3 tiến trình TCP, Needham-Schroeder, AES-CBC, HMAC-SHA256, nonce chống phát lại, demo và báo cáo |
 
 Slide bài giảng và sách tham khảo được giữ trong từng thư mục lab. Báo cáo lab 1 nằm ở `lab_lect1/reports/`; báo cáo lab 4 nằm ở `lab_lect4/output/pdf/` và bản nguồn ở `lab_lect4/docs/`.
 
@@ -114,6 +115,21 @@ Python 3.11+, chỉ dùng thư viện chuẩn. Demo tự mở và đóng proxy c
 TCP; trình bày quorum đọc/ghi, Bob, Push-Pull hai chiều và gossip nền lan truyền
 tombstone. Xem [hướng dẫn Lab 8](lab_lect8/README.md) để chạy tám kịch bản kiểm
 chứng, đọc báo cáo PDF và chuẩn bị thư mục source nộp bài.
+
+### Lab 9 — Secure RPC và KDC
+
+```powershell
+Push-Location lab_lect9
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m secure_rpc_lab
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Pop-Location
+```
+
+Demo tự chạy ba tiến trình Client/KDC/Bob, trình bày trace slide 40, sửa gói tin
+và phát lại bị từ chối. Xem [hướng dẫn Lab 9](lab_lect9/README.md) để chạy ba
+terminal độc lập, đọc báo cáo PDF và xuất thư mục nộp bài có hash.
 
 ## Kiểm tra đã ghi nhận khi gom repo
 
