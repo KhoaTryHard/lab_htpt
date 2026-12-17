@@ -1,0 +1,16 @@
+[DEMO] Đồng hồ kiểm thử phía server: 10:00 Asia/Saigon; TCP localhost, 9 tiến trình.
+[KEY_SERVER] LKH Binary Tree Initialized (N=8 Members, Height h=3).
+[CHUẨN BỊ] Client_3 tạm rời; đã ghi ciphertext trong lúc vắng mặt để kiểm tra Join.
+[CLIENT_3] Joining Group... LKH Rekey Sent: 3 Encrypted Blocks.
+[KEY_SERVER] Multicast Dispatch: AES-256 Payload Encrypted under Root Key K_0.
+[CLIENT_7] Leaving Group... Executing Backward Secrecy Rekey.
+[KEY_SERVER] Generated 6 Rekey Blocks (d*h = 2*3). Revoked Client_7.
+[CLIENT_1] Received Rekey Msg -> Updated Path Keys to Root Key K_0_New.
+[ABAC_ENGINE] Policy Evaluation PASSED -> Multicast Delivered.
+[KIỂM CHỨNG] ĐẠT: Client_3 không đọc được tin quá khứ; AES-GCM từ chối khóa mới.
+[KIỂM CHỨNG] ĐẠT: Client_7 không đọc được tin mới, kể cả khi có đủ 6 block rekey.
+[ABAC_ENGINE] ĐẠT: Subscriber và Action=WRITE bị từ chối, không phát multicast.
+[ABAC_ENGINE] ĐẠT: Publisher lúc 19:00 bị từ chối bằng đồng hồ kiểm thử phía server.
+[KIỂM CHỨNG] ĐẠT: thành viên hợp lệ giải mã đúng; ciphertext bị sửa bị GCM từ chối.
+[KẾT QUẢ] ĐẠT; đã kiểm tra đóng tiến trình và cổng TCP.
+[BẰNG CHỨNG] D:\University\nam4_ki1\HTPT\lab_htpt\lab_lect10\tmp\verify-14oei26n\all\summary.json

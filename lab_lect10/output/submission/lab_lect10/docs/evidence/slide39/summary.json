@@ -1,0 +1,272 @@
+{
+  "passed": true,
+  "checks": {
+    "join_secrecy": {
+      "ok": true,
+      "can_decrypt": false,
+      "invalid_tags": 1,
+      "rekey_blocks_decrypted": 0
+    },
+    "join": {
+      "block_count": 3,
+      "epoch": 2,
+      "ok": true,
+      "recipients": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rekey": {
+        "MSG_TYPE": "JOIN",
+        "REKEY_NODE_ID": 0,
+        "blocks": [
+          {
+            "ciphertext": "FLiAm9DB+rqZFMXlm4smQhZO3UQ5ExQy3Rn3JGxTO0r66aOr37owWsZJFVXEIoWpK0VJBQ76bFgRiMqyt6g4bKmx0voNKPVWtwS0bPrzm6IknVIjnmxA6b27RBZGuZZN4CUrQnsssqGtHPnCN6sHAFmNLPyvoslDjmEGDeOXnJNH9eKa50wyQo/Z+hbPaWDunuWA7n8lS7CPuvCYnIQC3rzH0yKwz1WqViw6FrcjLq3IZ54viGOvhhnEAXGW41oKT3nXDac6TFxQPn+3A0+pKN6sYHbXlXX89HxUBQLZAizWvrWLSGAz9K1LW6sbtnHw1w5/mZvqdX0cGBuQaL7RZ/VICu2Jh1LmtP0=",
+            "meta": {
+              "epoch": 2,
+              "purpose": "REKEY",
+              "wrapping_node": 10,
+              "wrapping_version": 1
+            },
+            "nonce": "Nt18SC8h/5UAAAAf"
+          },
+          {
+            "ciphertext": "R2Y6Wn8w0hz080Jc+kP/in1Zij9DH63gvadze0C3rm32YeAYni4jm5SxdrUUnOfpOSRcAytT8Rj13awmgTLqaYipKOd4CezhL3ZE51F+DnyRRcPPTFKe/QAVIjdPxwEj3a7YWG8S0KZsnbf855osJkXMmjcs+nqF1ziXYlU0hTDuRbT/Avd5Gs9uiFS2HbQgDf92QJVQDBBPr5jppK/F33rocD2IjXQ7pJCthudHkL8DTVBH7Iqu",
+            "meta": {
+              "epoch": 2,
+              "purpose": "REKEY",
+              "wrapping_node": 3,
+              "wrapping_version": 0
+            },
+            "nonce": "Nt18SC8h/5UAAAAg"
+          },
+          {
+            "ciphertext": "XVK4emY+9EUpxTW9fb9w7RK/DkJd47CKsdeGL49q/vNJO6/R7szm90aiSyb3yrQ2xOQsa5IV6JWWmNE3sJ+Cp/B17ahiq4aR1xarsCZQ0HJHv5gzLcOgSOHAuZaoPNH8GrXbHg==",
+            "meta": {
+              "epoch": 2,
+              "purpose": "REKEY",
+              "wrapping_node": 2,
+              "wrapping_version": 0
+            },
+            "nonce": "Nt18SC8h/5UAAAAh"
+          }
+        ],
+        "epoch": 2,
+        "type": "REKEY"
+      },
+      "request_id": "22bcee9fc72141909a2c5f93388775d6",
+      "root": "df1c24fb43c506b04759ead310d6c72126ca75956cfb524bcf08bda86828dbae",
+      "type": "RESULT"
+    },
+    "leave_secrecy": {
+      "ok": true,
+      "can_decrypt": false,
+      "invalid_tags": 1,
+      "rekey_blocks_decrypted": 0
+    },
+    "leave": {
+      "block_count": 6,
+      "epoch": 3,
+      "ok": true,
+      "recipients": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "rekey": {
+        "MSG_TYPE": "LEAVE",
+        "REKEY_NODE_ID": 0,
+        "blocks": [
+          {
+            "ciphertext": "Qfj4p2mcJNavQ5b2GYYDQnK6zKItX9SdIuYqMp9kphQoFkUtBZDNddHPSfRmHw84OfjMTJb3AO0vFjPcgItJc9xIVvleIexCd8GNCy6X312mW/+MwHJGbtOFgEeyn1L7Vr7PSfs=",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 14,
+              "wrapping_version": 0
+            },
+            "nonce": "Nt18SC8h/5UAAAA1"
+          },
+          {
+            "ciphertext": "afN9XaJxUYoAbQiuGESY/keMcJeDGfP9gOUq/bfv5JfAy9ZkT56tjP0IJIoYSxs/uvQEVYz5b+HckbPLB4HpGusBaJZkuM3Mt0uovO7yzPmKjHMCrT14per0xVi9LzhnKUHd3w==",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 14,
+              "wrapping_version": 3
+            },
+            "nonce": "Nt18SC8h/5UAAAA2"
+          },
+          {
+            "ciphertext": "zATvguxBjzrr3rls6awYWKJa9GBVDTrieRoDrEmvcmWYj5rCM7a1UXXUIyfhnhXVEbnTCPvqgQ4BRlAJc4wDxA5ivLDaf8Sc1HZUZSAA+/ePFlwc+7A+WexN05wfni+MwUsmOQ==",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 5,
+              "wrapping_version": 0
+            },
+            "nonce": "Nt18SC8h/5UAAAA3"
+          },
+          {
+            "ciphertext": "Ra/Vd/wgXSb0MFTjUsGl1B4NqbgX52DEVEPYz2MY4it97bbHS04jcTa5lhQSaUPbgeK53MRS/i52NK+KdU9O7fGarykHbVKFuUFhKd9D2eac8V6JV8o1pi0O7U/3DNVYJl2xRQ==",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 6,
+              "wrapping_version": 3
+            },
+            "nonce": "Nt18SC8h/5UAAAA4"
+          },
+          {
+            "ciphertext": "umYoOGGap5GPBQ4vdN4h5FUavSkWC6AIqPMtAeZLDgVBYpE6sQHnqWGLITksphU+7BKoq18gMedE23QqN857QovmtxE25JEdsCyBeCTESVT8qtnZKltPZATLugQhOz5etstmOQ==",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 1,
+              "wrapping_version": 2
+            },
+            "nonce": "Nt18SC8h/5UAAAA5"
+          },
+          {
+            "ciphertext": "WYHm4zno2f6/exG32v8CQ8h1XyHfwLk3RN+mKl5OYw6B7CKoFs+aQujkK5gmOC6zv6yIx6/1ehAAeUz5LzgLvnvA44d51temhlKOT1xswvywTmYcIkEt5O/31hebQDedtN2mfA==",
+            "meta": {
+              "epoch": 3,
+              "purpose": "REKEY",
+              "wrapping_node": 2,
+              "wrapping_version": 3
+            },
+            "nonce": "Nt18SC8h/5UAAAA6"
+          }
+        ],
+        "epoch": 3,
+        "type": "REKEY"
+      },
+      "request_id": "af02aeb13bdb44fc8063f78b3009f40a",
+      "root": "5d0e7beaf1351cd10f711f381dfa04b7b284506a6c49a6e8dee1d7a76cbd2b95",
+      "type": "RESULT"
+    },
+    "delivery": {
+      "dispatched": true,
+      "envelope": {
+        "ciphertext": "I07g8EaVeAmTHb1Tk4Rm/du8l5xM5aBkuoTSlvwOfzp9SMd31tTcyhxhpVIC3ZTqRC20A0y4iLisSoMdOaN6P3gHhNW1",
+        "meta": {
+          "epoch": 3,
+          "purpose": "MULTICAST",
+          "sequence": 3
+        },
+        "nonce": "Nt18SC8h/5UAAABD"
+      },
+      "ok": true,
+      "received": {
+        "1": "Secure group message after Client_7 leaves",
+        "2": "Secure group message after Client_7 leaves",
+        "3": "Secure group message after Client_7 leaves",
+        "4": "Secure group message after Client_7 leaves",
+        "5": "Secure group message after Client_7 leaves",
+        "6": "Secure group message after Client_7 leaves",
+        "8": "Secure group message after Client_7 leaves"
+      },
+      "recipients": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "request_id": "ddfab00906864a2581229d7a2dbeb806",
+      "type": "RESULT"
+    },
+    "abac_role": {
+      "dispatched": false,
+      "ok": false,
+      "reason": "ROLE_DENIED",
+      "request_id": "54368559bc4e49b087480c9e2a9e4193",
+      "type": "RESULT"
+    },
+    "abac_action": {
+      "dispatched": false,
+      "ok": false,
+      "reason": "ACTION_DENIED",
+      "request_id": "0a4bedcc491b4ca99cc8e1ae9d3b3ab0",
+      "type": "RESULT"
+    },
+    "integrity": {
+      "ok": true,
+      "can_decrypt": false,
+      "invalid_tags": 1,
+      "rekey_blocks_decrypted": 0
+    },
+    "abac_time": {
+      "dispatched": false,
+      "ok": false,
+      "reason": "TIME_DENIED",
+      "request_id": "5d6d908e05da4587a4258f524f0bc9b4",
+      "type": "RESULT"
+    }
+  },
+  "demo_time": "10:00:00 Asia/Saigon",
+  "controller_pid": 3296,
+  "pids": {
+    "KEY_SERVER": 18776,
+    "CLIENT_1": 45144,
+    "CLIENT_2": 25228,
+    "CLIENT_3": 38620,
+    "CLIENT_4": 2104,
+    "CLIENT_5": 20456,
+    "CLIENT_6": 39484,
+    "CLIENT_7": 31640,
+    "CLIENT_8": 1284
+  },
+  "cleanup": {
+    "ok": true,
+    "stopped": {
+      "CLIENT_1": true,
+      "CLIENT_2": true,
+      "CLIENT_3": true,
+      "CLIENT_4": true,
+      "CLIENT_5": true,
+      "CLIENT_6": true,
+      "CLIENT_7": true,
+      "CLIENT_8": true,
+      "KEY_SERVER": true
+    },
+    "forced": [],
+    "port_closed": true,
+    "exitcodes": {
+      "KEY_SERVER": 0,
+      "CLIENT_1": 0,
+      "CLIENT_2": 0,
+      "CLIENT_3": 0,
+      "CLIENT_4": 0,
+      "CLIENT_5": 0,
+      "CLIENT_6": 0,
+      "CLIENT_7": 0,
+      "CLIENT_8": 0
+    }
+  },
+  "outside_cleanup": {
+    "ok": true,
+    "stopped": {
+      "CLIENT_1": true,
+      "CLIENT_2": true,
+      "KEY_SERVER": true
+    },
+    "forced": [],
+    "port_closed": true,
+    "exitcodes": {
+      "KEY_SERVER": 0,
+      "CLIENT_1": 0,
+      "CLIENT_2": 0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+test_requires_256_bit_key_and_valid_nonce (test_crypto_policy_protocol.CryptoTests.test_requires_256_bit_key_and_valid_nonce) ... ok
+test_roundtrip_and_nonce_uniqueness (test_crypto_policy_protocol.CryptoTests.test_roundtrip_and_nonce_uniqueness) ... ok
+test_wrong_key_ciphertext_tag_and_aad_rejected (test_crypto_policy_protocol.CryptoTests.test_wrong_key_ciphertext_tag_and_aad_rejected) ... ok
+test_default_deny_attributes (test_crypto_policy_protocol.PolicyTests.test_default_deny_attributes) ... ok
+test_inclusive_boundaries (test_crypto_policy_protocol.PolicyTests.test_inclusive_boundaries) ... ok
+test_channel_replay_and_wrong_direction_rejected (test_crypto_policy_protocol.ProtocolTests.test_channel_replay_and_wrong_direction_rejected) ... ok
+test_fragmented_and_coalesced_frames (test_crypto_policy_protocol.ProtocolTests.test_fragmented_and_coalesced_frames) ... ok
+test_oversize_and_truncated_frames (test_crypto_policy_protocol.ProtocolTests.test_oversize_and_truncated_frames) ... ok
+test_client_cannot_override_role_time_or_action_policy (test_integration.FailureTests.test_client_cannot_override_role_time_or_action_policy) ... ok
+test_failed_rekey_ack_prevents_further_dispatch (test_integration.FailureTests.test_failed_rekey_ack_prevents_further_dispatch) ... ok
+test_rekey_timeout_prevents_dispatch (test_integration.FailureTests.test_rekey_timeout_prevents_dispatch) ... ok
+test_wrong_bootstrap_key_rejected (test_integration.FailureTests.test_wrong_bootstrap_key_rejected) ... ok
+test_cleanup_when_controller_is_interrupted (test_integration.IntegrationTests.test_cleanup_when_controller_is_interrupted) ... ok
+test_slide39_real_processes_and_full_scenarios (test_integration.IntegrationTests.test_slide39_real_processes_and_full_scenarios) ... ok
+test_every_departure_blocks_and_excludes_departing_keys (test_lkh.LKHTests.test_every_departure_blocks_and_excludes_departing_keys) ... ok
+test_initial_tree_and_invalid_capacity (test_lkh.LKHTests.test_initial_tree_and_invalid_capacity) ... ok
+test_invalid_operations_do_not_change_epoch (test_lkh.LKHTests.test_invalid_operations_do_not_change_epoch) ... ok
+test_join_three_encrypted_arrays_and_past_secrecy (test_lkh.LKHTests.test_join_three_encrypted_arrays_and_past_secrecy) ... ok
+test_measured_complexity (test_lkh.LKHTests.test_measured_complexity) ... ok
+test_sparse_and_repeated_membership_changes (test_lkh.LKHTests.test_sparse_and_repeated_membership_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.740s
+
+OK
