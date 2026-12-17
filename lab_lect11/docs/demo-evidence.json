@@ -1,0 +1,652 @@
+{
+  "passed": true,
+  "scenario": "all",
+  "checks": [
+    "slide39",
+    "crud_hateoas",
+    "errors_jwt",
+    "openapi30"
+  ],
+  "responses": [
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.319130+00:00",
+        "request_id": "365f96b97cd242d58b3fe5f7d881c692",
+        "method": "GET",
+        "path": "/api/v1/orders/102",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Payload + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
+      },
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/102",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/102",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/102/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/102/cancel",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.356131+00:00",
+        "request_id": "7f2eea8a72a14d4f9fe8685de9b38e50",
+        "method": "POST",
+        "path": "/api/v1/orders/102/pay",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "State Updated to PAID.",
+        "console": "[HTTP POST /api/v1/orders/102/pay] -> JWT Validated | State Updated to PAID."
+      },
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "PAID",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "ship": {
+            "href": "/api/v1/orders/102/ship",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.385212+00:00",
+        "request_id": "bf539c723cc54719a0278e3b9bf750c3",
+        "method": "DELETE",
+        "path": "/api/v1/orders/102",
+        "status": 409,
+        "jwt_validated": true,
+        "message": "Cannot delete paid order.",
+        "console": "[HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order."
+      },
+      "body": {
+        "error": {
+          "code": "STATE_CONFLICT",
+          "message": "Cannot delete paid order."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.423226+00:00",
+        "request_id": "6ba054e57cc8482984c5763a0b057c74",
+        "method": "GET",
+        "path": "/api/v1/orders/102",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Payload + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
+      },
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "PAID",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "ship": {
+            "href": "/api/v1/orders/102/ship",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.456150+00:00",
+        "request_id": "0b92d65e30c54d8cb7c01318dc90e6c2",
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order collection + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders] -> 200 OK | Order collection + HATEOAS _links returned."
+      },
+      "body": {
+        "orders": [
+          {
+            "id": 102,
+            "customer": "Nguyễn Văn An",
+            "items": [
+              {
+                "name": "Giáo trình Hệ thống phân tán",
+                "quantity": 1,
+                "unit_price": 200000
+              }
+            ],
+            "total": 200000,
+            "status": "PAID",
+            "_links": {
+              "self": {
+                "href": "/api/v1/orders/102",
+                "method": "GET"
+              },
+              "collection": {
+                "href": "/api/v1/orders",
+                "method": "GET"
+              },
+              "ship": {
+                "href": "/api/v1/orders/102/ship",
+                "method": "POST"
+              }
+            }
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "create": {
+            "href": "/api/v1/orders",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.489949+00:00",
+        "request_id": "e678026c58dc4107a8ccafeeb4063cb8",
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "status": 201,
+        "jwt_validated": true,
+        "message": "Order created in CREATED state.",
+        "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
+      },
+      "body": {
+        "id": 103,
+        "customer": "Trần Minh Khoa",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/103",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/103",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/103",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/103/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/103/cancel",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.524451+00:00",
+        "request_id": "e934b457179a4aeca2f0c582e5b3f135",
+        "method": "PUT",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order fully replaced.",
+        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
+      },
+      "body": {
+        "id": 103,
+        "customer": "Nguyễn Thị Bình",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/103",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/103",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/103",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/103/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/103/cancel",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.561657+00:00",
+        "request_id": "484576bd02514bf2a724a1a9ba0b463a",
+        "method": "PUT",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order fully replaced.",
+        "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
+      },
+      "body": {
+        "id": 103,
+        "customer": "Nguyễn Thị Bình",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/103",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/103",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/103",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/103/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/103/cancel",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.594989+00:00",
+        "request_id": "4961cac48bd04f7f9eafcbd444a88a45",
+        "method": "DELETE",
+        "path": "/api/v1/orders/103",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order deleted.",
+        "console": "[HTTP DELETE /api/v1/orders/103] -> 200 OK | Order deleted."
+      },
+      "body": {
+        "id": 103,
+        "deleted": true
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.628028+00:00",
+        "request_id": "4142783ce628480eaa06b058313df531",
+        "method": "GET",
+        "path": "/api/v1/orders/103",
+        "status": 404,
+        "jwt_validated": true,
+        "message": "Order not found.",
+        "console": "[HTTP GET /api/v1/orders/103] -> 404 Not Found | Order not found."
+      },
+      "body": {
+        "error": {
+          "code": "ORDER_NOT_FOUND",
+          "message": "Order not found."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.656776+00:00",
+        "request_id": "29172e432ddb4a8ab72e498d3a8fb446",
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "status": 201,
+        "jwt_validated": true,
+        "message": "Order created in CREATED state.",
+        "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
+      },
+      "body": {
+        "id": 104,
+        "customer": "Trần Minh Khoa",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CREATED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/104",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "update": {
+            "href": "/api/v1/orders/104",
+            "method": "PUT"
+          },
+          "delete": {
+            "href": "/api/v1/orders/104",
+            "method": "DELETE"
+          },
+          "pay": {
+            "href": "/api/v1/orders/104/pay",
+            "method": "POST"
+          },
+          "cancel": {
+            "href": "/api/v1/orders/104/cancel",
+            "method": "POST"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.689948+00:00",
+        "request_id": "9e8dde6c513c49bdb154161a023dba04",
+        "method": "POST",
+        "path": "/api/v1/orders/104/cancel",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "State Updated to CANCELLED.",
+        "console": "[HTTP POST /api/v1/orders/104/cancel] -> JWT Validated | State Updated to CANCELLED."
+      },
+      "body": {
+        "id": 104,
+        "customer": "Trần Minh Khoa",
+        "items": [
+          {
+            "name": "Sách",
+            "quantity": 2,
+            "unit_price": 150000
+          }
+        ],
+        "total": 300000,
+        "status": "CANCELLED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/104",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          },
+          "delete": {
+            "href": "/api/v1/orders/104",
+            "method": "DELETE"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.725754+00:00",
+        "request_id": "b86fa189cf004148a090896bc824d31f",
+        "method": "DELETE",
+        "path": "/api/v1/orders/104",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Order deleted.",
+        "console": "[HTTP DELETE /api/v1/orders/104] -> 200 OK | Order deleted."
+      },
+      "body": {
+        "id": 104,
+        "deleted": true
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.760534+00:00",
+        "request_id": "54759468f1a44083a3dcf24cdf4fbe1c",
+        "method": "POST",
+        "path": "/api/v1/orders/102/ship",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "State Updated to SHIPPED.",
+        "console": "[HTTP POST /api/v1/orders/102/ship] -> JWT Validated | State Updated to SHIPPED."
+      },
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "SHIPPED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.791161+00:00",
+        "request_id": "0bebc74a313443d9b14db5c6192111e0",
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "status": 400,
+        "jwt_validated": true,
+        "message": "Invalid request data.",
+        "console": "[HTTP POST /api/v1/orders] -> 400 Bad Request | Invalid request data."
+      },
+      "body": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "Invalid request data."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.825918+00:00",
+        "request_id": "059dcfd886284d2bba76973ff93aa972",
+        "method": "POST",
+        "path": "/api/v1/orders/102/pay",
+        "status": 401,
+        "jwt_validated": false,
+        "message": "A valid Bearer token is required.",
+        "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "A valid Bearer token is required."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.854684+00:00",
+        "request_id": "6388f16a25784ef7a6d1a1246892c823",
+        "method": "POST",
+        "path": "/api/v1/orders/102/pay",
+        "status": 401,
+        "jwt_validated": false,
+        "message": "A valid Bearer token is required.",
+        "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "A valid Bearer token is required."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.881453+00:00",
+        "request_id": "5d6dae50290842a8bb9a8ef5ce85b10d",
+        "method": "POST",
+        "path": "/api/v1/orders/102/pay",
+        "status": 401,
+        "jwt_validated": false,
+        "message": "A valid Bearer token is required.",
+        "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
+      },
+      "body": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "A valid Bearer token is required."
+        }
+      }
+    },
+    {
+      "event": {
+        "time": "2026-12-17T16:24:12.900550+00:00",
+        "request_id": "a157ba955676418a88529495cf869bec",
+        "method": "GET",
+        "path": "/api/v1/orders/102",
+        "status": 200,
+        "jwt_validated": true,
+        "message": "Payload + HATEOAS _links returned.",
+        "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
+      },
+      "body": {
+        "id": 102,
+        "customer": "Nguyễn Văn An",
+        "items": [
+          {
+            "name": "Giáo trình Hệ thống phân tán",
+            "quantity": 1,
+            "unit_price": 200000
+          }
+        ],
+        "total": 200000,
+        "status": "SHIPPED",
+        "_links": {
+          "self": {
+            "href": "/api/v1/orders/102",
+            "method": "GET"
+          },
+          "collection": {
+            "href": "/api/v1/orders",
+            "method": "GET"
+          }
+        }
+      }
+    }
+  ],
+  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-232410-1e70b4",
+  "server_pid": 10900,
+  "server_port": 62089,
+  "cleanup_verified": true,
+  "forced_stop": false
+}
