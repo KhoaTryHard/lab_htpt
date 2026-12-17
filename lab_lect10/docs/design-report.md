@@ -216,6 +216,18 @@ stdout, summary và trace thật vào docs/evidence. Tệp docs/verification.jso
 ghi thời điểm, phiên bản dependency, số tests, độ phức tạp và hash source.
 Phần kết quả thực tế được thêm vào PDF từ chính tệp kiểm chứng này.
 
+Source tách riêng điều phối request, thay đổi thành viên và dispatch multicast
+ở server; vòng đọc TCP của client gọi bộ xử lý sự kiện, còn probe kiểm chứng
+có hàm riêng. Demo chia theo chuẩn bị, kịch bản slide, bảo mật và ABAC.
+Đóng tài nguyên được gom trong finally; close lặp an toàn, worker chỉ xác
+nhận hoàn tất sau khi thread dừng. CLI và wire format giữ nguyên.
+
+Công cụ có bộ kiểm thử riêng trong tools/tests, không đưa vào bộ nộp runtime.
+Manifest được kiểm tra chính xác tập tệp: từ chối tệp thừa, thiếu, hash sai,
+link hoặc đường dẫn vượt thư mục. Kiểm tra lặp sau khi chạy để phát hiện bộ
+nộp thay đổi trong lúc nghiệm thu. Bằng chứng mới được tạo trong vùng tạm
+rồi thay toàn bộ thư mục docs/evidence, không giữ log cũ khi chạy lại.
+
 Các công cụ phát triển nằm trong workspace. tools/prepare_submission.py xuất
 theo allowlist sau khi xác minh hash source, bằng chứng và báo cáo.
 tools/verify_submission.py kiểm tra SHA256SUMS, tạo

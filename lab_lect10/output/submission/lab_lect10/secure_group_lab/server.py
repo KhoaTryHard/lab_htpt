@@ -6,7 +6,7 @@ import socket
 import threading
 import uuid
 
-from .crypto import seal
+from .crypto import seal, unb64
 from .lkh import KeyTree, fingerprint
 from .policy import Policy
 from .protocol import Channel, ignore_controller_signals, recv_frame, send_frame
@@ -43,8 +43,6 @@ class Peer:
 
 class KeyServer:
     def __init__(self, config):
-        from .crypto import unb64
-
         self.tree = KeyTree(config.get("capacity", 8))
         self.credentials = {int(k): unb64(v) for k, v in config["credentials"].items()}
         self.roles = {int(k): v for k, v in config["roles"].items()}
@@ -102,6 +100,13 @@ class KeyServer:
             sock.close()
         if not was_stopped:
             self.trace.log("STOPPED")
+
+    def wait_closed(self):
+        with self.connections_lock:
+            threads = list(self.threads)
+        for worker in threads:
+            worker.join(8)
+        return not any(worker.is_alive() for worker in threads)
 
     def _connection(self, sock):
         peer = None
@@ -219,139 +224,143 @@ class KeyServer:
                 pass
 
     def _execute(self, peer, request):
-        member, op = peer.member, request["op"]
-        if op in ("JOIN", "LEAVE"):
-            # Kiểm tra khả năng phân phối trước khi thay đổi cây.
-            if any(m not in self.peers for m in self.tree.members):
-                raise RuntimeError("ACTIVE_MEMBER_OFFLINE")
-            plan = self.tree.join(member) if op == "JOIN" else self.tree.leave(member)
-            packet = plan.message()
-            if op == "JOIN":
-                self._deliver(
-                    [member],
-                    {
-                        "type": "BOOTSTRAP",
-                        "epoch": self.tree.epoch,
-                        "keys": self.tree.holdings(member),
-                    },
-                    expect_root=True,
-                )
-            acks = self._deliver(plan.recipients, packet, expect_root=True)
-            self.trace.log(
-                "REKEY_COMMITTED",
-                kind=op,
-                member=member,
-                epoch=plan.epoch,
-                encrypted_blocks=len(plan.blocks),
-                changed_nodes=plan.changed_nodes,
-                recipients=plan.recipients,
-                acknowledged=sorted(acks),
-                encrypted_packet=packet,
-            )
-            return {
-                "ok": True,
-                "epoch": plan.epoch,
-                "block_count": len(plan.blocks),
-                "rekey": packet,
-                "recipients": plan.recipients,
-                "root": fingerprint(self.tree.keys[0][1]),
-            }
-        if op == "MULTICAST":
-            evaluated_time = self.policy.now()
-            active = member in self.tree.members
-            role = self.roles.get(member)
-            action = request.get("action")
-            allowed, reason = self.policy.evaluate(
-                active, role, action, now=evaluated_time
-            )
-            policy_result = {
-                "subject": member,
-                "active": active,
-                "role": role,
-                "action": action,
-                "time": evaluated_time.isoformat(),
-                "timezone": "Asia/Saigon",
-                "window": "08:00:00-18:00:00",
-                "allowed": allowed,
-                "reason": reason,
-            }
-            self.trace.log(
-                "ABAC",
-                member=member,
-                role=role,
-                action=action,
-                evaluated_time=policy_result["time"],
-                allowed=allowed,
-                reason=reason,
-            )
-            if not allowed:
-                return {
-                    "ok": False,
-                    "reason": reason,
-                    "dispatched": False,
-                    "policy": policy_result,
-                }
-            if (
-                not isinstance(request.get("payload"), str)
-                or len(request["payload"]) > 8192
-            ):
-                raise ValueError("INVALID_PAYLOAD")
-            self.sequence += 1
-            root_version, root = self.tree.keys[0]
-            envelope = seal(
-                root,
-                {"text": request["payload"]},
+        if request["op"] in ("JOIN", "LEAVE"):
+            return self._membership_change(peer.member, request["op"])
+        if request["op"] == "MULTICAST":
+            return self._multicast(peer.member, request)
+        raise ValueError("UNKNOWN_OPERATION")
+
+    def _membership_change(self, member, op):
+        # Kiểm tra khả năng phân phối trước khi thay đổi cây.
+        if any(m not in self.peers for m in self.tree.members):
+            raise RuntimeError("ACTIVE_MEMBER_OFFLINE")
+        plan = self.tree.join(member) if op == "JOIN" else self.tree.leave(member)
+        packet = plan.message()
+        if op == "JOIN":
+            self._deliver(
+                [member],
                 {
-                    "purpose": "MULTICAST",
-                    "epoch": root_version,
-                    "sequence": self.sequence,
+                    "type": "BOOTSTRAP",
+                    "epoch": self.tree.epoch,
+                    "keys": self.tree.holdings(member),
                 },
+                expect_root=True,
             )
-            recipients = sorted(self.tree.members)
-            acks = self._deliver(
-                recipients,
-                {"type": "MULTICAST", "envelope": envelope},
-                expected_text=request["payload"],
-            )
-            self.trace.log(
-                "MULTICAST_DELIVERED",
-                member=member,
-                recipients=recipients,
-                sequence=self.sequence,
-                encrypted_packet=envelope,
-            )
+        acks = self._deliver(plan.recipients, packet, expect_root=True)
+        self.trace.log(
+            "REKEY_COMMITTED",
+            kind=op,
+            member=member,
+            epoch=plan.epoch,
+            encrypted_blocks=len(plan.blocks),
+            changed_nodes=plan.changed_nodes,
+            recipients=plan.recipients,
+            acknowledged=sorted(acks),
+            encrypted_packet=packet,
+        )
+        return {
+            "ok": True,
+            "epoch": plan.epoch,
+            "block_count": len(plan.blocks),
+            "rekey": packet,
+            "recipients": plan.recipients,
+            "root": fingerprint(self.tree.keys[0][1]),
+        }
+
+    def _multicast(self, member, request):
+        evaluated_time = self.policy.now()
+        active = member in self.tree.members
+        role = self.roles.get(member)
+        action = request.get("action")
+        allowed, reason = self.policy.evaluate(active, role, action, now=evaluated_time)
+        policy_result = {
+            "subject": member,
+            "active": active,
+            "role": role,
+            "action": action,
+            "time": evaluated_time.isoformat(),
+            "timezone": "Asia/Saigon",
+            "window": "08:00:00-18:00:00",
+            "allowed": allowed,
+            "reason": reason,
+        }
+        self.trace.log(
+            "ABAC",
+            member=member,
+            role=role,
+            action=action,
+            evaluated_time=policy_result["time"],
+            allowed=allowed,
+            reason=reason,
+        )
+        if not allowed:
             return {
-                "ok": True,
-                "dispatched": True,
-                "envelope": envelope,
-                "recipients": recipients,
-                "received": {str(m): a["text"] for m, a in acks.items()},
+                "ok": False,
+                "reason": reason,
+                "dispatched": False,
                 "policy": policy_result,
             }
-        raise ValueError("UNKNOWN_OPERATION")
+        if (
+            not isinstance(request.get("payload"), str)
+            or len(request["payload"]) > 8192
+        ):
+            raise ValueError("INVALID_PAYLOAD")
+        self.sequence += 1
+        root_version, root = self.tree.keys[0]
+        envelope = seal(
+            root,
+            {"text": request["payload"]},
+            {
+                "purpose": "MULTICAST",
+                "epoch": root_version,
+                "sequence": self.sequence,
+            },
+        )
+        recipients = sorted(self.tree.members)
+        acks = self._deliver(
+            recipients,
+            {"type": "MULTICAST", "envelope": envelope},
+            expected_text=request["payload"],
+        )
+        self.trace.log(
+            "MULTICAST_DELIVERED",
+            member=member,
+            recipients=recipients,
+            sequence=self.sequence,
+            encrypted_packet=envelope,
+        )
+        return {
+            "ok": True,
+            "dispatched": True,
+            "envelope": envelope,
+            "recipients": recipients,
+            "received": {str(m): a["text"] for m, a in acks.items()},
+            "policy": policy_result,
+        }
 
 
 def server_worker(config, control):
     ignore_controller_signals()
     server = None
+    thread = None
+    result = None
     try:
         server = KeyServer(config)
         thread = threading.Thread(target=server.serve, daemon=True)
         thread.start()
         control.send({"ok": True, "address": server.address})
         control.recv()
-        server.close()
-        thread.join(8)
-        with server.connections_lock:
-            threads = list(server.threads)
-        for worker in threads:
-            worker.join(8)
-        control.send(
-            {"ok": not thread.is_alive() and not any(t.is_alive() for t in threads)}
-        )
     except Exception as exc:
-        control.send({"ok": False, "reason": str(exc)})
+        result = {"ok": False, "reason": str(exc)}
     finally:
         if server:
             server.close()
+        if thread:
+            thread.join(8)
+        if result is None:
+            result = {"ok": not thread.is_alive() and server.wait_closed()}
+        try:
+            control.send(result)
+        except OSError:
+            pass
         control.close()

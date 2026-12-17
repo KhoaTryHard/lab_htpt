@@ -4,7 +4,15 @@ import argparse
 import hashlib
 from pathlib import Path
 
-from common import ROOT, configure_utf8, digest, read_json, save_json, verified_inputs
+from common import (
+    ROOT,
+    configure_utf8,
+    digest,
+    read_json,
+    save_json,
+    validate_manifest,
+    verified_inputs,
+)
 
 STANDALONE = "evidence/standalone-verification.json"
 
@@ -132,6 +140,7 @@ def main():
         if digest(target) != hashlib.sha256(data).hexdigest():
             raise RuntimeError(f"Copy mismatch: {name}")
     save_json(output / "SHA256SUMS.json", content_hashes(content))
+    validate_manifest(output)
     if not matched:
         print(
             "Bản xuất kiểm tra: cần chạy tools/verify_submission.py trước khi xuất bộ cuối."

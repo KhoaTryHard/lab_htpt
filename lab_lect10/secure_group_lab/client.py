@@ -39,6 +39,8 @@ class GroupClient:
         self.pending, self.snapshots, self.deliveries = {}, {}, []
         self.lock = threading.RLock()
         self.error = None
+        self._closed = False
+        self._close_lock = threading.Lock()
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
 
@@ -46,8 +48,7 @@ class GroupClient:
         try:
             while True:
                 message = self.channel.receive()
-                kind = message["type"]
-                if kind == "RESULT":
+                if message["type"] == "RESULT":
                     with self.lock:
                         result = self.pending.get(message["request_id"])
                     if result:
@@ -56,37 +57,7 @@ class GroupClient:
                 ack = {"type": "ACK", "ack_id": message["ack_id"], "ok": True}
                 try:
                     with self.lock:
-                        if kind == "BOOTSTRAP":
-                            self.ring.replace(message["keys"])
-                            self.active, self.epoch = True, message["epoch"]
-                            ack["root"] = self.ring.root_fingerprint()
-                        elif kind == "REKEY":
-                            count = self.ring.apply(message)
-                            self.ring.prune()
-                            self.epoch = message["epoch"]
-                            ack["root"] = self.ring.root_fingerprint()
-                            self.trace.log(
-                                "PATH_KEYS_UPDATED",
-                                epoch=self.epoch,
-                                decrypted_blocks=count,
-                                root=ack["root"],
-                            )
-                        elif kind == "MULTICAST":
-                            envelope = message["envelope"]
-                            version, key = self.ring.current()
-                            if (
-                                envelope["meta"]["purpose"] != "MULTICAST"
-                                or envelope["meta"]["epoch"] != version
-                            ):
-                                raise ValueError("STALE_ROOT")
-                            value = open_sealed(key, envelope)
-                            self.deliveries.append(value["text"])
-                            ack["text"] = value["text"]
-                            self.trace.log(
-                                "MULTICAST_DECRYPTED", text=value["text"], epoch=version
-                            )
-                        else:
-                            raise ValueError("UNEXPECTED_MESSAGE")
+                        ack.update(self._handle_event(message))
                 except Exception as exc:
                     ack.update(ok=False, reason=type(exc).__name__)
                 self.channel.send(ack)
@@ -95,6 +66,35 @@ class GroupClient:
             with self.lock:
                 for pending in self.pending.values():
                     pending.put({"ok": False, "reason": "CONNECTION_CLOSED"})
+
+    def _handle_event(self, message):
+        kind = message["type"]
+        if kind == "BOOTSTRAP":
+            self.ring.replace(message["keys"])
+            self.active, self.epoch = True, message["epoch"]
+            return {"root": self.ring.root_fingerprint()}
+        if kind == "REKEY":
+            count = self.ring.apply(message)
+            self.ring.prune()
+            self.epoch = message["epoch"]
+            root = self.ring.root_fingerprint()
+            self.trace.log(
+                "PATH_KEYS_UPDATED", epoch=self.epoch, decrypted_blocks=count, root=root
+            )
+            return {"root": root}
+        if kind == "MULTICAST":
+            envelope = message["envelope"]
+            version, key = self.ring.current()
+            if (
+                envelope["meta"]["purpose"] != "MULTICAST"
+                or envelope["meta"]["epoch"] != version
+            ):
+                raise ValueError("STALE_ROOT")
+            value = open_sealed(key, envelope)
+            self.deliveries.append(value["text"])
+            self.trace.log("MULTICAST_DECRYPTED", text=value["text"], epoch=version)
+            return {"text": value["text"]}
+        raise ValueError("UNEXPECTED_MESSAGE")
 
     def request(self, op, **fields):
         token, result = uuid.uuid4().hex, queue.Queue()
@@ -132,47 +132,55 @@ class GroupClient:
                     "deliveries": list(self.deliveries),
                 }
             if kind == "probe":
-                ring = (
-                    copy.deepcopy(self.snapshots[command["snapshot"]])
-                    if command.get("snapshot")
-                    else copy.deepcopy(self.ring)
-                )
-                decrypted = 0
-                for packet in command.get("rekeys", []):
-                    decrypted += ring.apply(packet)
-                invalid_tags = 0
-                envelope = command["envelope"]
-                # Thử mọi root thực sự có, kể cả khóa cũ; không chỉ so số epoch.
-                for (node, _), key in ring.keys.items():
-                    if node != 0:
-                        continue
-                    try:
-                        value = open_sealed(key, envelope)
-                        return {
-                            "ok": True,
-                            "can_decrypt": True,
-                            "text": value["text"],
-                            "rekey_blocks_decrypted": decrypted,
-                            "invalid_tags": invalid_tags,
-                        }
-                    except InvalidTag:
-                        invalid_tags += 1
-                return {
-                    "ok": True,
-                    "can_decrypt": False,
-                    "invalid_tags": invalid_tags,
-                    "rekey_blocks_decrypted": decrypted,
-                }
+                return self._probe(command)
         raise ValueError("UNKNOWN_LOCAL_COMMAND")
 
+    def _probe(self, command):
+        ring = (
+            copy.deepcopy(self.snapshots[command["snapshot"]])
+            if command.get("snapshot")
+            else copy.deepcopy(self.ring)
+        )
+        decrypted = 0
+        for packet in command.get("rekeys", []):
+            decrypted += ring.apply(packet)
+        invalid_tags = 0
+        envelope = command["envelope"]
+        # Thử mọi root thực sự có, kể cả khóa cũ; không chỉ so số epoch.
+        for (node, _), key in ring.keys.items():
+            if node != 0:
+                continue
+            try:
+                value = open_sealed(key, envelope)
+                return {
+                    "ok": True,
+                    "can_decrypt": True,
+                    "text": value["text"],
+                    "rekey_blocks_decrypted": decrypted,
+                    "invalid_tags": invalid_tags,
+                }
+            except InvalidTag:
+                invalid_tags += 1
+        return {
+            "ok": True,
+            "can_decrypt": False,
+            "invalid_tags": invalid_tags,
+            "rekey_blocks_decrypted": decrypted,
+        }
+
     def close(self):
-        self.channel.close()
+        with self._close_lock:
+            if not self._closed:
+                self.channel.close()
+                self._closed = True
         self.reader.join(3)
+        return not self.reader.is_alive()
 
 
 def client_worker(config, control):
     ignore_controller_signals()
     client = None
+    result = None
     try:
         client = GroupClient(config)
         control.send({"ok": True, "member": config["member"]})
@@ -184,11 +192,12 @@ def client_worker(config, control):
                 control.send(client.command(command))
             except Exception as exc:
                 control.send({"ok": False, "reason": str(exc)})
-        client.close()
-        control.send({"ok": not client.reader.is_alive()})
     except Exception as exc:
-        control.send({"ok": False, "reason": str(exc)})
+        result = {"ok": False, "reason": str(exc)}
     finally:
-        if client:
-            client.close()
+        closed = client.close() if client else False
+        try:
+            control.send(result if result is not None else {"ok": closed})
+        except OSError:
+            pass
         control.close()

@@ -13,6 +13,7 @@ from common import (
     configure_utf8,
     digest,
     read_json,
+    replace_evidence,
     run,
     save_json,
     source_hashes,
@@ -22,10 +23,27 @@ from common import (
 
 def main():
     configure_utf8()
+    (ROOT / "tmp").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT / "tmp", prefix="evidence-") as staging:
+        staged = Path(staging)
+        evidence = verify(staged)
+        replace_evidence(staged)
+    evidence["evidence_hashes"] = {
+        p.relative_to(ROOT).as_posix(): digest(p)
+        for p in sorted((ROOT / "docs/evidence").rglob("*"))
+        if p.is_file()
+    }
+    save_json(ROOT / "docs/verification.json", evidence)
+    print(
+        f"PASS: {evidence['checks']['tests']['total']} runtime tests, "
+        f"{evidence['checks']['tool_tests']['total']} tool tests, two demos, lint/format, "
+        "dependencies, secrecy and cleanup."
+    )
+
+
+def verify(target):
     from secure_group_lab.lkh import KeyTree
 
-    target = ROOT / "docs/evidence"
-    target.mkdir(parents=True, exist_ok=True)
     initial_hashes = source_hashes()
     checks = {}
     commands = {
@@ -38,6 +56,15 @@ def main():
             "discover",
             "-s",
             "tests",
+            "-v",
+        ],
+        "tool_tests": [
+            sys.executable,
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tools/tests",
             "-v",
         ],
         "lint": [
@@ -66,7 +93,7 @@ def main():
         output = run(command)
         (target / f"{name}.txt").write_text(output, encoding="utf-8", newline="\n")
         checks[name] = {"passed": True}
-        if name == "tests":
+        if name in ("tests", "tool_tests"):
             checks[name]["total"] = test_count(output)
     (ROOT / "tmp").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT / "tmp", prefix="verify-") as temporary:
@@ -92,7 +119,7 @@ def main():
                 or not result["outside_cleanup"]["ok"]
             ):
                 raise RuntimeError(f"Demo {scenario} failed")
-            shutil.copytree(output_dir, target / scenario, dirs_exist_ok=True)
+            shutil.copytree(output_dir, target / scenario)
             console = (output_dir / "console.txt").read_text(encoding="utf-8")
             if len(console.splitlines()) > 24 or str(output_dir) in console:
                 raise RuntimeError("Console too long or contains temporary paths")
@@ -134,11 +161,6 @@ def main():
                 raise RuntimeError(f"Unexpected secret field in evidence: {path}")
     if source_hashes() != initial_hashes:
         raise RuntimeError("Source changed during verification")
-    evidence_hashes = {
-        p.relative_to(ROOT).as_posix(): digest(p)
-        for p in sorted(target.rglob("*"))
-        if p.is_file()
-    }
     evidence = {
         "passed": True,
         "verified_at": datetime.now(UTC).isoformat(),
@@ -147,13 +169,9 @@ def main():
         "checks": checks,
         "complexity": complexity,
         "source_hashes": initial_hashes,
-        "evidence_hashes": evidence_hashes,
         "secret_scan": "passed",
     }
-    save_json(ROOT / "docs/verification.json", evidence)
-    print(
-        f"PASS: {checks['tests']['total']} tests, two demos, lint/format, dependencies, secrecy and cleanup."
-    )
+    return evidence
 
 
 if __name__ == "__main__":

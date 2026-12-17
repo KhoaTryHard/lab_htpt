@@ -99,6 +99,22 @@ class FailureTests(unittest.TestCase):
             self.client(1, b64(new_key()))
         self.assertNotIn(1, self.server.peers)
 
+    def test_client_close_is_repeatable_and_stops_reader(self):
+        client = self.client(1)
+        client.close()
+        client.close()
+        self.assertFalse(client.reader.is_alive())
+        self.assertEqual(client.sock.fileno(), -1)
+
+    def test_server_close_is_repeatable_and_disconnects_clients(self):
+        client = self.client(1)
+        self.server.close()
+        self.server.close()
+        self.thread.join(3)
+        client.reader.join(3)
+        self.assertFalse(self.thread.is_alive())
+        self.assertFalse(client.reader.is_alive())
+
     def test_failed_rekey_ack_prevents_further_dispatch(self):
         first, second = self.client(1), self.client(2)
         with patch.object(

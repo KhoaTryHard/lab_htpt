@@ -172,7 +172,8 @@ def main():
     story.append(Paragraph("8. Kết quả thực tế của bản bàn giao", heading))
     text = (
         f"Kiểm chứng lúc {evidence['verified_at']}. Python {evidence['python']}, cryptography {evidence['cryptography']}. "
-        f"{evidence['checks']['tests']['total']} tests đạt; demo slide39 và all đều đạt. Join ba block, Leave sáu block; "
+        f"{evidence['checks']['tests']['total']} tests runtime và {evidence['checks']['tool_tests']['total']} tests công cụ đạt; "
+        "demo slide39 và all đều đạt. Join ba block, Leave sáu block; "
         "Join/Leave secrecy được chứng minh bằng InvalidTag, payload bị sửa bị từ chối. ABAC đúng role/action/giờ. "
         "Các worker kết thúc exit code 0, không cưỡng bức dừng, cổng TCP đóng. Lint, format, pip check và quét khóa "
         "trong bằng chứng đều đạt. Trong bộ nộp, xem evidence/verification.json, evidence/summary.txt và "

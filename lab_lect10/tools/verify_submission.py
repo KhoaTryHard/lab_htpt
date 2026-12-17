@@ -8,7 +8,15 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from common import ROOT, configure_utf8, digest, read_json, run, save_json, test_count
+from common import (
+    ROOT,
+    configure_utf8,
+    read_json,
+    run,
+    save_json,
+    test_count,
+    validate_manifest,
+)
 
 
 def main():
@@ -17,11 +25,7 @@ def main():
     parser.add_argument("--submission", type=Path, required=True)
     args = parser.parse_args()
     submission = args.submission.resolve()
-    manifest = read_json(submission / "SHA256SUMS.json")
-    for name, expected in manifest.items():
-        target = (submission / name).resolve()
-        if not target.is_relative_to(submission) or digest(target) != expected:
-            raise RuntimeError(f"Manifest mismatch: {name}")
+    manifest = validate_manifest(submission)
     # README trong bộ nộp chỉ được dẫn đến tài liệu thực sự đã đóng gói.
     for reference in re.findall(
         r"\]\(([^)]+)\)", (submission / "README.md").read_text(encoding="utf-8")
@@ -79,6 +83,8 @@ def main():
         if len(console.splitlines()) > 24 or str(temporary) in console:
             raise RuntimeError("Standalone console too long or uses temporary paths")
         run([str(python), "-m", "pip", "check"], cwd=submission)
+    if validate_manifest(submission) != manifest:
+        raise RuntimeError("Submission changed during verification")
     files = {
         name: expected
         for name, expected in manifest.items()

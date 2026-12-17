@@ -96,6 +96,9 @@ Mỗi thư mục xuất phải chưa tồn tại; chọn `--output-dir` khác kh
 Trình xuất chỉ chấp nhận source và bằng chứng khớp hash đã kiểm chứng.
 `verify_submission.py` tạo venv riêng, cài dependency và chạy source trong bộ
 xuất. Bằng chứng độc lập chỉ được kèm vào bộ mới khi nội dung vẫn khớp.
+Manifest từ chối tệp thừa, thiếu, hash sai và đường dẫn ngoài bộ nộp; được
+kiểm tra lại sau khi chạy. Bộ tests công cụ ở `tools/tests` chỉ cần khi phát
+triển, đã được chạy cùng lint/format bởi `tools/verify.py`.
 
 ## 4. Chạy các terminal độc lập
 

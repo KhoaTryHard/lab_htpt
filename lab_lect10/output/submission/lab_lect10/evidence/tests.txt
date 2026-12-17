@@ -7,10 +7,12 @@ test_channel_replay_and_wrong_direction_rejected (test_crypto_policy_protocol.Pr
 test_fragmented_and_coalesced_frames (test_crypto_policy_protocol.ProtocolTests.test_fragmented_and_coalesced_frames) ... ok
 test_oversize_and_truncated_frames (test_crypto_policy_protocol.ProtocolTests.test_oversize_and_truncated_frames) ... ok
 test_client_cannot_override_role_time_or_action_policy (test_integration.FailureTests.test_client_cannot_override_role_time_or_action_policy) ... ok
+test_client_close_is_repeatable_and_stops_reader (test_integration.FailureTests.test_client_close_is_repeatable_and_stops_reader) ... ok
 test_failed_rekey_ack_prevents_further_dispatch (test_integration.FailureTests.test_failed_rekey_ack_prevents_further_dispatch) ... ok
 test_incorrect_plaintext_ack_is_not_reported_as_delivered (test_integration.FailureTests.test_incorrect_plaintext_ack_is_not_reported_as_delivered) ... ok
 test_policy_result_uses_server_attributes (test_integration.FailureTests.test_policy_result_uses_server_attributes) ... ok
 test_rekey_timeout_prevents_dispatch (test_integration.FailureTests.test_rekey_timeout_prevents_dispatch) ... ok
+test_server_close_is_repeatable_and_disconnects_clients (test_integration.FailureTests.test_server_close_is_repeatable_and_disconnects_clients) ... ok
 test_wrong_bootstrap_key_rejected (test_integration.FailureTests.test_wrong_bootstrap_key_rejected) ... ok
 test_cleanup_when_controller_is_interrupted (test_integration.IntegrationTests.test_cleanup_when_controller_is_interrupted) ... ok
 test_slide39_real_processes_and_full_scenarios (test_integration.IntegrationTests.test_slide39_real_processes_and_full_scenarios) ... ok
@@ -24,6 +26,6 @@ test_default_cli_and_quiet_json_saved_results (test_presentation.PresentationTes
 test_wrong_plaintext_or_recipient_must_fail_validation (test_presentation.PresentationTests.test_wrong_plaintext_or_recipient_must_fail_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 13.477s
+Ran 26 tests in 13.249s
 
 OK
