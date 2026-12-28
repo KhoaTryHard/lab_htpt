@@ -179,17 +179,12 @@ python -m unittest discover -s tests -v
 
 ## Kết quả kiểm chứng
 
-Ngày 17/12/2026, Python 3.12.10: **40/40 tests PASS** trong
-303.75 giây, gồm 12 chính sách quorum và 321 tổ hợp đọc/ghi TCP.
-Demo mặc định đạt 3/3 phần trên một cụm; bộ mở rộng đạt 8/8 ca. Ruff, format và
-cú pháp đều PASS. Các ca lỗi/Ctrl+C kiểm tra cả cleanup và mã thoát.
-Checkout sạch từ commit chạy demo trên Python 3.11.15 đạt 3/3 phần, output
-36 dòng; hash source và LF khớp, cleanup đầy đủ. Chi tiết lệnh chạy và kết quả
-nằm trong docs/verification.json.
+Ngày 28/12/2026 với Python 3.12.10, 40/40 test đạt sau 105,557 giây. Demo mặc định đạt 3/3 phần trên một cụm và bộ mở rộng đạt 8/8 ca. Chi tiết trong docs/verification.json.
 
-Xuất source nộp bài bằng tools/prepare_submission.py. Demo được điều phối trong
-một module riêng, lưu summary tại một nơi; số phần lấy từ danh sách kịch bản.
-Source dùng LF theo .gitattributes để hash ổn định giữa các hệ điều hành.
+
+Trong lần chạy ghi ở docs/demo-output.txt, năm replica cùng nhận giá trị phiên bản 5 sau 1,64 giây và bản xóa phiên bản 6 sau 2,02 giây. Chu kỳ 2 giây tính từ lúc bật gossip, không tính riêng từ từng yêu cầu. Thời gian hội tụ thay đổi theo thời điểm ghi và peer được chọn. Một replica giữ phiên bản 5 khi gia nhập lại phải nhận bản xóa 6 vì quy tắc so sánh phiên bản áp dụng cho cả tombstone.
+
+Test TCP duyệt 12 chính sách hợp lệ. Với từng tập ghi, test đọc qua từng tập đọc có kích thước quy định và so sánh bản ghi trả về với bản đã ghi. Cả 321 cặp tập đều trả về đúng bản ghi.
 
 ## Giả định và giới hạn
 

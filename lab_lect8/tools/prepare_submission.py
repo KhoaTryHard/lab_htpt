@@ -30,6 +30,8 @@ def main() -> None:
             "requirements-report.txt",
             "docs/design-report.md",
             "docs/sample-traces.md",
+            "docs/demo-output.txt",
+            "docs/all-output.txt",
             "docs/verification.json",
             "output/pdf/lab8-design-report.pdf",
         )

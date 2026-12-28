@@ -152,3 +152,7 @@ lưu kết quả mới và hash source. PDF dùng Arial hoặc DejaVu Sans, nh�
 
 Source dùng LF theo .gitattributes để hash giữ nguyên sau khi checkout trên
 Windows hoặc Linux. Bản trên main gồm đầy đủ source và PDF; không cần giải nén.
+
+### Bằng chứng giữa kỳ
+
+Mở [demo mặc định](docs/demo-output.txt) để theo dõi phiên bản trước và sau đồng bộ, sau đó xem [tám kịch bản](docs/all-output.txt) và [kết quả test](docs/verification.json). Dòng LOG chỉ đường dẫn tương đối trong lần chạy gốc. Chạy lại demo sẽ sinh thư mục mới trong `runs/`.

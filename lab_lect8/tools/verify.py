@@ -49,7 +49,7 @@ def run(command: list[str], log: Path) -> dict:
         )
     return {
         "passed": True,
-        "command": command,
+        "command": ["python", *command[1:]],
         "returncode": result.returncode,
         "seconds": round(time.monotonic() - start, 3),
         "output_sha256": hashlib.sha256(output).hexdigest(),
@@ -121,7 +121,9 @@ def main() -> None:
             item["scenario"]: {"passed": item["passed"]}
             for item in summary["scenarios"]
         }
-        results[name]["summary_file"] = paths[0].strip()
+        results[name]["summary_file"] = (
+            Path(paths[0].strip()).relative_to(ROOT).as_posix()
+        )
     for name, arguments in (("ruff", ["check"]), ("format", ["format", "--check"])):
         results[name] = run(
             [
@@ -155,7 +157,7 @@ def main() -> None:
         "syntax": {"passed": True},
         "quorum": {"valid_policies": 12, "tcp_read_write_subsets": 321},
         "source_hashes": before,
-        "log_directory": str(directory),
+        "log_directory": directory.name,
     }
     target = ROOT / "docs/verification.json"
     target.parent.mkdir(parents=True, exist_ok=True)

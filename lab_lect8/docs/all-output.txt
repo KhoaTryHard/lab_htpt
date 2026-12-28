@@ -1,0 +1,44 @@
+
+=== 1. Trace slide 38: Bob, replica cu va tombstone ===
+[CLIENT] Write key='user1' val='Bob' (NW=3)
+[S1] Write ACK Ver 1 | [S2] Write ACK Ver 1 | [S3] Write ACK Ver 1
+[SYSTEM] Write Committed. S4 and S5 are stale (Ver 0 = absent).
+[READ] NR=3: S1=v1, S4=v0, S5=v0 -> Bob (Ver 1, max version)
+[GOSSIP] S3 Push-Pull Anti-Entropy with S4...
+[S4] Memory State Updated -> key='user1' val='Bob' (Ver 1)
+[CLIENT] Delete key='user1' -> Written as Tombstone (Ver 2)
+[SYSTEM] S1..S5 converged via Tombstone gossip (5/5).
+[READ] user1 -> da xoa; is_tombstone=true, Ver 2
+[PASS] slide38; cleanup=True
+
+=== 2. Push-Pull: dong bo du lieu theo ca hai chieu ===
+[GOSSIP] pushed=7, pulled=7; batch=2
+[PASS] push-pull; cleanup=True
+
+=== 3. Node cu noi lai: du lieu da xoa khong hoi sinh ===
+[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu.
+[PASS] tombstone; cleanup=True
+
+=== 4. Quorum 3/3: hai node dung van hoat dong ===
+[SYSTEM] 2 crashes: write ACK=3, read OK
+[SYSTEM] 3 crashes: QUORUM_UNAVAILABLE
+[PASS] availability; cleanup=True
+
+=== 5. Read One Write All: NR=1, NW=5 ===
+[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu.
+[PASS] rowa; cleanup=True
+
+=== 6. Gossip nen ngau nhien moi 2 giay ===
+[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu.
+[PASS] background; cleanup=True
+
+=== 7. Retry va ghi dong thoi giu thu tu version ===
+[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu.
+[PASS] retry-order; cleanup=True
+
+=== 8. Timeout ACK sau khi du lieu da duoc ghi ===
+[SYSTEM] Da kiem chung trang thai va phan hoi TCP; xem summary.json de doi chieu.
+[PASS] uncertain-write; cleanup=True
+
+Ket qua: 8/8 PASS
+[LOG] runs\20261228-183653-adea704a\summary.json

@@ -1,0 +1,36 @@
+LAB 8 | Gossip & Quorum Simulator | Slide 36-38
+[SYSTEM] Dang khoi dong PROXY va 5 replica TCP...
+[SYSTEM] San sang: PROXY + S1..S5 (6 tien trinh); N=5, NR=3, NW=3
+[QUORUM] NR+NW=6>5; 2*NW=6>5 -> hop le.
+[SYSTEM] Gossip nen tam tat de quan sat replica cu o phan 1-2.
+
+=== 1. Quorum va trace slide 38 ===
+[CLIENT] Write key='user1' val='Bob' (NW=3)
+[S1] Write ACK Ver 1 | [S2] Write ACK Ver 1 | [S3] Write ACK Ver 1
+[SYSTEM] Write Committed. S4 and S5 are stale (Ver 0 = absent).
+[READ] NR=3: S1=v1, S4=v0, S5=v0 -> Bob (Ver 1, max version)
+[GOSSIP] S3 Push-Pull Anti-Entropy with S4...
+[S4] Memory State Updated -> key='user1' val='Bob' (Ver 1)
+[CLIENT] Delete key='user1' -> Written as Tombstone (Ver 2)
+[SYSTEM] S1..S5 converged via Tombstone gossip (5/5).
+[READ] user1 -> da xoa; is_tombstone=true, Ver 2
+[PASS] Quorum va trace slide 38
+
+=== 2. Push-Pull hai chieu ===
+[BEFORE] S1: left=L, thieu right | S5: right=R, thieu left
+[GOSSIP] S1->S5 push=['left'] | S1<-S5 pull=['right']
+[AFTER] S1 va S5 cung co left=L, right=R sau mot luot Push-Pull.
+[PASS] Push-Pull hai chieu
+
+=== 3. Gossip nen moi 2 giay ===
+[GOSSIP] Bat thread nen tai S1..S5: chu ky 2s, chon peer ngau nhien.
+[CLIENT] Write background='automatic' (Ver 5)
+[SYSTEM] Gossip nen: PUT hoi tu 5/5 replica sau 1.64s.
+[CLIENT] Delete background -> Tombstone (Ver 6)
+[GOSSIP] Peer ngau nhien thuc te: S1->S2, S2->S4, S3->S1, S4->S2, S5->S2
+[SYSTEM] Gossip nen: TOMBSTONE hoi tu 5/5 replica sau 2.02s.
+[PASS] Gossip nen moi 2 giay
+
+[KET QUA] DAT: 3/3 phan.
+[SYSTEM] Da dong 6 tien trinh va giai phong cac cong TCP.
+[LOG] runs\20261228-183647-55fa1369\summary.json
