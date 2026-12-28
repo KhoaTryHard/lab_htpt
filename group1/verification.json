@@ -1,0 +1,37 @@
+{
+  "archive": "Group1-Attendance-Labs-20261228-180337.zip",
+  "sha256": "9e58ad55a21468d26f40373a95026421aad37286912a8683858a88f3d4d1f6a0",
+  "python": "3.12.10",
+  "labs": {
+    "lab_lect1": {
+      "tests_passed": 78,
+      "demo_passed": true,
+      "verified_files": 37
+    },
+    "lab_lect2": {
+      "tests_passed": 33,
+      "demo_passed": true,
+      "verified_files": 37
+    },
+    "lab_lect3": {
+      "tests_passed": 11,
+      "demo_passed": true,
+      "verified_files": 14
+    },
+    "lab_lect6": {
+      "tests_passed": 7,
+      "demo_passed": true,
+      "verified_files": 7
+    },
+    "lab_lect7": {
+      "tests_passed": 60,
+      "demo_passed": true,
+      "verified_files": 31
+    },
+    "lab_lect12": {
+      "tests_passed": 35,
+      "demo_passed": true,
+      "verified_files": 43
+    }
+  }
+}
