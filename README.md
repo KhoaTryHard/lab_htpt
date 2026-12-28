@@ -27,22 +27,22 @@ Bắt đầu từ thư mục gốc, chuyển vào từng lab trước khi chạy
 
 ## Group 2 — Midterm Exam Labs
 
-Phần dưới đây ghi lệnh tham khảo cho nhóm giữa kỳ. Các lệnh dùng PowerShell từ thư mục gốc.
+Đã kiểm chứng 211 test chức năng (gồm hai test hồi quy Lab 04), 8 test công cụ Lab 10 và sáu demo. Xem [bộ nộp](group2/README.md), [24 tiêu chí](group2/RUBRIC_CHECKLIST.md) và [biên bản kiểm tra ZIP](group2/verification.json). Các lệnh dùng PowerShell từ thư mục gốc.
 
 ### Lab 4 — Ring leader election
 
 ```powershell
 Push-Location lab_lect4
 py -3.12 -m unittest discover -s tests -v
-py -3.12 -m leader_election --base-port 55000 --log-dir logs
+py -3.12 -m leader_election --log-dir logs
 Pop-Location
 ```
 
-Demo dùng cổng localhost 55000–55004 và tự kết thúc sau khi xác minh bầu được P4 khi P5 dừng. Xem [hướng dẫn lab 4](lab_lect4/README.md) để theo dõi trace, chạy stress test và tạo lại báo cáo.
+Demo tự chọn năm cổng localhost khả dụng và tự kết thúc sau khi xác minh bầu được P4 khi P5 dừng. Xem [hướng dẫn lab 4](lab_lect4/README.md) để theo dõi trace, chạy stress test và tạo lại báo cáo.
 
 ### Lab 5 — Two-Phase Commit
 
-Xem [hướng dẫn 2PC](lab_lect5/README.md).
+Trong thư mục lab_lect5, chạy `py -3.12 -m twopc demo` và `py -3.12 tools/check_evidence.py` để đối chiếu 12 WAL. Xem [hướng dẫn 2PC](lab_lect5/README.md).
 
 ### Lab 8 — Gossip & Quorum Simulator
 
@@ -123,3 +123,7 @@ py -3.12 group1/verify_archive.py "../submissions/Group1-Attendance-Labs-YYYYMMD
 ```
 
 Công cụ giải nén vào thư mục tạm, kiểm tra manifest, chạy test và demo riêng từng lab rồi đối chiếu lại nội dung gốc. Lab 01 dùng 24 lượt cho lần chạy nhanh sau giải nén. Báo cáo mẫu có đủ 120 lượt. Kết quả của bản đã bàn giao nằm tại [group1/verification.json](group1/verification.json).
+
+## Tạo lại bộ Group 2
+
+Trên Python 3.12, dùng công cụ từng lab để tạo bản xuất mới đã kiểm chứng cho Lab 08–11 trong bốn thư mục lab_lectN cùng cấp. Chỉ định thư mục cha với `py -3.12 group2/package.py --exports <thu-muc-cha>`. Nếu bỏ tham số này, công cụ lấy bản xuất tại output/submission/group2-final/lab_lectN trong từng lab. Lab 04 và 05 dùng danh sách tệp Git. Chạy `py -3.12 group2/verify_archive.py <duong-dan-zip>` trên ZIP vừa tạo. Công cụ thực thi mã trong ZIP, chỉ dùng với bản do anh tạo và tin cậy.
