@@ -11,7 +11,8 @@ import pytest
 
 from latency_lab import ROOT
 from latency_lab.processes import LabServices
-from test.support import assert_ports_released, free_ports
+
+from .support import assert_ports_released, free_ports
 
 
 def test_context_cleans_up_on_failure() -> None:

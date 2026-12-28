@@ -1,0 +1,82 @@
+LAB 01 - ARCHITECTING LATENCY HIDING (CLI)
+Task 1: A/server kiểm tra đăng ký tại server, chịu round-trip.
+Task 2: B/client tải JavaScript và kiểm tra định dạng trước khi truyền.
+Task 3: Đo A/B và liên hệ 8 giả định sai của Peter Deutsch.
+Dữ liệu mẫu: fullName=Nguyễn Văn A; password=********; confirm=********
+Email: broken / bench-valid@example.test / taken@example.test
+4 RTT × 3 tình huống × 2 chế độ × 5 lượt = 120 lượt đo; Ctrl+C để dừng.
+
+INFO:     Started server process [29424]
+INFO:     Started server process [8068]
+INFO:     Waiting for application startup.
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:3001 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:3000 (Press CTRL+C to quit)
+Task 2: Đã tải http://127.0.0.1:3000/shared/validation.mjs (1617 bytes); JavaScript chạy cục bộ trong Node.js.
+[5/120] RTT=   0 ms | invalid_format | A/server | median=   4.552 ms | req=5 | HTTP=422 | PASS
+[10/120] RTT=   0 ms | invalid_format | B/client | median=   0.019 ms | req=0 | HTTP=local | PASS
+[15/120] RTT=   0 ms | valid          | A/server | median=   4.125 ms | req=5 | HTTP=201 | PASS
+[20/120] RTT=   0 ms | valid          | B/client | median=   4.171 ms | req=5 | HTTP=201 | PASS
+[25/120] RTT=   0 ms | duplicate      | A/server | median=   4.111 ms | req=5 | HTTP=409 | PASS
+[30/120] RTT=   0 ms | duplicate      | B/client | median=   3.958 ms | req=5 | HTTP=409 | PASS
+[35/120] RTT= 200 ms | invalid_format | A/server | median= 220.537 ms | req=5 | HTTP=422 | PASS
+[40/120] RTT= 200 ms | invalid_format | B/client | median=   0.005 ms | req=0 | HTTP=local | PASS
+[45/120] RTT= 200 ms | valid          | A/server | median= 223.273 ms | req=5 | HTTP=201 | PASS
+[50/120] RTT= 200 ms | valid          | B/client | median= 222.760 ms | req=5 | HTTP=201 | PASS
+[55/120] RTT= 200 ms | duplicate      | A/server | median= 218.535 ms | req=5 | HTTP=409 | PASS
+[60/120] RTT= 200 ms | duplicate      | B/client | median= 223.827 ms | req=5 | HTTP=409 | PASS
+[65/120] RTT= 500 ms | invalid_format | A/server | median= 514.549 ms | req=5 | HTTP=422 | PASS
+[70/120] RTT= 500 ms | invalid_format | B/client | median=   0.009 ms | req=0 | HTTP=local | PASS
+[75/120] RTT= 500 ms | valid          | A/server | median= 506.004 ms | req=5 | HTTP=201 | PASS
+[80/120] RTT= 500 ms | valid          | B/client | median= 507.490 ms | req=5 | HTTP=201 | PASS
+[85/120] RTT= 500 ms | duplicate      | A/server | median= 514.476 ms | req=5 | HTTP=409 | PASS
+[90/120] RTT= 500 ms | duplicate      | B/client | median= 508.965 ms | req=5 | HTTP=409 | PASS
+[95/120] RTT=1000 ms | invalid_format | A/server | median=1009.460 ms | req=5 | HTTP=422 | PASS
+[100/120] RTT=1000 ms | invalid_format | B/client | median=   0.005 ms | req=0 | HTTP=local | PASS
+[105/120] RTT=1000 ms | valid          | A/server | median=1010.652 ms | req=5 | HTTP=201 | PASS
+[110/120] RTT=1000 ms | valid          | B/client | median=1020.388 ms | req=5 | HTTP=201 | PASS
+[115/120] RTT=1000 ms | duplicate      | A/server | median=1009.830 ms | req=5 | HTTP=409 | PASS
+[120/120] RTT=1000 ms | duplicate      | B/client | median= 990.883 ms | req=5 | HTTP=409 | PASS
+
+Task 3 - Tổng hợp đã kiểm chứng:
+RTT ms | Tình huống      | Mode     | n   | Median ms | P95 ms    | Req | HTTP  | Check
+-------+----------------+----------+-----+-----------+-----------+-----+-------+------
+     0 | invalid_format | A/server |   5 |     4.552 |     8.780 |   5 | 422   | PASS
+     0 | invalid_format | B/client |   5 |     0.019 |     0.572 |   0 | local | PASS
+     0 | valid          | A/server |   5 |     4.125 |     4.473 |   5 | 201   | PASS
+     0 | valid          | B/client |   5 |     4.171 |     5.198 |   5 | 201   | PASS
+     0 | duplicate      | A/server |   5 |     4.111 |     4.247 |   5 | 409   | PASS
+     0 | duplicate      | B/client |   5 |     3.958 |     4.873 |   5 | 409   | PASS
+   200 | invalid_format | A/server |   5 |   220.537 |   237.507 |   5 | 422   | PASS
+   200 | invalid_format | B/client |   5 |     0.005 |     0.013 |   0 | local | PASS
+   200 | valid          | A/server |   5 |   223.273 |   228.167 |   5 | 201   | PASS
+   200 | valid          | B/client |   5 |   222.760 |   224.378 |   5 | 201   | PASS
+   200 | duplicate      | A/server |   5 |   218.535 |   225.233 |   5 | 409   | PASS
+   200 | duplicate      | B/client |   5 |   223.827 |   241.742 |   5 | 409   | PASS
+   500 | invalid_format | A/server |   5 |   514.549 |   518.102 |   5 | 422   | PASS
+   500 | invalid_format | B/client |   5 |     0.009 |     0.024 |   0 | local | PASS
+   500 | valid          | A/server |   5 |   506.004 |   517.482 |   5 | 201   | PASS
+   500 | valid          | B/client |   5 |   507.490 |   510.102 |   5 | 201   | PASS
+   500 | duplicate      | A/server |   5 |   514.476 |   521.366 |   5 | 409   | PASS
+   500 | duplicate      | B/client |   5 |   508.965 |   519.172 |   5 | 409   | PASS
+  1000 | invalid_format | A/server |   5 |  1009.460 |  1031.681 |   5 | 422   | PASS
+  1000 | invalid_format | B/client |   5 |     0.005 |     0.018 |   0 | local | PASS
+  1000 | valid          | A/server |   5 |  1010.652 |  1036.633 |   5 | 201   | PASS
+  1000 | valid          | B/client |   5 |  1020.388 |  1029.855 |   5 | 201   | PASS
+  1000 | duplicate      | A/server |   5 |  1009.830 |  1035.493 |   5 | 409   | PASS
+  1000 | duplicate      | B/client |   5 |   990.883 |  1005.083 |   5 | 409   | PASS
+
+Liên hệ 8 giả định sai:
+- The network is reliable: Chưa giải quyết. Mất mạng vẫn làm đăng ký thất bại.
+- The network is secure: Chưa giải quyết. Server luôn validation lại; local validation không thay thế TLS, xác thực hay phân quyền.
+- The network is homogeneous: Chưa giải quyết. JSON/HTTP hỗ trợ giao tiếp; khác biệt nền tảng và quy tắc vẫn cần được kiểm thử.
+- The topology does not change: Chưa giải quyết. Không mô phỏng đổi tuyến hay đổi địa chỉ.
+- Latency is zero: Giảm tác động trực tiếp. Lỗi định dạng được phản hồi tại client, tránh một round-trip khi RTT tăng.
+- Bandwidth is infinite: Giảm tác động. Không gửi body đăng ký và không nhận body lỗi cho dữ liệu sai định dạng.
+- Transport cost is zero: Giảm tác động. Tránh request không cần thiết; chưa đo tiền, header/TLS hoặc chi phí tải module ban đầu.
+- There is one administrator: Chưa giải quyết. Không mô phỏng chính sách hay miền quản trị độc lập.
+
+PASS: 120 lượt, 24 nhóm, 100 request đăng ký. Server/proxy/Node đã dừng.
+Báo cáo: .\reports\demo-5 (benchmark.csv, summary.json, analysis.md)
