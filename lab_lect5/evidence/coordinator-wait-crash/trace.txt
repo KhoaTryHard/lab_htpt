@@ -1,0 +1,34 @@
+[P1] LISTEN ('127.0.0.1', 51147) WAL=./data/P1/wal.jsonl
+[P2] LISTEN ('127.0.0.1', 51148) WAL=./data/P2/wal.jsonl
+[P3] LISTEN ('127.0.0.1', 51149) WAL=./data/P3/wal.jsonl
+[COORD] LISTEN ('127.0.0.1', 51146) WAL=./data/COORD/wal.jsonl
+[COORD] Tx 101 Bat dau -> Log START_2PC (fsync) -> WAIT
+[COORD] Tx 101 PHA 1: Multicast VOTE_REQUEST
+[P1] Tx 101 Log INIT (fsync) -> INIT
+[P2] Tx 101 Log INIT (fsync) -> INIT
+[P3] Tx 101 Log INIT (fsync) -> INIT
+[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P2] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P3] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P1
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P2
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P3
+[COORD] Tx 101 FAILPOINT before_decision -> tien trinh dung (exit 86)
+[SYSTEM] Tx 101 STATUS P1: READY, khoa x=101, GET x=0; COORD da dung
+[SYSTEM] Tx 101 STATUS P2: READY, khoa x=101, GET x=0; COORD da dung
+[SYSTEM] Tx 101 STATUS P3: READY, khoa x=101, GET x=0; COORD da dung
+[SYSTEM] Tx 101 BLOCKING: cac node van READY va giu khoa sau han cho phieu
+[SYSTEM] Khoi dong lai COORD, giu nguyen WAL
+[COORD] Tx 101 RECOVER WAIT: WAL co START_2PC, chua co quyet dinh
+[COORD] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; phuc hoi khi chua co quyet dinh
+[COORD] Tx 101 RECOVER ABORT: phat lai quyet dinh tu WAL
+[COORD] LISTEN ('127.0.0.1', 51146) WAL=./data/COORD/wal.jsonl
+[COORD] Tx 101 PHA 2: Multicast GLOBAL_ABORT
+[P1] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[P2] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[P3] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[COORD] Tx 101 Nhan ACK tu P1 (1/3)
+[COORD] Tx 101 Nhan ACK tu P2 (2/3)
+[COORD] Tx 101 Nhan ACK tu P3 (3/3)
+[COORD] Tx 101 Log END_2PC (fsync) -> du 3/3 ACK
+[SYSTEM] Tx 101: ABORT hoan tat | ACK 3/3 | x: P1=0, P2=0, P3=0 | Da giai phong khoa

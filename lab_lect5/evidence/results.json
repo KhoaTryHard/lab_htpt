@@ -1,0 +1,340 @@
+{
+  "results": [
+    {
+      "scenario": "all-commit",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ],
+      "artifacts": "all-commit"
+    },
+    {
+      "scenario": "vote-abort",
+      "passed": true,
+      "decision": "GLOBAL_ABORT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_ABORT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 0
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ],
+      "artifacts": "vote-abort"
+    },
+    {
+      "scenario": "vote-timeout",
+      "passed": true,
+      "decision": "GLOBAL_ABORT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_ABORT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 0
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "participant-ready-crash",
+      "passed": true,
+      "decision": "GLOBAL_ABORT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_ABORT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 0
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "coordinator-wait-crash",
+      "passed": true,
+      "decision": "GLOBAL_ABORT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_ABORT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 0,
+            "P2": 0,
+            "P3": 0
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ],
+      "artifacts": "coordinator-wait-crash"
+    },
+    {
+      "scenario": "coordinator-commit-crash",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "coordinator-partial-crash",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "participant-decision-crash",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "lost-ack",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    },
+    {
+      "scenario": "restart-all",
+      "passed": true,
+      "decision": "GLOBAL_COMMIT",
+      "completed": true,
+      "transactions": [
+        {
+          "tx_id": "101",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        },
+        {
+          "tx_id": "102",
+          "decision": "GLOBAL_ABORT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 10,
+            "P2": 20,
+            "P3": 30
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        },
+        {
+          "tx_id": "103",
+          "decision": "GLOBAL_COMMIT",
+          "completed": true,
+          "acked": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "values": {
+            "P1": 12,
+            "P2": 22,
+            "P3": 32
+          },
+          "locks": {
+            "P1": {},
+            "P2": {},
+            "P3": {}
+          },
+          "wal_ended": true
+        }
+      ]
+    }
+  ],
+  "output_dir": "."
+}

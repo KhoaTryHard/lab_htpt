@@ -1,0 +1,4 @@
+{"data":{"node":"COORD","participants":["P1","P2","P3"]},"event":"META","seq":1,"tx_id":null}
+{"data":{"fingerprint":"d82208d9b3172215f8de0c541e398401dc13bcc8cab28d1b1c2acb0aa632f45d","operations":{"P1":[{"key":"x","op":"SET","value":10}],"P2":[{"key":"x","op":"SET","value":20}],"P3":[{"key":"x","op":"SET","value":30}]},"participants":["P1","P2","P3"]},"event":"START_2PC","seq":2,"tx_id":"101"}
+{"data":{"fingerprint":"d82208d9b3172215f8de0c541e398401dc13bcc8cab28d1b1c2acb0aa632f45d","reason":"recovery_without_decision","votes":{}},"event":"GLOBAL_ABORT","seq":3,"tx_id":"101"}
+{"data":{},"event":"END_2PC","seq":4,"tx_id":"101"}
