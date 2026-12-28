@@ -52,6 +52,7 @@ def check_archive(path, output):
                     raise ValueError(name)
             z.extractall(temp)
         verify(root)
+        originals = {p: digest(p) for p in root.rglob("*") if p.is_file()}
         env = {
             **os.environ,
             "PYTHONUTF8": "1",
@@ -121,7 +122,14 @@ def check_archive(path, output):
                 "demo_passed": True,
                 "verified_files": len(manifest),
             }
-            output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+        if digest(path) != report["sha256"] or any(
+            digest(p) != sha for p, sha in originals.items()
+        ):
+            raise RuntimeError(
+                "Archive or original content changed during verification"
+            )
+        report.update(files=len(originals), manifest_before=True, unchanged_after=True)
+        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     print(
         "PASS",
         sum(x["tests_passed"] for x in report["labs"].values()),

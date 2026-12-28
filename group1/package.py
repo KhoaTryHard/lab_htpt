@@ -5,6 +5,8 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -79,10 +81,23 @@ def export(target, dfs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--dfs", type=Path, required=True, help="Verified Lab 12 export"
-    )
+    parser.add_argument("--dfs", type=Path, help="Verified Lab 12 export")
     parser.add_argument("--parent", type=Path, default=ROOT.parent / "submissions")
     opts = parser.parse_args()
     stamp = datetime.now(timezone(timedelta(hours=7))).strftime("%Y%m%d-%H%M%S")
-    export(opts.parent / f"Group1-Attendance-Labs-{stamp}", opts.dfs)
+    target = opts.parent / f"Group1-Attendance-Labs-{stamp}"
+    if opts.dfs:
+        export(target, opts.dfs)
+    else:
+        with tempfile.TemporaryDirectory() as staging:
+            dfs = Path(staging) / "lab_lect12"
+            tools = ROOT / "lab_lect12/tools"
+            subprocess.run(
+                [sys.executable, tools / "prepare_submission.py", "--output-dir", dfs],
+                check=True,
+            )
+            subprocess.run(
+                [sys.executable, tools / "verify_submission.py", "--submission", dfs],
+                check=True,
+            )
+            export(target, dfs)
