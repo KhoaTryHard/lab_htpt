@@ -2,6 +2,8 @@
 
 Repo tổng hợp các bài thực hành môn Hệ thống phân tán. Mỗi lab có thư mục riêng, tài liệu và cách chạy độc lập. Lịch sử commit của các repo `lab_lect1`, `lab_lect2`, `lab_lect3` được giữ lại khi gom vào repo này.
 
+[Báo cáo kiểm toán 12 lab](AUDIT.md) · [Group 1](group1/README.md) · [Group 2](group2/README.md)
+
 ## Group 1 — Attendance Labs
 
 [Hướng dẫn demo](group1/README.md) · [Đối chiếu rubric](group1/RUBRIC_CHECKLIST.md)
@@ -104,26 +106,27 @@ Demo gọi HTTP thật, trình bày đúng ba dòng trace slide 39 cho đơn 102
 chứng CRUD, HATEOAS, JWT và OpenAPI 3.0.3. Xem [hướng dẫn Lab 11](lab_lect11/README.md)
 để thử Swagger, đọc báo cáo PDF và xuất thư mục nộp đã kiểm chứng độc lập.
 
-## Tạo lại bộ Group 1
+## Dựng lại hai bộ nộp từ bản clone sạch
 
-Dùng PowerShell tại gốc repo với Python 3.12, uv, Node.js 20+ và Git. Chỉ đóng gói sau khi đã lưu và kiểm tra các thay đổi của từng lab. Bộ xuất lấy tệp đã được Git quản lý từ thư mục làm việc, bỏ slide và dữ liệu chạy thử. Riêng Lab 12 dùng bản xuất đã xác minh bằng công cụ của chính bài.
-
-```powershell
-$stamp = Get-Date -Format yyyyMMdd-HHmmss
-$dfs = "lab_lect12/output/submission/$stamp/lab_lect12"
-py -3.12 lab_lect12/tools/prepare_submission.py --output-dir $dfs
-py -3.12 lab_lect12/tools/verify_submission.py --submission $dfs
-py -3.12 group1/package.py --dfs $dfs
-```
-
-Nếu thay đổi mã Lab 12, chạy lại kiểm chứng và tạo PDF theo hướng dẫn trong lab trước khi xuất. Lệnh cuối tạo thư mục và ZIP mới trong `../submissions`. Để kiểm tra ZIP, thay đường dẫn ví dụ sau bằng đường dẫn vừa in.
+Chạy từ thư mục gốc bằng PowerShell với Git, Python 3.12, uv và Node.js 20 trở lên. Cần kết nối mạng để cài dependency. Tài liệu bài giảng là nguồn tham khảo bên ngoài. Các báo cáo và bằng chứng thực thi nằm trong từng lab.
 
 ```powershell
-py -3.12 group1/verify_archive.py "../submissions/Group1-Attendance-Labs-YYYYMMDD-HHMMSS.zip" "../submissions/check-$stamp.json"
+py -3.12 -m unittest group2.test_release -v
+py -3.12 group1/package.py
+py -3.12 group2/package.py
 ```
 
-Công cụ giải nén vào thư mục tạm, kiểm tra manifest, chạy test và demo riêng từng lab rồi đối chiếu lại nội dung gốc. Lab 01 dùng 24 lượt cho lần chạy nhanh sau giải nén. Báo cáo mẫu có đủ 120 lượt. Kết quả của bản đã bàn giao nằm tại [group1/verification.json](group1/verification.json).
+Group 1 tự xuất Lab 12, chạy test và demo của bản độc lập, sau đó cập nhật chứng nhận trong thư mục docs của Lab 12. Group 2 tạo bản xuất tạm của Lab 08–11 từ nguồn và bằng chứng đã xác minh. Hai lệnh vẫn nhận `--dfs` và `--exports` nếu có sẵn bản xuất đã kiểm tra. Tham số `--parent` đổi thư mục đích mặc định `../submissions`. Nếu thay đổi mã nguồn, hãy chạy lại công cụ kiểm chứng và dựng báo cáo của lab đó trước khi đóng gói.
 
-## Tạo lại bộ Group 2
+Mỗi lệnh in đường dẫn ZIP mới. Thay tên ví dụ bằng đúng tên vừa in, sau đó chạy hai lệnh dưới đây. Chỉ dùng ZIP tin cậy vì quy trình sẽ thực thi mã bên trong.
 
-Trên Python 3.12, dùng công cụ từng lab để tạo bản xuất mới đã kiểm chứng cho Lab 08–11 trong bốn thư mục lab_lectN cùng cấp. Chỉ định thư mục cha với `py -3.12 group2/package.py --exports <thu-muc-cha>`. Nếu bỏ tham số này, công cụ lấy bản xuất tại output/submission/group2-final/lab_lectN trong từng lab. Lab 04 và 05 dùng danh sách tệp Git. Chạy `py -3.12 group2/verify_archive.py <duong-dan-zip>` trên ZIP vừa tạo. Công cụ thực thi mã trong ZIP, chỉ dùng với bản do anh tạo và tin cậy.
+```powershell
+py -3.12 group1/verify_archive.py "../submissions/Group1-Attendance-Labs-YYYYMMDD-HHMMSS.zip" "../submissions/check-group1.json"
+py -3.12 group2/verify_archive.py "../submissions/Group2-Midterm-Exam-Labs-YYYYMMDD-HHMMSS.zip" --report "../submissions/check-group2.json"
+```
+
+Công cụ giải nén từng ZIP vào thư mục tạm, đối chiếu manifest, chạy test và demo, rồi kiểm tra lại các tệp gốc. Lab 01 dùng 24 lượt khi kiểm tra ZIP và 120 lượt cho benchmark đầy đủ. Xem [biên bản Group 1](group1/verification.json) và [biên bản Group 2](group2/verification.json).
+
+## Kiểm tra tự động
+
+GitHub Actions chọn Lab 01–10 theo tệp thay đổi, chạy toàn nhóm khi sửa công cụ dùng chung. Mỗi job Windows kiểm tra cú pháp bằng Ruff, chạy bộ test và demo của một lab, tối đa 20 phút. Lab 11 và 12 giữ workflow riêng. Các thay đổi bằng chứng cũng được kiểm tra với SHA-256 của tệp Git.
