@@ -26,6 +26,6 @@ test_default_cli_and_quiet_json_saved_results (test_presentation.PresentationTes
 test_wrong_plaintext_or_recipient_must_fail_validation (test_presentation.PresentationTests.test_wrong_plaintext_or_recipient_must_fail_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 13.249s
+Ran 26 tests in 18.191s
 
 OK
