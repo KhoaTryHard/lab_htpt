@@ -1,0 +1,28 @@
+[LAB09] 3 tiến trình TCP | Alice=4120 | KDC=37552 | Bob=31756
+[INFO] Nonce hiển thị rút gọn; giá trị đầy đủ có trong trace.
+
+[PHẦN 1] Xác thực KDC và Secure RPC (slide 40)
+[CLIENT] Xin khóa phiên cho Server_Bob | R_A=82ed4c2b…8937.
+[KDC] Đã tạo khóa phiên K_AB và Ticket_Bob.
+[CLIENT] Đã kiểm tra R_A/Bob và chuyển Ticket_Bob đến server.
+[SERVER] Đã giải mã ticket; gửi challenge R_B=76393164…7261.
+[CLIENT] Đã gửi đáp án R_B - 1 (mã hóa bằng K_AB).
+[SERVER] Đáp án R_B - 1 hợp lệ; xác thực hai phía hoàn tất.
+[CLIENT] Đã thiết lập Secure Channel với Server_Bob.
+[CLIENT] Đã gửi Write('Balance', 500) | AES-CBC + HMAC-SHA256.
+[SERVER] HMAC-SHA256 hợp lệ; đã giải mã và ghi Balance=500.
+[CHECK] Read('Balance') = 500 | revision=1 | ĐẠT.
+
+[PHẦN 2] Toàn vẹn: từ chối gói bị sửa
+[CLIENT] Đã gửi Write('Balance', 999) bị sửa 1 bit ciphertext (giữ MAC cũ).
+[SERVER] BAD_MAC - từ chối gói bị sửa trước khi thực thi.
+[CHECK] Balance=500 | revision trước=1, sau=1 | ĐẠT.
+
+[PHẦN 3] Chống phát lại: nonce chỉ dùng một lần
+[CLIENT] Ghi hợp lệ Balance=500 | nonce=a7b17a13…a56d | revision=2.
+[CLIENT] Đã phát lại nguyên gói vừa ghi | cùng nonce=a7b17a13…a56d.
+[SERVER] REPLAY - nonce đã dùng, từ chối thực thi lần hai.
+[CHECK] Balance=500 | revision trước phát lại=2, sau=2 | ĐẠT.
+
+[RESULT] ĐẠT 3/3 phần | KDC/Bob đã dừng, cổng TCP đã đóng.
+[LOG] .\runs\20261228-113851-e7cccdc2\summary.json

@@ -33,6 +33,8 @@ Mô hình tin cậy gồm OS, KDC và cryptography; người cùng tài khoản 
 
 ## 3. Năm bước Needham-Schroeder
 
+Alice → KDC → Alice (vé cho Bob) → Bob → Alice (thử thách) → Bob (xác nhận). Sau bước 5, Bob mới cho phép gọi RPC trong phiên đã xác thực.
+
 1. Alice gửi KDC (Alice, Bob, R_A), R_A là nonce ngẫu nhiên 128 bit.
 2. KDC sinh K_AB và session ID, trả E_KA(R_A, Bob, K_AB, Ticket_Bob), trong đó
    Ticket_Bob = E_KB(K_AB, Alice, Bob, session ID, thời điểm cấp, hết hạn).

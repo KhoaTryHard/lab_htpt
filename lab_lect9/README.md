@@ -118,3 +118,7 @@ Store và cache ở RAM; simulator localhost giả định OS/KDC tin cậy.
 
 Runtime cần cryptography; Ruff chỉ dùng kiểm chứng, ReportLab chỉ dùng tạo PDF.
 PDF nhúng Arial/DejaVu Sans, hỗ trợ `--font-dir` khi tạo lại trên máy khác.
+
+## Trình bày giữa kỳ
+
+Mở [trace TCP](docs/demo-output.txt) và [kết quả kiểm tra](docs/verification.json). Chỉ ra ba PID, năm bước cấp vé và thử thách, sau đó so sánh Balance sau RPC hợp lệ với hai lần bị từ chối. Lệnh verify tạo lại trace và thay đường dẫn máy bằng dấu chấm.

@@ -133,7 +133,7 @@ def main():
         "source_hashes": source_hashes(),
         "files": manifest,
         "checks": checks,
-        "log_directory": str(directory),
+        "log_directory": directory.relative_to(ROOT).as_posix(),
     }
     target = ROOT / "docs/submission-verification.json"
     target.write_text(
