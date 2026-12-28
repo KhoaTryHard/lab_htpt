@@ -1,0 +1,217 @@
+[
+  {
+    "seed": 0,
+    "event_count": 95,
+    "counts": {
+      "LOCAL": 31,
+      "SEND": 30,
+      "RECEIVE": 30,
+      "RECV_SKIPPED": 4,
+      "CONFLICT": 30
+    },
+    "conflicts": 30,
+    "final_clocks": {
+      "0": {
+        "lamport": 29,
+        "vector": [
+          28,
+          25,
+          24
+        ]
+      },
+      "1": {
+        "lamport": 31,
+        "vector": [
+          23,
+          31,
+          23
+        ]
+      },
+      "2": {
+        "lamport": 32,
+        "vector": [
+          21,
+          28,
+          32
+        ]
+      }
+    },
+    "workers_alive": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "seed": 1,
+    "event_count": 93,
+    "counts": {
+      "LOCAL": 34,
+      "SEND": 25,
+      "RECEIVE": 25,
+      "RECV_SKIPPED": 9,
+      "CONFLICT": 25
+    },
+    "conflicts": 25,
+    "final_clocks": {
+      "0": {
+        "lamport": 30,
+        "vector": [
+          27,
+          21,
+          26
+        ]
+      },
+      "1": {
+        "lamport": 33,
+        "vector": [
+          23,
+          29,
+          27
+        ]
+      },
+      "2": {
+        "lamport": 31,
+        "vector": [
+          26,
+          21,
+          28
+        ]
+      }
+    },
+    "workers_alive": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "seed": 7,
+    "event_count": 95,
+    "counts": {
+      "LOCAL": 38,
+      "SEND": 27,
+      "RECEIVE": 27,
+      "RECV_SKIPPED": 3,
+      "CONFLICT": 27
+    },
+    "conflicts": 27,
+    "final_clocks": {
+      "0": {
+        "lamport": 32,
+        "vector": [
+          32,
+          27,
+          28
+        ]
+      },
+      "1": {
+        "lamport": 32,
+        "vector": [
+          25,
+          32,
+          22
+        ]
+      },
+      "2": {
+        "lamport": 30,
+        "vector": [
+          10,
+          27,
+          28
+        ]
+      }
+    },
+    "workers_alive": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "seed": 42,
+    "event_count": 95,
+    "counts": {
+      "LOCAL": 36,
+      "SEND": 23,
+      "RECEIVE": 23,
+      "RECV_SKIPPED": 13,
+      "CONFLICT": 23
+    },
+    "conflicts": 23,
+    "final_clocks": {
+      "0": {
+        "lamport": 28,
+        "vector": [
+          25,
+          22,
+          25
+        ]
+      },
+      "1": {
+        "lamport": 29,
+        "vector": [
+          24,
+          29,
+          26
+        ]
+      },
+      "2": {
+        "lamport": 29,
+        "vector": [
+          25,
+          22,
+          28
+        ]
+      }
+    },
+    "workers_alive": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "seed": 2026,
+    "event_count": 103,
+    "counts": {
+      "LOCAL": 25,
+      "SEND": 36,
+      "RECEIVE": 36,
+      "RECV_SKIPPED": 6,
+      "CONFLICT": 36
+    },
+    "conflicts": 36,
+    "final_clocks": {
+      "0": {
+        "lamport": 31,
+        "vector": [
+          30,
+          27,
+          26
+        ]
+      },
+      "1": {
+        "lamport": 34,
+        "vector": [
+          26,
+          34,
+          24
+        ]
+      },
+      "2": {
+        "lamport": 36,
+        "vector": [
+          25,
+          25,
+          33
+        ]
+      }
+    },
+    "workers_alive": [
+      false,
+      false,
+      false
+    ]
+  }
+]

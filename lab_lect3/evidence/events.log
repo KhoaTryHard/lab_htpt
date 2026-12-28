@@ -1,0 +1,7 @@
+[P0] LOCAL EVENT   | Lamport: 1 | Vector: [1, 0, 0]
+[P0] SEND MSG to P1 | Lamport: 2 | Vector: [2, 0, 0]
+[P1] RECV MSG fr P0 | Lamport: 3 | Vector: [2, 1, 0]
+[P2] LOCAL EVENT   | Lamport: 1 | Vector: [0, 0, 1]
+[P1] SEND MSG to P2 | Lamport: 4 | Vector: [2, 2, 0]
+[P2] CONFLICT DETECTED with P1! Vector [0, 0, 1] || [2, 2, 0]
+[P2] RECV MSG fr P1 | Lamport: 5 | Vector: [2, 2, 2]
