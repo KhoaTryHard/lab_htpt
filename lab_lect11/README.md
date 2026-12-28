@@ -178,3 +178,7 @@ kiểm chứng sẽ bị từ chối xuất; PDF cũ cũng bị phát hiện.
 - [Kết quả kiểm chứng source](docs/verification.json) và [bộ nộp độc lập](docs/submission-verification.json).
 
 Rubric: **REST/HTTP 35% - HATEOAS 25% - JWT/lỗi 25% - OpenAPI/tài liệu 15%**.
+
+## Kiểm tra giữa kỳ qua HTTP
+
+Mở [trace](docs/demo-output.txt) cạnh [response JSON](docs/demo-evidence.json). Tìm đơn 102, so sánh các liên kết trước và sau Pay rồi kiểm tra DELETE trả 409 và đơn vẫn PAID. Theo dõi đơn 103 qua POST, PUT, DELETE và GET trả 404. Đối chiếu Cancel trên đơn 104 và Ship trên đơn 102. Test HTTP kiểm tra trang Swagger tại /docs tải cấu hình /openapi.json và so sánh tài liệu đang phục vụ với [openapi.yaml](openapi.yaml).

@@ -121,6 +121,13 @@ def main():
     if source_hashes() != before:
         raise RuntimeError("Source changed during verification")
     # Bằng chứng chia sẻ chỉ có response/trace; không sao chép runtime.json chứa khóa.
+    default["output_dir"] = Path(default["output_dir"]).relative_to(ROOT).as_posix()
+    default["openapi"]["file"] = (
+        Path(default["openapi"]["file"]).relative_to(ROOT).as_posix()
+    )
+    public = text + json.dumps(default)
+    if re.search(r"eyJ[\w-]+\.[\w-]+\.[\w-]+|BEGIN PRIVATE KEY|\"jwt_secret\"", public):
+        raise RuntimeError("Credential in public evidence")
     write_json(ROOT / "docs/demo-evidence.json", default)
     (ROOT / "docs/demo-output.txt").write_text(text, encoding="utf-8", newline="\n")
     evidence = {
@@ -133,7 +140,7 @@ def main():
         },
         "checks": checks,
         "source_hashes": before,
-        "log_directory": str(directory),
+        "log_directory": directory.relative_to(ROOT).as_posix(),
     }
     write_json(ROOT / "docs/verification.json", evidence)
     print(

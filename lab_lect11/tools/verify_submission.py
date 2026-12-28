@@ -167,7 +167,7 @@ def main():
             "source_hashes": source_hashes(),
             "files": manifest,
             "checks": checks,
-            "log_directory": str(directory),
+            "log_directory": directory.relative_to(ROOT).as_posix(),
         },
     )
     print("[ĐẠT] Bộ nộp độc lập, venv mới và package đã cài.")

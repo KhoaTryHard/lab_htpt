@@ -49,8 +49,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:16.838790+00:00",
-        "request_id": "38b0531ccf3e4fa6bce2c1bac33d9d05",
+        "time": "2026-12-28T11:43:15.095045+00:00",
+        "request_id": "2343ddae334f46bca87cb45e658a2ff6",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -59,11 +59,11 @@
         "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "content-length": "511",
         "content-type": "application/json",
-        "x-request-id": "38b0531ccf3e4fa6bce2c1bac33d9d05",
+        "x-request-id": "2343ddae334f46bca87cb45e658a2ff6",
         "cache-control": "no-store"
       }
     },
@@ -96,8 +96,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:16.931666+00:00",
-        "request_id": "6ff88dc601dc46dcbb9d048b45177553",
+        "time": "2026-12-28T11:43:15.175263+00:00",
+        "request_id": "f8b94ce522c747b0955c5ce58cb15e7c",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 200,
@@ -106,11 +106,11 @@
         "console": "[HTTP POST /api/v1/orders/102/pay] -> JWT Validated | State Updated to PAID."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "content-length": "337",
         "content-type": "application/json",
-        "x-request-id": "6ff88dc601dc46dcbb9d048b45177553",
+        "x-request-id": "f8b94ce522c747b0955c5ce58cb15e7c",
         "cache-control": "no-store"
       }
     },
@@ -122,8 +122,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.026007+00:00",
-        "request_id": "c441a960b9c6493ca5170ad26493b9f8",
+        "time": "2026-12-28T11:43:15.249517+00:00",
+        "request_id": "3681ee8ec920460e98fe8207666c62ab",
         "method": "DELETE",
         "path": "/api/v1/orders/102",
         "status": 409,
@@ -132,11 +132,11 @@
         "console": "[HTTP DELETE /api/v1/orders/102] -> 409 Conflict | Cannot delete paid order."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:16 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "content-length": "73",
         "content-type": "application/json",
-        "x-request-id": "c441a960b9c6493ca5170ad26493b9f8",
+        "x-request-id": "3681ee8ec920460e98fe8207666c62ab",
         "cache-control": "no-store"
       }
     },
@@ -169,8 +169,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.124019+00:00",
-        "request_id": "68b7a33f3b3f4d3c95324297572f2b14",
+        "time": "2026-12-28T11:43:15.324654+00:00",
+        "request_id": "e269464061374310a3940bba85ba161c",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -179,11 +179,11 @@
         "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "content-length": "337",
         "content-type": "application/json",
-        "x-request-id": "68b7a33f3b3f4d3c95324297572f2b14",
+        "x-request-id": "e269464061374310a3940bba85ba161c",
         "cache-control": "no-store"
       }
     },
@@ -230,8 +230,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.228002+00:00",
-        "request_id": "7f28615aa2174a0d95b232d94fe2b14e",
+        "time": "2026-12-28T11:43:15.402957+00:00",
+        "request_id": "01b6113707d44ecf9b756bb6e3a0c7b8",
         "method": "GET",
         "path": "/api/v1/orders",
         "status": 200,
@@ -240,11 +240,11 @@
         "console": "[HTTP GET /api/v1/orders] -> 200 OK | Order collection + HATEOAS _links returned."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "content-length": "460",
         "content-type": "application/json",
-        "x-request-id": "7f28615aa2174a0d95b232d94fe2b14e",
+        "x-request-id": "01b6113707d44ecf9b756bb6e3a0c7b8",
         "cache-control": "no-store"
       }
     },
@@ -289,8 +289,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.355115+00:00",
-        "request_id": "e51f7d4a537741b5be33c20b89b51f95",
+        "time": "2026-12-28T11:43:15.481795+00:00",
+        "request_id": "3c31462a6f074966a593249813647e70",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 201,
@@ -299,12 +299,12 @@
         "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:14 GMT",
         "server": "uvicorn",
         "location": "/api/v1/orders/103",
         "content-length": "480",
         "content-type": "application/json",
-        "x-request-id": "e51f7d4a537741b5be33c20b89b51f95",
+        "x-request-id": "3c31462a6f074966a593249813647e70",
         "cache-control": "no-store"
       }
     },
@@ -349,8 +349,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.474255+00:00",
-        "request_id": "d2ffdbb04f58499894c1e6c89938a6f1",
+        "time": "2026-12-28T11:43:15.562160+00:00",
+        "request_id": "8289d1fc85ab40749ec3f39f8d1df3e9",
         "method": "PUT",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -359,11 +359,11 @@
         "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "484",
         "content-type": "application/json",
-        "x-request-id": "d2ffdbb04f58499894c1e6c89938a6f1",
+        "x-request-id": "8289d1fc85ab40749ec3f39f8d1df3e9",
         "cache-control": "no-store"
       }
     },
@@ -408,8 +408,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.573552+00:00",
-        "request_id": "000bc06d47f94a05839f73a59d89273d",
+        "time": "2026-12-28T11:43:15.661314+00:00",
+        "request_id": "9709aa15cc304783835102af4f44c776",
         "method": "PUT",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -418,11 +418,11 @@
         "console": "[HTTP PUT /api/v1/orders/103] -> 200 OK | Order fully replaced."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "484",
         "content-type": "application/json",
-        "x-request-id": "000bc06d47f94a05839f73a59d89273d",
+        "x-request-id": "9709aa15cc304783835102af4f44c776",
         "cache-control": "no-store"
       }
     },
@@ -432,8 +432,8 @@
         "deleted": true
       },
       "event": {
-        "time": "2026-12-17T16:54:17.667568+00:00",
-        "request_id": "a7f750c9d99f4587be40cf1e465faa62",
+        "time": "2026-12-28T11:43:15.759668+00:00",
+        "request_id": "8864b54c63fa425197183cf3b2ebc790",
         "method": "DELETE",
         "path": "/api/v1/orders/103",
         "status": 200,
@@ -442,11 +442,11 @@
         "console": "[HTTP DELETE /api/v1/orders/103] -> 200 OK | Order deleted."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "25",
         "content-type": "application/json",
-        "x-request-id": "a7f750c9d99f4587be40cf1e465faa62",
+        "x-request-id": "8864b54c63fa425197183cf3b2ebc790",
         "cache-control": "no-store"
       }
     },
@@ -458,8 +458,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.753973+00:00",
-        "request_id": "59244090f2d44e0ab0ed468efe183725",
+        "time": "2026-12-28T11:43:15.844073+00:00",
+        "request_id": "7aeda222e52e4a7ab56088334ba39b82",
         "method": "GET",
         "path": "/api/v1/orders/103",
         "status": 404,
@@ -468,11 +468,11 @@
         "console": "[HTTP GET /api/v1/orders/103] -> 404 Not Found | Order not found."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "65",
         "content-type": "application/json",
-        "x-request-id": "59244090f2d44e0ab0ed468efe183725",
+        "x-request-id": "7aeda222e52e4a7ab56088334ba39b82",
         "cache-control": "no-store"
       }
     },
@@ -517,8 +517,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.825192+00:00",
-        "request_id": "ecfb713e63884e8ab952df902f1afa39",
+        "time": "2026-12-28T11:43:15.918198+00:00",
+        "request_id": "167002e0a1aa49138367f2d35f1e89b7",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 201,
@@ -527,12 +527,12 @@
         "console": "[HTTP POST /api/v1/orders] -> 201 Created | Order created in CREATED state."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "location": "/api/v1/orders/104",
         "content-length": "480",
         "content-type": "application/json",
-        "x-request-id": "ecfb713e63884e8ab952df902f1afa39",
+        "x-request-id": "167002e0a1aa49138367f2d35f1e89b7",
         "cache-control": "no-store"
       }
     },
@@ -565,8 +565,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:17.903961+00:00",
-        "request_id": "1b3bc86ede284b43abbc645061b35105",
+        "time": "2026-12-28T11:43:15.983015+00:00",
+        "request_id": "13b39b04743a4b3094b99825f3de2211",
         "method": "POST",
         "path": "/api/v1/orders/104/cancel",
         "status": 200,
@@ -575,11 +575,11 @@
         "console": "[HTTP POST /api/v1/orders/104/cancel] -> JWT Validated | State Updated to CANCELLED."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "310",
         "content-type": "application/json",
-        "x-request-id": "1b3bc86ede284b43abbc645061b35105",
+        "x-request-id": "13b39b04743a4b3094b99825f3de2211",
         "cache-control": "no-store"
       }
     },
@@ -589,8 +589,8 @@
         "deleted": true
       },
       "event": {
-        "time": "2026-12-17T16:54:17.962981+00:00",
-        "request_id": "226ca67a5a904ae28a7e65890e65057a",
+        "time": "2026-12-28T11:43:16.057250+00:00",
+        "request_id": "8d2aa2d2056f41fa89693d378148b9a1",
         "method": "DELETE",
         "path": "/api/v1/orders/104",
         "status": 200,
@@ -599,11 +599,11 @@
         "console": "[HTTP DELETE /api/v1/orders/104] -> 200 OK | Order deleted."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "25",
         "content-type": "application/json",
-        "x-request-id": "226ca67a5a904ae28a7e65890e65057a",
+        "x-request-id": "8d2aa2d2056f41fa89693d378148b9a1",
         "cache-control": "no-store"
       }
     },
@@ -632,8 +632,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.030111+00:00",
-        "request_id": "f1084fb556a440669718f112c99a70cd",
+        "time": "2026-12-28T11:43:16.134255+00:00",
+        "request_id": "19b828f1ed4c4d359d6e4b39fcc0b49b",
         "method": "POST",
         "path": "/api/v1/orders/102/ship",
         "status": 200,
@@ -642,11 +642,11 @@
         "console": "[HTTP POST /api/v1/orders/102/ship] -> JWT Validated | State Updated to SHIPPED."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "282",
         "content-type": "application/json",
-        "x-request-id": "f1084fb556a440669718f112c99a70cd",
+        "x-request-id": "19b828f1ed4c4d359d6e4b39fcc0b49b",
         "cache-control": "no-store"
       }
     },
@@ -658,8 +658,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.121513+00:00",
-        "request_id": "0448e72d07a441cd99c5676a33e05504",
+        "time": "2026-12-28T11:43:16.221580+00:00",
+        "request_id": "393d2b301f144215af64c30752bb5c1a",
         "method": "POST",
         "path": "/api/v1/orders",
         "status": 400,
@@ -668,11 +668,11 @@
         "console": "[HTTP POST /api/v1/orders] -> 400 Bad Request | Invalid request data."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:17 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "content-length": "66",
         "content-type": "application/json",
-        "x-request-id": "0448e72d07a441cd99c5676a33e05504",
+        "x-request-id": "393d2b301f144215af64c30752bb5c1a",
         "cache-control": "no-store"
       }
     },
@@ -684,8 +684,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.232655+00:00",
-        "request_id": "b5fb4f3a043c49b7bfc3492e3fcf01f4",
+        "time": "2026-12-28T11:43:16.351859+00:00",
+        "request_id": "c3287a6062aa44caad7a868e58bb518f",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -694,12 +694,12 @@
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "www-authenticate": "Bearer",
         "content-length": "79",
         "content-type": "application/json",
-        "x-request-id": "b5fb4f3a043c49b7bfc3492e3fcf01f4",
+        "x-request-id": "c3287a6062aa44caad7a868e58bb518f",
         "cache-control": "no-store"
       }
     },
@@ -711,8 +711,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.291106+00:00",
-        "request_id": "6c94223c8d114880a1987f4de50ed91d",
+        "time": "2026-12-28T11:43:16.420618+00:00",
+        "request_id": "cb9387a2117b4a13b7b8299dbc272d21",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -721,12 +721,12 @@
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "www-authenticate": "Bearer",
         "content-length": "79",
         "content-type": "application/json",
-        "x-request-id": "6c94223c8d114880a1987f4de50ed91d",
+        "x-request-id": "cb9387a2117b4a13b7b8299dbc272d21",
         "cache-control": "no-store"
       }
     },
@@ -738,8 +738,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.349686+00:00",
-        "request_id": "63961cb84f1e45caa8beefcac3c488d1",
+        "time": "2026-12-28T11:43:16.490048+00:00",
+        "request_id": "80e4c7e1191c415a91285c704357b85e",
         "method": "POST",
         "path": "/api/v1/orders/102/pay",
         "status": 401,
@@ -748,12 +748,12 @@
         "console": "[HTTP POST /api/v1/orders/102/pay] -> 401 Unauthorized | A valid Bearer token is required."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:15 GMT",
         "server": "uvicorn",
         "www-authenticate": "Bearer",
         "content-length": "79",
         "content-type": "application/json",
-        "x-request-id": "63961cb84f1e45caa8beefcac3c488d1",
+        "x-request-id": "80e4c7e1191c415a91285c704357b85e",
         "cache-control": "no-store"
       }
     },
@@ -782,8 +782,8 @@
         }
       },
       "event": {
-        "time": "2026-12-17T16:54:18.407067+00:00",
-        "request_id": "c02046ef601643c1ad90a7be6c83ca04",
+        "time": "2026-12-28T11:43:16.568969+00:00",
+        "request_id": "08017ccfb7e549f7b5c97d7353900e2b",
         "method": "GET",
         "path": "/api/v1/orders/102",
         "status": 200,
@@ -792,21 +792,21 @@
         "console": "[HTTP GET /api/v1/orders/102] -> 200 OK | Payload + HATEOAS _links returned."
       },
       "headers": {
-        "date": "Thu, 17 Dec 2026 16:54:18 GMT",
+        "date": "Mon, 28 Dec 2026 11:43:16 GMT",
         "server": "uvicorn",
         "content-length": "282",
         "content-type": "application/json",
-        "x-request-id": "c02046ef601643c1ad90a7be6c83ca04",
+        "x-request-id": "08017ccfb7e549f7b5c97d7353900e2b",
         "cache-control": "no-store"
       }
     }
   ],
-  "output_dir": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\runs\\demo-20261217-235412-d44826",
-  "server_pid": 13212,
-  "server_port": 61761,
+  "output_dir": "runs/demo-20261228-184312-7cfcd1",
+  "server_pid": 35024,
+  "server_port": 51606,
   "openapi": {
     "version": "3.0.3",
-    "file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab11-rest-openapi\\lab_htpt\\lab_lect11\\openapi.yaml"
+    "file": "openapi.yaml"
   },
   "cleanup_verified": true,
   "forced_stop": false
