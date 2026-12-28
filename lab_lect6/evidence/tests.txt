@@ -1,0 +1,12 @@
+test_all_25_pairs_and_321_intersections (test_quorum.QuorumTests.test_all_25_pairs_and_321_intersections) ... ok
+test_cli (test_quorum.QuorumTests.test_cli) ... ok
+test_duplicate_or_invalid_votes (test_quorum.QuorumTests.test_duplicate_or_invalid_votes) ... ok
+test_even_odd_and_one (test_quorum.QuorumTests.test_even_odd_and_one) ... ok
+test_failure_no_partial_writes (test_quorum.QuorumTests.test_failure_no_partial_writes) ... ok
+test_invalid_parameters (test_quorum.QuorumTests.test_invalid_parameters) ... ok
+test_latest_version_and_recovery (test_quorum.QuorumTests.test_latest_version_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.399s
+
+OK
