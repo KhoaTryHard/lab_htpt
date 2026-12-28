@@ -1,0 +1,282 @@
+[
+  {
+    "iteration": 1,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 2,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 3,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 4,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      4,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 5,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      5,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 6,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      6,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 7,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      7,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 8,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      8,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 9,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      9,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 10,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      10,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 11,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      11,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 12,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      12,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 13,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      13,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 14,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      14,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 15,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      15,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 16,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      16,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 17,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      17,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 18,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      18,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 19,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      19,
+      0,
+      0
+    ]
+  },
+  {
+    "iteration": 20,
+    "code": "SESSION_NOT_READY",
+    "V_read": [
+      0,
+      0,
+      0
+    ],
+    "V_write": [
+      20,
+      0,
+      0
+    ]
+  }
+]

@@ -171,34 +171,19 @@ all vẫn chạy đủ tám kịch bản; --quiet chỉ trả JSON và mã thoá
 | session-isolation | Hai session có lịch sử riêng; write cũ đến muộn không ghi đè write mới |
 | background-replication | S2 ban đầu cũ; đồng bộ nền làm S2/S3 hội tụ |
 
-Tests còn kiểm tra vector không so sánh được, write thiếu tiền nhiệm, bản ghi trùng,
-xung đột ID, fetch nhiều trang, ghi đồng thời, JSON/TCP lỗi, timeout và mã thoát
-CLI. Kết quả thực chạy được ghi trong docs/verification.json, kèm SHA-256 source
-và tests để nhận diện phiên bản kiểm chứng. Trace minh họa nằm trong tài liệu
-sample-traces.md; log đầy đủ lưu dưới runs/ của từng lần chạy.
+Kết quả **60/60 test và 8/8 demo đạt**. Xem docs/verification.json để kiểm tra
+hash mã nguồn, kết quả lint và trạng thái dọn cụm. Bản ghi RPC sinh trong runs/.
 
-Code tách điều phối demo khỏi việc chạy từng kịch bản và in bảng tổng kết. Proxy
-và replica dùng chung kiểm tra giới hạn value để giữ cùng quy tắc 8 KiB. Hồ sơ
-kiểm chứng lưu kết quả gọn và hash source; log RPC chi tiết được sinh khi chạy.
-
-Kết quả: **56/56 test và 8/8 demo đạt**, gồm kiểm tra output khớp response, header
-trước startup, S3 chờ thực tế, JSON và lỗi không báo PASS. Chi tiết, hash source
-và kết quả lint/cú pháp lưu trong docs/verification.json.
+Khi CHECK_READ cuối dùng hết thời gian còn lại của READ, proxy trả
+SESSION_NOT_READY. Nếu peer từ chối kết nối hoặc hết thời gian riêng trước đó,
+proxy trả REPLICA_UNAVAILABLE. Phản hồi quá hạn không cập nhật vector.
+Cả 20 lần chờ S2 đều giữ nguyên lịch sử phiên khi READ thất bại.
 
 ## 7. Vòng đời, đóng gói và giới hạn
 
-Harness tự chọn cổng localhost, chờ từng node sẵn sàng và đóng node qua STOP.
-Nếu không dừng được thì thu hồi đúng tiến trình con đã tạo. Trên Windows dùng
-CREATE_NO_WINDOW và chỉ kết thúc cây PID thuộc cụm hiện tại khi cần. Sau demo,
-kiểm tra tiến trình đã thoát và các cổng không còn listener. Startup lỗi hoặc lỗi
-assertion cũng đi qua cleanup. Ctrl+C khi demo đang chạy thực hiện cleanup.
+Harness chọn cổng localhost, đợi PING, gửi STOP khi xong và kiểm tra cổng
+đã đóng. Nếu cần, chỉ thu hồi tiến trình con của cụm. Bộ nộp kèm source,
+tests, trace, PDF và SHA256SUMS.json. Kiểm tra lại từ thư mục giải nén.
 
-ZIP nộp dùng danh sách file cho phép: source, tests, config, README, tài liệu,
-PDF và công cụ tạo lại. Không chứa cache, log cũ, dependency cục bộ hoặc PDF sách/
-slide. SHA256SUMS.json trong ZIP cho phép kiểm tra toàn vẹn. Bản giải nén được
-chạy lại demo và test trong một thư mục độc lập trước khi bàn giao.
-
-Giả định: một proxy duy nhất, ba replica cố định, peer tin cậy, dữ liệu trong RAM.
-Mạng có thể chậm hoặc node ngừng phục vụ. Restart bắt đầu dữ liệu mới nên phải
-tạo lại cả cụm; không có durable recovery hay nhiều proxy. Đây là simulator cho
-session consistency trong phạm vi đề thực hành.
+Mô hình dùng một proxy, ba replica cố định và peer tin cậy. Dữ liệu ở RAM,
+khởi động lại phải tạo lại cụm. Chưa hỗ trợ phục hồi bền vững hoặc nhiều proxy.
