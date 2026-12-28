@@ -5,6 +5,8 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -35,6 +37,33 @@ def verify(folder):
         print(lab.name, len(expected), "verified files")
 
 
+def rebuild_exports(staging):
+    """Use each lab's verifier-bound allowlist, including Lab 10's certificate."""
+    for number in (8, 9, 10, 11):
+        lab = ROOT / f"lab_lect{number}"
+        command = (
+            [sys.executable]
+            if number == 8
+            else [
+                "uv",
+                "run",
+                "--no-project",
+                "--isolated",
+                "--python",
+                sys.executable,
+                "--with-requirements",
+                "requirements.txt",
+                "python",
+            ]
+        )
+        command.extend(
+            ["tools/prepare_submission.py", "--output-dir", str(staging / lab.name)]
+        )
+        if number == 10:
+            command.append("--require-verified")
+        subprocess.run(command, cwd=lab, check=True)
+
+
 def export(target, exports):
     # Dùng danh sách tệp Git để không mang cache, dữ liệu cũ hoặc tài liệu cá nhân.
     target.mkdir(parents=True, exist_ok=False)
@@ -43,11 +72,11 @@ def export(target, exports):
     for number in LABS:
         folder = target / f"lab_lect{number}"
         if number >= 8:
-            source = (
-                exports / folder.name
-                if exports
-                else ROOT / folder.name / "output/submission/group2-final" / folder.name
-            )
+            source = exports / folder.name
+            for path in source.rglob("*.py"):
+                current = ROOT / folder.name / path.relative_to(source)
+                if not current.is_file() or digest(path) != digest(current):
+                    raise ValueError(f"Stale export: {path}")
             shutil.copytree(source, folder)
             continue
         names = (
@@ -123,4 +152,11 @@ if __name__ == "__main__":
     parser.add_argument("--parent", type=Path, default=ROOT.parent / "submissions")
     opts = parser.parse_args()
     stamp = datetime.now(timezone(timedelta(hours=7))).strftime("%Y%m%d-%H%M%S")
-    export(opts.parent / f"Group2-Midterm-Exam-Labs-{stamp}", opts.exports)
+    target = opts.parent / f"Group2-Midterm-Exam-Labs-{stamp}"
+    if opts.exports:
+        export(target, opts.exports)
+    else:
+        with tempfile.TemporaryDirectory() as temp:
+            staging = Path(temp)
+            rebuild_exports(staging)
+            export(target, staging)

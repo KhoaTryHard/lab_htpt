@@ -33,8 +33,8 @@
     "tools/prepare_submission.py": "4fb4e55c020487e80607092fa2e2d7e38c9700ee787b7789b7b3a3da26484108",
     "tools/tests/test_submission_tools.py": "ce0f6e9d8fa7690d5de403262fa3d27011fce2a58e267de7325c12c9a2bb9780",
     "tools/verify.py": "c5d3e5dfebe8b01f2e39aea2ed8acfdd64ff405548adbc54d87558387de8237b",
-    "tools/verify_submission.py": "9fc2da0861daee160d4b4330001d3a060b9adaf1f830f80d6670df3568ea48c9"
+    "tools/verify_submission.py": "341938a92b25c1596f399fdbec753e5b5fdb417b4d4fe5dfcfbcf4f445017a1d"
   },
-  "verification_hash": "808ec919aa1578c5cbcf9c20831cffbbf09ffaece9e4d007a96af9fd7257ce3a",
-  "pdf_hash": "68c4908d6dbd71e14f0389ae1a1f2b4cb55fa16c58f7b2f556ef52d5d1e21c8b"
+  "verification_hash": "eb78c90a4037b8d955c24ceaae52eb79c7fcf7d311bf99588e908b8f78d0aafd",
+  "pdf_hash": "f59dad0068bcd52a65b6e384cacb165537169e35249ac5d07d3a1f9b39e7210b"
 }

@@ -1,6 +1,6 @@
-{"time": "2026-12-28T11:40:45.136598+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 2, "root": "f55f527f7c4a1225a9b121e01d19701aab220681951800468e5c10bf8a426308"}
-{"time": "2026-12-28T11:40:45.141152+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin khi Client_3 vắng mặt", "epoch": 1}
-{"time": "2026-12-28T11:40:45.145623+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "09ffaf863d1730a53c904b3fbcd306b291808323b1ca0e7f9b7bcd270ce5383e"}
-{"time": "2026-12-28T11:40:45.150188+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
-{"time": "2026-12-28T11:40:45.154508+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 3, "decrypted_blocks": 1, "root": "33106e27a3222d4de7a1008508a743b0f612ac3f785cda7ee77df18b77de88ca"}
-{"time": "2026-12-28T11:40:45.157743+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin sau khi Client_7 rời", "epoch": 3}
+{"time": "2026-12-28T13:45:31.390444+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 2, "root": "4b2f409caade6e222107da845277c1cb01c5d8a37a33430ae7d0d5fa3aed1a80"}
+{"time": "2026-12-28T13:45:31.395734+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin khi Client_3 vắng mặt", "epoch": 1}
+{"time": "2026-12-28T13:45:31.398331+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "f0372d264e746ea4a9d356c6112bd4b53cad295df4dd5c081bf2730125c980e3"}
+{"time": "2026-12-28T13:45:31.403302+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
+{"time": "2026-12-28T13:45:31.403302+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 3, "decrypted_blocks": 1, "root": "03a7be8a1429a3d7ea0fc52c5241aadfcae1f9e3d2b1d6fd4b3ebe1328e8daaa"}
+{"time": "2026-12-28T13:45:31.403302+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin sau khi Client_7 rời", "epoch": 3}

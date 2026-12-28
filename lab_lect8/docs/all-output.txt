@@ -41,4 +41,4 @@
 [PASS] uncertain-write; cleanup=True
 
 Ket qua: 8/8 PASS
-[LOG] runs\20261228-183653-adea704a\summary.json
+[LOG] runs\20261228-204552-a2f47eb3\summary.json

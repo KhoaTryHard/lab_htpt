@@ -1,5 +1,5 @@
-{"time": "2026-12-28T11:40:49.999254+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 1, "root": "ae573e5ee8741706f5bb5514a1c33e0ae27b68133b58154b0c9501b919f6a4a6"}
-{"time": "2026-12-28T11:40:50.006588+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin khi Client_3 vắng mặt", "epoch": 1}
-{"time": "2026-12-28T11:40:50.013741+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "c12431e25e6866b7174807c9c832d92701e64e15590f2fce35017ce43aaf023b"}
-{"time": "2026-12-28T11:40:50.018502+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
-{"time": "2026-12-28T11:40:50.072400+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tám thành viên sau khi Join lại", "epoch": 4}
+{"time": "2026-12-28T13:45:34.942811+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 1, "decrypted_blocks": 1, "root": "5a96f202219e69689b6326eb9da5b7fd6edfffd65fef0a5452afb287d6343317"}
+{"time": "2026-12-28T13:45:34.944819+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tin khi Client_3 vắng mặt", "epoch": 1}
+{"time": "2026-12-28T13:45:34.953510+00:00", "event": "PATH_KEYS_UPDATED", "epoch": 2, "decrypted_blocks": 1, "root": "dfdc7f849631e4ff25d914fbb494810231e7879e10b28294c20c9b72f8d5ddca"}
+{"time": "2026-12-28T13:45:34.958892+00:00", "event": "MULTICAST_DECRYPTED", "text": "Xin chào nhóm", "epoch": 2}
+{"time": "2026-12-28T13:45:35.000387+00:00", "event": "MULTICAST_DECRYPTED", "text": "Tám thành viên sau khi Join lại", "epoch": 4}

@@ -1,9 +1,9 @@
 {
-  "verified_at": "2026-12-28T18:35:01.103702+07:00",
+  "verified_at": "2026-12-28T20:44:30.013891+07:00",
   "python": "3.12.10",
   "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
-  "branch": "version/20261228-183437-group2-lab08-gossip-quorum",
-  "base_commit": "6e8cfee93bdd05cfec93f64521f6de59602e4040",
+  "branch": "version/20261228-204423-project-audit-group2",
+  "base_commit": "1948880f52ea66872720e491953dae4459cecd08",
   "checks": {
     "unittest": {
       "passed": true,
@@ -20,8 +20,8 @@
         "-v"
       ],
       "returncode": 0,
-      "seconds": 106.078,
-      "output_sha256": "6b942a08b0bddea57b44e5e12ebc033b9c233669b8592e8d14bdf7d9411636a9",
+      "seconds": 76.735,
+      "output_sha256": "f0c1f3097fd99ae4f8c431750c1e0d7bae3dcc261dce16ecc83675445fbd73c5",
       "total": 40,
       "passed_tests": 40
     },
@@ -36,8 +36,8 @@
         "gossip_quorum_lab"
       ],
       "returncode": 0,
-      "seconds": 6.203,
-      "output_sha256": "13524b99d6ab3f0d9bfa8d2176d28230af726d65eb4421c8f1b24c75f8f60a2b",
+      "seconds": 5.953,
+      "output_sha256": "e7996e86deb218bfdb61a39ca2509f45033837d671388b3440290f8e17f4e6a1",
       "cluster_count": 1,
       "cleanup_verified": true,
       "scenarios": {
@@ -51,7 +51,7 @@
           "passed": true
         }
       },
-      "summary_file": "runs/20261228-183647-55fa1369/summary.json"
+      "summary_file": "runs/20261228-204546-c1939cfd/summary.json"
     },
     "all_demo": {
       "passed": true,
@@ -67,8 +67,8 @@
         "all"
       ],
       "returncode": 0,
-      "seconds": 25.797,
-      "output_sha256": "4f1ba5e80dcce34894e0e35ed8eb5151a0ec90e03d32203703d4886304bbb1ba",
+      "seconds": 22.39,
+      "output_sha256": "c5f5ac52888b3c053b1a9e35ff22a3651f9bf7302b77b8baf2e19f32d8c36b93",
       "cluster_count": 8,
       "cleanup_verified": true,
       "scenarios": {
@@ -97,7 +97,7 @@
           "passed": true
         }
       },
-      "summary_file": "runs/20261228-183653-adea704a/summary.json"
+      "summary_file": "runs/20261228-204552-a2f47eb3/summary.json"
     },
     "ruff": {
       "passed": true,
@@ -112,7 +112,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.188,
+      "seconds": 0.109,
       "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
     },
     "format": {
@@ -129,7 +129,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.14,
+      "seconds": 0.094,
       "output_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa"
     }
   },
@@ -161,12 +161,12 @@
     "tests/test_presentation.py": "d6f5b19e0bb859882d1f61610c5f6c2cc5f66f5861028a9e96716dc8d05ec9ca",
     "tests/test_protocol.py": "f06916830f72338c14a69480cce7cda040a3fb0d821d4ea83345ff203b4dc5aa",
     "tools/build_report.py": "9ce9065ae89a6a76e8303570b7d0f7d558286fa9d9f63f57df5e2bb1bb3dd988",
-    "tools/prepare_submission.py": "411d3c7cea458af936f41a14728c0a9c8aa66b9738c4738279ade5fd715dd530",
-    "tools/verify.py": "ad0a3db9e75166e96713d7e645d1033eb75f00f06b94a0444b7bc86342c2e494",
+    "tools/prepare_submission.py": "95b9e68503d5900df410548e09d63aba570434b80dc7cc845dfb34ef91c99cd4",
+    "tools/verify.py": "991fdfdd6fabf2856fcce44d296c1474d5178408d9f578b544a96f4a23fb7a23",
     ".gitattributes": "09987bb9cd422c7faa416ef78975db96e7b9d69a6833b8bf4081d28bc0667bb7",
     "config.json": "2e4bfcc78dcc1b91b179eab3e9254aedf394fa6ea4ff294c48540fe3aa9dc1ac",
     "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
     "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
   },
-  "log_directory": "group2-verify"
+  "log_directory": "audit"
 }

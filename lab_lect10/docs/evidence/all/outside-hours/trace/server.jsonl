@@ -1,7 +1,7 @@
-{"time": "2026-12-28T11:40:51.207292+00:00", "event": "INITIALIZED", "capacity": 2, "height": 1}
-{"time": "2026-12-28T11:40:51.433782+00:00", "event": "CONNECTED", "member": 1}
-{"time": "2026-12-28T11:40:51.728707+00:00", "event": "CONNECTED", "member": 2}
-{"time": "2026-12-28T11:40:51.731174+00:00", "event": "ABAC", "member": 1, "role": "Publisher", "action": "MULTICAST", "evaluated_time": "19:00:00", "allowed": false, "reason": "TIME_DENIED"}
-{"time": "2026-12-28T11:40:51.732585+00:00", "event": "CONNECTION_CLOSED", "member": 1, "reason": "EOFError"}
-{"time": "2026-12-28T11:40:51.759360+00:00", "event": "CONNECTION_CLOSED", "member": 2, "reason": "EOFError"}
-{"time": "2026-12-28T11:40:51.780256+00:00", "event": "STOPPED"}
+{"time": "2026-12-28T13:45:35.850896+00:00", "event": "INITIALIZED", "capacity": 2, "height": 1}
+{"time": "2026-12-28T13:45:36.020485+00:00", "event": "CONNECTED", "member": 1}
+{"time": "2026-12-28T13:45:36.182366+00:00", "event": "CONNECTED", "member": 2}
+{"time": "2026-12-28T13:45:36.184486+00:00", "event": "ABAC", "member": 1, "role": "Publisher", "action": "MULTICAST", "evaluated_time": "19:00:00", "allowed": false, "reason": "TIME_DENIED"}
+{"time": "2026-12-28T13:45:36.184486+00:00", "event": "CONNECTION_CLOSED", "member": 1, "reason": "EOFError"}
+{"time": "2026-12-28T13:45:36.201770+00:00", "event": "CONNECTION_CLOSED", "member": 2, "reason": "EOFError"}
+{"time": "2026-12-28T13:45:36.215665+00:00", "event": "STOPPED"}

@@ -25,53 +25,53 @@
         "REKEY_NODE_ID": 0,
         "blocks": [
           {
-            "ciphertext": "YfLV5GZqssd3Ky0OCXONGUikQuOIfcjXQJra5eVXw/8rcE1df463yRiGGY/52Nx5y2UermuTKyyt3ryWNttdDYJKW90228ntApTWNGU1QBgUXyQkYNaI6j3daJS825bkJjxcuEI/QTnTU7fo5c8FeNjHn/ke6u1VeqxsRgXc8CM6hpTA63nAUfjOcVzUxMm91ovLBVJ8WYj4YCFC9U5nJsTp4rpeeVXDxQ3sBLxztjDolTkUVS2j5TiSSre7fEDQuh7GH4XTlCRAlqe0f56rkEFnqObwSl+nWTbUVY3f1Whc3Ci/E4pPxcbPCKwNAhIemkOWavvC47zdhBBRcE4GsGwHXhX+BGGCQts=",
+            "ciphertext": "k8J340HG7YJNMHqmj9cW9wRiOAIzkMx88LAZXLmPKbFsF4i+v3igUYRS/Mu8VmHIeKP3hUQHDO6+5yAgMCZOtpHlJotT8z/J4dmGy3zn+gt9A6z18B1COPk/FXV+VcwHS5zaszwf8xyxXDGtvdrEoNSKdjoJYCdUFtmLQlF5kgfVnsI953Ej7Eom0SRC6/nhfwCp5qDBdKUXdqzP5PssRZRh4RoNlPBt22Av8bA+2kAmoLzJvRmyjl8ry72PFm5fou7mIMIlL8upskUcda3vLVW34Mgd3xGdZyHlX+L4ZQbu/Ef3y37QbvHJOKmiitwn15qYQeMq4CzQ5M+Q0yB6oSl/Wmtg0DwwiBQ=",
             "meta": {
               "epoch": 2,
               "purpose": "REKEY",
               "wrapping_node": 10,
               "wrapping_version": 1
             },
-            "nonce": "rkXe8APpKCAAAAAf"
+            "nonce": "42gUDZ68VjYAAAAf"
           },
           {
-            "ciphertext": "74lvEUb2QubKaclhMKfBWFx0QWPanjoHBHRyMeQThwjYBacZ2n4iMZuJlY27k8yo2kp0OLgPSNFW/4Uz9Xwj4up1+qdT2ccAY3VAOlbz1QkPd2xd6nd9wh3dfWEBkIOAuJroGyCdwMw5uPdNpzRHzXQ3k6BvH2kePNAGXDbFUmWt/YHOZUiJHO/WvolsVE4ez7CblHJ9OR/TIzHkMOB2t0bv260Ngl4He1WmVzrH9r/+jIZj5/gW",
+            "ciphertext": "2XVGKITTuSemW3Luyf26bUxQKpsEFYamQLYfrB4p5dxfW/nCTYHhr3h2J+h7ONC/bzp4fBjE85Z5kEZvD3baBve+KunyEZkWUHuefKY2DH0kEqdlh+4FbiRtd2YtVXXCdtOq8p6bcxSucaVskYkmI6B0zS4wcpm0Jiv2AVbVedyHyd3tKJQT6w5DnOsQ6CQOeXBCf6OcjWe0gQYDvCDC3mphVvuEuIo0J/pmftlg6+PLiPiZIr3k",
             "meta": {
               "epoch": 2,
               "purpose": "REKEY",
               "wrapping_node": 3,
               "wrapping_version": 0
             },
-            "nonce": "rkXe8APpKCAAAAAg"
+            "nonce": "42gUDZ68VjYAAAAg"
           },
           {
-            "ciphertext": "UqQlF4hnZNxZ1AY6IiaGF0qNnc7AEgmJTW8xQIFkJ1vOt6PspssPar+pricIi4QmiqlJhdd2onqHJHESolfkvvBR8lOhwMJRpNMJlcG8bLxHRtMQ81Fs8NnTfYqES1NE68PHuA==",
+            "ciphertext": "bLX8YH+ZXvHpCvsTBgFyOXhr4jGU3PEhFP9dYuADN7AQ+Yxe0l+lg2B7GP32Dc5I1mbtc/NNeEYnZsbkiv/VhdaISz8ln7Rngb1ItD+rzAMu8qgU1n/A1RoFkowCYTRZrdEBUA==",
             "meta": {
               "epoch": 2,
               "purpose": "REKEY",
               "wrapping_node": 2,
               "wrapping_version": 0
             },
-            "nonce": "rkXe8APpKCAAAAAh"
+            "nonce": "42gUDZ68VjYAAAAh"
           }
         ],
         "epoch": 2,
         "type": "REKEY"
       },
-      "request_id": "240449e5ac0242e5bd90f9a465c81a75",
-      "root": "c12431e25e6866b7174807c9c832d92701e64e15590f2fce35017ce43aaf023b",
+      "request_id": "f76806f32d5b42f3b5b6c86c86681f91",
+      "root": "dfdc7f849631e4ff25d914fbb494810231e7879e10b28294c20c9b72f8d5ddca",
       "type": "RESULT"
     },
     "before_delivery": {
       "dispatched": true,
       "envelope": {
-        "ciphertext": "5vK//KmegTW0EXAPh1IYAPvkKaKRa2GYTGK5kkOxNco2x4gMp8885ilZfIw7yyGmI6k=",
+        "ciphertext": "2SX+RnNRWD4Yc0Vr6U/BNISkg6m9IZnyy1/9vLAzZH95oPc1WfD/pd0/4Uln1K8Evuw=",
         "meta": {
           "epoch": 2,
           "purpose": "MULTICAST",
           "sequence": 2
         },
-        "nonce": "rkXe8APpKCAAAAAr"
+        "nonce": "42gUDZ68VjYAAAAr"
       },
       "ok": true,
       "policy": {
@@ -105,7 +105,7 @@
         7,
         8
       ],
-      "request_id": "795bd34a6c594bfc94c96177a5c0562c",
+      "request_id": "9201e7d6ddb045fea548440bb588c445",
       "type": "RESULT"
     },
     "leave_secrecy": {
@@ -132,83 +132,83 @@
         "REKEY_NODE_ID": 0,
         "blocks": [
           {
-            "ciphertext": "f7cVnnGQBzJ44fAhCqgARIAdhJJSQ/UKKJtMOAoQ1GorTJhltYOzxflehg4BDpDaLXDqS3EeIqLpro8TLQrdrwkHRm8eYoPhrgFdXq8G5RNbYW7ygGNTAVWhhu1mHvzW5Xg8RNE=",
+            "ciphertext": "opxQ4Dc1lkq6OZG+bO1poRyVKrIkm3pBTjv0gYlV/5TjcoMWfhfMkEanme6rjpLSjQ3uPodSDPewaz/pvGONsrwg8W5oX+7NvypYWw0MwF2eJzpit+nh1zaQOvmLGiKWrtrF5Z0=",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 14,
               "wrapping_version": 0
             },
-            "nonce": "rkXe8APpKCAAAAA1"
+            "nonce": "42gUDZ68VjYAAAA1"
           },
           {
-            "ciphertext": "gIrbuy7FAkov0tYoOJu+Etnhqk/T30x/VT4UqMJTM2wbJw/7kCT2YZakfcvoQAdanOyQMRKdOhLIuHDJpRRcuwqydm6unId8sDorgmBSzlZ2EEvQ4yzsACkRWhE9Zo/5hvhScw==",
+            "ciphertext": "I79TsLSJUHQBDT9TZjfeKa0POcKd3LA5zmAOpRJDNJpm+HhWx8pQSxqty+1Zyo9DsELFiBR3YfQLlbYaVX089ZieG19KG81cwsVQW3uzoG6s+JvGlIojqAYdCC1QhdbxnfWcCg==",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 14,
               "wrapping_version": 3
             },
-            "nonce": "rkXe8APpKCAAAAA2"
+            "nonce": "42gUDZ68VjYAAAA2"
           },
           {
-            "ciphertext": "MIAsetmfKtEf1xAqywWE53aC6aisHVBXCERnacCsTJiygO3xVmNDAvHLVyXGSKE/MgINbMipvbvf6ZCf84gv4qrbLjrsD4bLoXWyk3SMn7Lmq8U/nBaaFYs7/fIHajOX4XUzxg==",
+            "ciphertext": "FzQfOxqYCapjaN7MC/C03+whYEkH4vbZ8d/Uw34NiAzLselCIZBEJ8b2sNmxc76iUFObllE5c+o9q3IsMBRjVP20SCwOxw+Qs+rD47pRsTPqzF7gk5jkyFpoC7JvbP7+bRsWvg==",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 5,
               "wrapping_version": 0
             },
-            "nonce": "rkXe8APpKCAAAAA3"
+            "nonce": "42gUDZ68VjYAAAA3"
           },
           {
-            "ciphertext": "s/8nIaC6qu/lXRskH/igcVvW3Zd0HNCM0jwhk2866ZBW6qhLu1I3qKUhMLUpDCS9qLUB1yskws+jwyV08WOPmU8Xe8GSnLaxv5bNfs3Jtm9P1cY8mwffIkMdRqG2GJUbmr+gYw==",
+            "ciphertext": "i4O1JrvYMvJ906PNt0MgQflHncdo8uD0wmGXwEodJvRJahXxqjHdx4LZ4sjK71k31YcClRNEpOnYkJiYHb0mMQoMImdZq0yr8J2y5/tGk21xM6xuWDP3QoaoR3eWwu/a6iTopQ==",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 6,
               "wrapping_version": 3
             },
-            "nonce": "rkXe8APpKCAAAAA4"
+            "nonce": "42gUDZ68VjYAAAA4"
           },
           {
-            "ciphertext": "61cjjiZz5b+uu/bNdqsd0O4rt7kYRJUwqH08olJUQJ9in1VQBuZafUsf1YAI0Z940o/jGiVkyCh3iQelZyPSXiJnYJnCX10KvU3MWr4VQgBKXDWurFnsycTs/nHsVoUtIv+MgA==",
+            "ciphertext": "z41KPEvNfPPG2xLKR8RWxmiemaCWOpdGTS9Bpy5QZyGKUromi25Efg4T3QlxRlmGnE7psaJ9q0n6Mwik4wd5XkirxfNgJNC35yHJmMpN4Zi+GIN7L/UmmGf0cM4DSZN0s6dHQQ==",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 1,
               "wrapping_version": 2
             },
-            "nonce": "rkXe8APpKCAAAAA5"
+            "nonce": "42gUDZ68VjYAAAA5"
           },
           {
-            "ciphertext": "rnKXeovdKfEgxXaZp/potiKwXh9LuVttac7LKtcYV1oOraH19G/vJ0HD6yeVfufgL8hotOgfaXPpVeSDqYjGQgsYeoFKEu4x7BY47h+n5wuW0hJ8HyGCEiI5QwlCyd8CqgV6rg==",
+            "ciphertext": "3NXVrfVlSd17nOlyu+V59bAjSrhY/+JS5YbB64u6r5O2my2R7wO0Eb0U/g5LDWfk6BPiaPyvwVVCLfJcyNRbA+VSIgwZv1V8FU5oiBoDiKzVuyysg9bJkx7TVtnVW2POLwL3xA==",
             "meta": {
               "epoch": 3,
               "purpose": "REKEY",
               "wrapping_node": 2,
               "wrapping_version": 3
             },
-            "nonce": "rkXe8APpKCAAAAA6"
+            "nonce": "42gUDZ68VjYAAAA6"
           }
         ],
         "epoch": 3,
         "type": "REKEY"
       },
-      "request_id": "abb77e2da703421ea63793af779acb32",
-      "root": "b0cfe10deca8cee13260280d605f3d41775593232042b949178a41f693e6d25a",
+      "request_id": "49813fe5f6964a18b4840f5bc3d9378f",
+      "root": "4a2ed9c7658af3159a39d9007118185c248fc7fdddf794aaf676b8fa67cf46da",
       "type": "RESULT"
     },
     "delivery": {
       "dispatched": true,
       "envelope": {
-        "ciphertext": "v9lwKNyFOnzN+WNNF7C0MAJUeyLzKMT6iIwcuTHLuRDgNBHnRiEc3G+1AXrm6olfuX2lGJOldes=",
+        "ciphertext": "LQG6zCLO0l0XORx2aXckaarvmKN6Oi3gcU0qew5rb4PsAj4KfQWrfSpJeMXW57QlGVabzAS5Mmc=",
         "meta": {
           "epoch": 3,
           "purpose": "MULTICAST",
           "sequence": 3
         },
-        "nonce": "rkXe8APpKCAAAABD"
+        "nonce": "42gUDZ68VjYAAABD"
       },
       "ok": true,
       "policy": {
@@ -240,7 +240,7 @@
         6,
         8
       ],
-      "request_id": "d0a937d3191e4874b57723d418b43981",
+      "request_id": "deb4dd40a6614f53adcfbe33d3a21bf8",
       "type": "RESULT"
     },
     "abac_role": {
@@ -258,7 +258,7 @@
         "window": "08:00:00-18:00:00"
       },
       "reason": "ROLE_DENIED",
-      "request_id": "98f0357c577e40f1b7a0885178df0d44",
+      "request_id": "8239f7513fbb4a3ea22214df8261bf4c",
       "type": "RESULT",
       "no_delivery_verified": true
     },
@@ -277,7 +277,7 @@
         "window": "08:00:00-18:00:00"
       },
       "reason": "ACTION_DENIED",
-      "request_id": "cb3e41ec1692471c9aabfba6ea688c38",
+      "request_id": "f920fe51bf224fc8b04e2bc12d310d35",
       "type": "RESULT",
       "no_delivery_verified": true
     },
@@ -291,13 +291,13 @@
       "duplicate": {
         "ok": false,
         "reason": "ALREADY_MEMBER",
-        "request_id": "1011dc27f01346b7a8a065155d893ef2",
+        "request_id": "133966c3e2b545489e91d8e868072df6",
         "type": "RESULT"
       },
       "absent": {
         "ok": false,
         "reason": "NOT_MEMBER",
-        "request_id": "8cba286e95b04affbaf24ae7bb223359",
+        "request_id": "f35fa863041d4b79afbce84a2e03233f",
         "type": "RESULT"
       },
       "revoked": {
@@ -315,7 +315,7 @@
           "window": "08:00:00-18:00:00"
         },
         "reason": "NOT_MEMBER",
-        "request_id": "94bf10f1223948be83afd360e51c74c5",
+        "request_id": "7a0f4f06a12d4ff5a14ee9b489a8cb81",
         "type": "RESULT",
         "no_delivery_verified": true
       },
@@ -337,53 +337,53 @@
           "REKEY_NODE_ID": 0,
           "blocks": [
             {
-              "ciphertext": "F5uBHrWdeKDifQPlKIoooBra+4Rzi4ttTRU0md4t9YYu3YWa8dwb9Bj3i6a/kvzRgVAaLyuW0Al4EGpqlCcKdreecmt/V+BOC4UscZ8gmEoJ2O/Wzem4ph2N9V4Fq1X1Gnot9H0mayx12jVs1/6bfg5ED1hdvjmPdAhrl/q8oc8wYfk0Ha/OkWntLyfFg4cY7sXe/qwKGYU5X0DnfbToCL3NyreKRvcXTtZceI6i1SYbXmWc42EU5bmz4JBvVM8O5DJKzy8j2ChxfXHsKSKz1K4cvcqcvtWRQu+QUtT9aqg834S/XWXaaEEDYGVCgcCjKzie6e1iyh8tdz7ZRuZZClcdbsWGDUWnA/I=",
+              "ciphertext": "fmenUQrNCabc8gcHap3LgLs+mV7hajp+cr5gV61eOs1J+lJLRtLVnZfwMure+6HTG0AqEL/Wp4g4hFAeAip/cbVaYZGgwlHwy06Om80pmP/H8RN6yq0NKNJeJzMS6gslmIxEwcTdch8GheStZ3RNth4WMKi3QBBX/m6ZTFwxw5zgxL0y7xTtBSsuqIeDocs6pBuG0n3Lq1aS/8GLPmGw1hTvZR6Wl1pkf6LVnI3VHAFannEDGASq/ViGgymU2bpsCd6bA/dVFKQOC6wQiREj7AcN9ZDRs6MeYNdXU55BmxJBrvsUJRhN3I7GtfZkApbzy2wM2nEk+V81j/bo6jHNkXDSOBZ59O3yuMA=",
               "meta": {
                 "epoch": 4,
                 "purpose": "REKEY",
                 "wrapping_node": 14,
                 "wrapping_version": 3
               },
-              "nonce": "rkXe8APpKCAAAABR"
+              "nonce": "42gUDZ68VjYAAABR"
             },
             {
-              "ciphertext": "5v32leFje5TlRHsL29SfP1GBtxx5kXE3/qvjQD4wDK9BiTUiLrhjHiLPPumgIDzm8eWCKrrt+0KtCdYbiccj7F0lp2jRljmufwx6QfwABbRXc6IgqeLhBh0pc8G0uKyxVcJGrNS+rQAzTWubASgVppX3w2kroXfAWXSbvjTCAnjAuGMsjjhb4vDmoxl4xwLMy5zFu/KPG2M2FZOzofXSXpbbNOM5+wHX4d4HHODubYwyefV4Z/GZ",
+              "ciphertext": "d7evNS3CEfSXhGuyjYhJwRsXMMNYKcqBaFpTb+oFhL9+IGL9gG+7EcnhrAJbCbNst+L1nCv1Gg9ANOqR3t0RMb/7/ZY7zRpPizUWBjIA3pHdya3jsDE//07J1jymnDMWteQxTrOSXkH5E/iYtvE6+2Ne2LB+U/w735JggB10HrUmIaoqPf6A8GfjU5T0DZJ43RUMpnnHq9T/rI+64xFRTouP6s4CujWcSq8pxbd0HbMkzoPu1cDz",
               "meta": {
                 "epoch": 4,
                 "purpose": "REKEY",
                 "wrapping_node": 5,
                 "wrapping_version": 0
               },
-              "nonce": "rkXe8APpKCAAAABS"
+              "nonce": "42gUDZ68VjYAAABS"
             },
             {
-              "ciphertext": "Cpr/E0l6iibvr5USnoM/D+6q+Q/4HhX8fxqmlqSuYxPK6JagmUQ6NOldNuDY5+tGcYHbERfxrKSH67isQOqvnsU542idk9eQMNS09Q6oKkuuoGllfN2MC20RXzZIhzZv4Zax7g==",
+              "ciphertext": "rHD548NWg6wkTc/im3hHI01vMMgSOY6iNsgYCStunrkm2/8QTNw5GW1j3h6DeLN431fSdx+hzlKeiiMUzqWLwNpXMz0gUeat6m5khfREmRTIZWi0E41WxtWyF+tfLHaj2owoCA==",
               "meta": {
                 "epoch": 4,
                 "purpose": "REKEY",
                 "wrapping_node": 1,
                 "wrapping_version": 2
               },
-              "nonce": "rkXe8APpKCAAAABT"
+              "nonce": "42gUDZ68VjYAAABT"
             }
           ],
           "epoch": 4,
           "type": "REKEY"
         },
-        "request_id": "d8ab694929a246f1b3827c2519f93b99",
-        "root": "8d226b173d070ca75d24b0a2f1647baf57281a66427a64720ad43250e96ec030",
+        "request_id": "f50710f82ae4483b9f12c9a57fbffeb5",
+        "root": "9ae6084e05b217b2d0b060084854984c3054b47db3741ffcbd9dda3369cbb836",
         "type": "RESULT"
       },
       "delivery": {
         "dispatched": true,
         "envelope": {
-          "ciphertext": "24E+HUUU8VeDe0oc7smdXYlfOyMteoi8771RuQVLcR0Udgh4K2D9Rls8k/S83xlvo7sp8Zi3wcn6OJ+IRQH7qhN/fZ9+7M9RA0ZuFzv2",
+          "ciphertext": "XytA5w2/AG2pMghCLSS/Oi2LPcYLyFasmocBLeRcWgu706dZ8/0dtoS/eILRn6SXu/k93gUhdV+VLeA3niia10LFwK+OTeD1jiMbFUAC",
           "meta": {
             "epoch": 4,
             "purpose": "MULTICAST",
             "sequence": 4
           },
-          "nonce": "rkXe8APpKCAAAABd"
+          "nonce": "42gUDZ68VjYAAABd"
         },
         "ok": true,
         "policy": {
@@ -417,7 +417,7 @@
           7,
           8
         ],
-        "request_id": "2e4d450605f94ae7ab0c3d121d45fd6a",
+        "request_id": "12070363ade44db8b44dad791e42b5ef",
         "type": "RESULT"
       }
     },
@@ -436,23 +436,23 @@
         "window": "08:00:00-18:00:00"
       },
       "reason": "TIME_DENIED",
-      "request_id": "a1088d9e1d364a41bc0b2645bd6334c5",
+      "request_id": "dc56d02f8bea414da0c9b45461759f30",
       "type": "RESULT",
       "no_delivery_verified": true
     }
   },
   "demo_time": "10:00:00 Asia/Saigon",
-  "controller_pid": 24964,
+  "controller_pid": 35764,
   "pids": {
-    "KEY_SERVER": 34548,
-    "CLIENT_1": 38300,
-    "CLIENT_2": 15464,
-    "CLIENT_3": 28252,
-    "CLIENT_4": 33604,
-    "CLIENT_5": 37752,
-    "CLIENT_6": 39484,
-    "CLIENT_7": 32780,
-    "CLIENT_8": 33988
+    "KEY_SERVER": 20292,
+    "CLIENT_1": 27184,
+    "CLIENT_2": 36212,
+    "CLIENT_3": 22276,
+    "CLIENT_4": 37244,
+    "CLIENT_5": 21656,
+    "CLIENT_6": 34532,
+    "CLIENT_7": 39356,
+    "CLIENT_8": 31380
   },
   "cleanup": {
     "ok": true,

@@ -25,12 +25,12 @@ LAB 8 | Gossip & Quorum Simulator | Slide 36-38
 === 3. Gossip nen moi 2 giay ===
 [GOSSIP] Bat thread nen tai S1..S5: chu ky 2s, chon peer ngau nhien.
 [CLIENT] Write background='automatic' (Ver 5)
-[SYSTEM] Gossip nen: PUT hoi tu 5/5 replica sau 1.64s.
+[SYSTEM] Gossip nen: PUT hoi tu 5/5 replica sau 1.56s.
 [CLIENT] Delete background -> Tombstone (Ver 6)
-[GOSSIP] Peer ngau nhien thuc te: S1->S2, S2->S4, S3->S1, S4->S2, S5->S2
-[SYSTEM] Gossip nen: TOMBSTONE hoi tu 5/5 replica sau 2.02s.
+[GOSSIP] Peer ngau nhien thuc te: S1->S4, S2->S5, S3->S1, S4->S3, S5->S3
+[SYSTEM] Gossip nen: TOMBSTONE hoi tu 5/5 replica sau 1.97s.
 [PASS] Gossip nen moi 2 giay
 
 [KET QUA] DAT: 3/3 phan.
 [SYSTEM] Da dong 6 tien trinh va giai phong cac cong TCP.
-[LOG] runs\20261228-183647-55fa1369\summary.json
+[LOG] runs\20261228-204546-c1939cfd\summary.json
