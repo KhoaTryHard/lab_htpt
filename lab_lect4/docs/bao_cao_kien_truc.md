@@ -13,10 +13,10 @@ Sau crash: P1 -> P2 -> P3 -> P4 -------> P1
                                 bo qua P5
 ```
 
-TCP bind tại localhost, mặc định cổng 55000-55004. Mỗi lần gửi dùng một kết nối ngắn và một frame JSON kết thúc bằng newline. selectors xử lý connect, đọc/ghi từng phần và timer không chặn. Frame tối đa 8 KiB; frame sai bị ghi INVALID và đóng kết nối, listener tiếp tục chạy. Khóa chỉ bảo vệ snapshot và ghi log; thread của node là nơi duy nhất thay đổi trạng thái giao thức.
+TCP bind tại localhost, tự chọn năm cổng trống liên tiếp. Mỗi lần gửi dùng một kết nối ngắn và một frame JSON kết thúc bằng newline. selectors xử lý connect, đọc/ghi từng phần và timer không chặn. Frame tối đa 8 KiB; frame sai bị ghi INVALID và đóng kết nối, listener tiếp tục chạy. Khóa chỉ bảo vệ snapshot và ghi log; thread của node là nơi duy nhất thay đổi trạng thái giao thức.
 
 ## 3. Hai lượt của Ring Election
-Thuật toán dùng biến thể danh sách ID trong giáo trình [2], không dùng token mutual exclusion. Origin tạo ELECTION chứa ID của mình. Mỗi receiver thêm ID đúng một lần, rồi chuyển đến successor; nếu socket thất bại hoặc hết hạn, thử thành viên tiếp theo theo chiều vòng. Khi ELECTION trở về origin, origin chọn max(participants), chuyển thành COORDINATOR và cho thông báo đi thêm một vòng. Mỗi node chấp nhận leader và tiếp tục chuyển; origin kết thúc khi thông báo trở về.
+Thuật toán dùng biến thể danh sách ID trong giáo trình [2], không dùng OK của Bully. Ring chuyển tiếp danh sách ID tới successor. Origin tạo ELECTION chứa ID của mình. Mỗi receiver thêm ID đúng một lần, rồi chuyển đến successor; nếu socket thất bại hoặc hết hạn, thử thành viên tiếp theo theo chiều vòng. Khi ELECTION trở về origin, origin chọn max(participants), chuyển thành COORDINATOR và cho thông báo đi thêm một vòng. Mỗi node chấp nhận leader và tiếp tục chuyển; origin kết thúc khi thông báo trở về.
 
 ELECTION mang sender_id, origin_id, election_id và participants. COORDINATOR bổ sung leader_id; HEARTBEAT mang ID leader. election_id = (origin_id, local_counter) phân biệt các vòng độc lập, không biểu thị epoch toàn cục. Nhiều initiator được phép chạy đồng thời; node vẫn chuyển COORDINATOR của từng vòng dù leader_id không đổi.
 

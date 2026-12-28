@@ -14,7 +14,7 @@ Trên hệ điều hành khác, dùng `python3.12` thay cho `py -3.12`.
 
 Chương trình in trace ra console, ghi `logs/trace.log` và `logs/trace.jsonl`, rồi tự kết thúc sau khi P4 ổn định liên tục 2 giây. Mã thoát: `0` là PASS, `1` là FAIL, `130` là bị ngắt bằng Ctrl+C. Lần chạy mới ghi đè log trong cùng thư mục.
 
-Nếu cổng 55000-55004 đang bận, chọn dải 5 cổng khác:
+Demo và stress test tự tìm năm cổng TCP trống liên tiếp. Nếu chỉ định dải đã có người dùng, CLI báo cổng lỗi và dừng. Ví dụ chọn dải bắt đầu từ 56000
 
 ```powershell
 py -3.12 -m leader_election --base-port 56000 --log-dir logs/demo
@@ -42,7 +42,7 @@ Nhiều node có thể khởi xướng đồng thời. ID vòng giúp phân bi�
 | Console trace từ lần chạy thực tế | `output/trace.log` |
 | Báo cáo kiến trúc 2 trang | `output/bao_cao_kien_truc_ring.pdf` |
 
-Bộ nộp ZIP gồm ba thành phần trên và README này. `output/trace.log` là bằng chứng đã lưu; chạy chương trình tạo log mới trong `logs/`.
+Bộ nộp gồm ba thành phần trên, README, tests, công cụ và kết quả kiểm tra. `output/trace.log` là bằng chứng đã lưu; chạy chương trình tạo log mới trong `logs/`.
 
 ## Kiến trúc
 
@@ -65,11 +65,11 @@ Lab giả định membership cố định, P5 crash-stop sau bootstrap và P1-P4
 
 ## Kiểm thử và tạo lại báo cáo trong repository
 
-Repository giữ thêm `tests/`, `tools/`, template báo cáo và dependency tạo PDF để bảo trì. Chạy:
+Thư mục bài có `tests/`, `tools/`, template báo cáo và dependency tạo PDF để bảo trì. Chạy:
 
 ```powershell
 py -3.12 tools/verify.py
-py -3.12 tools/stress_demo.py --runs 20 --base-port 55100 --output logs/stress
+py -3.12 tools/stress_demo.py --runs 20 --output logs/stress
 py -3.12 -m leader_election --quiet
 py -3.12 -m pip install -r requirements-report.txt
 py -3.12 tools/build_report.py

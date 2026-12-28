@@ -1,5 +1,5 @@
 # Lap lai kich ban mac dinh de kiem tra do on dinh cua viec bau lai leader.
-# Dung build_addresses va run_demo tu runner.py, dung Trace tu trace.py.
+# Dung select_addresses va run_demo tu runner.py, dung Trace tu trace.py.
 # Luu log tung lan va summary.json de tools/build_report.py tong hop.
 # Duoc chay rieng tu dong lenh, mac dinh lap hai muoi lan.
 
@@ -12,20 +12,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from leader_election.runner import build_addresses, run_demo
+from leader_election.runner import select_addresses, run_demo
 from leader_election.trace import Trace
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=20)
-    parser.add_argument("--base-port", type=int, default=55100)
+    parser.add_argument("--base-port", type=int, default=None)
     parser.add_argument("--output", default="logs/stress")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("runs must be positive")
     try:
-        addresses = build_addresses(args.base_port)
+        addresses = select_addresses(args.base_port)
     except ValueError as exc:
         parser.error(str(exc))
     output = Path(args.output)

@@ -1,12 +1,12 @@
 # Doc tham so dong lenh va khoi chay kich ban lab gom nam node.
-# Goi build_addresses va run_demo trong runner.py de tao dia chi va chay mo phong.
+# Goi select_addresses va run_demo trong runner.py de tao dia chi va chay mo phong.
 # Dung Trace trong trace.py de ghi console, trace.log va trace.jsonl.
 # Tra ma thoat de bao PASS, FAIL hoac nguoi dung nhan Ctrl+C.
 
 import argparse
 import sys
 
-from .runner import build_addresses, run_demo
+from .runner import select_addresses, run_demo
 from .trace import Trace
 
 
@@ -14,14 +14,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Five-thread TCP Ring election: P5 crash -> P4"
     )
-    parser.add_argument("--base-port", type=int, default=55000)
+    parser.add_argument("--base-port", type=int, default=None)
     parser.add_argument("--log-dir", default="logs")
     parser.add_argument(
         "--quiet", action="store_true", help="Write log files without console trace"
     )
     args = parser.parse_args(argv)
     try:
-        addresses = build_addresses(args.base_port)
+        addresses = select_addresses(args.base_port)
     except ValueError as exc:
         parser.error(str(exc))
     trace = Trace(args.log_dir, console=not args.quiet)
