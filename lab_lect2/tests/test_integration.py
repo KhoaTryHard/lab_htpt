@@ -47,6 +47,17 @@ class NodeIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.nodes.append(node)
         return node
 
+    async def test_shutdown_with_idle_peer(self):
+        node = await self.add_node("node-a")
+        reader, writer = await asyncio.open_connection("127.0.0.1", node.port)
+        try:
+            await asyncio.wait_for(node.stop(), timeout=3)
+            self.assertEqual(await asyncio.wait_for(reader.read(1), 1), b"")
+            self.assertFalse(node._connection_tasks)
+        finally:
+            writer.close()
+            await writer.wait_closed()
+
     async def test_join_lookup_registry_and_duplicate_delivery(self) -> None:
         first = await self.add_node("node-a")
         second = await self.add_node("node-b", [first.ring_descriptor])

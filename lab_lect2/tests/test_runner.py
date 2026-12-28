@@ -67,6 +67,17 @@ class RunnerTests(unittest.TestCase):
                             )
         return result, report, reports[-1]
 
+    def test_rpc_demo_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, report, _ = self.run_command(directory, ["--rpc-demo"])
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual([s["id"] for s in report["steps"]],
+                             ["prepare", "ring", "registry", "cleanup"])
+            lookup = report["steps"][2]["evidence"]["lookup"]
+            self.assertEqual(lookup["record"]["name"], "node-c")
+            self.assertEqual(result.stdout.count(lookup["request_id"]), 2)
+            self.assertIn("RESOLVE", result.stdout)
+
     def test_full_cli_workflow_and_repeated_run_with_occupied_default(self):
         with tempfile.TemporaryDirectory() as directory, socket.socket() as occupied:
             try:

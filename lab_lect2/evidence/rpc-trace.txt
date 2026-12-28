@@ -1,0 +1,32 @@
+LAB 02 - MINI-DHT REGISTRY & MESSAGING - CLI
+Kết quả lượt chạy: .\reports\runs\20261228-175114-458439b4
+
+[prepare] Chuẩn bị cổng và dữ liệu ...
+  Python 3.12.10; TCP ports 39010-39014
+[PASS] Chuẩn bị cổng và dữ liệu
+
+[ring] Khởi động 5 node và kiểm tra hội tụ ...
+  node-a PID=14168 ID=3636238992 predecessor=node-b successor=node-e fingers=32
+  node-b PID=2228 ID=3291379041 predecessor=node-d successor=node-a fingers=32
+  node-c PID=8964 ID=1505220508 predecessor=node-e successor=node-d fingers=32
+  node-d PID=25576 ID=3207109145 predecessor=node-c successor=node-b fingers=32
+  node-e PID=30508 ID=1289640431 predecessor=node-a successor=node-c fingers=32
+[PASS] Khởi động 5 node và kiểm tra hội tụ
+
+[registry] Đăng ký và tra cứu tên ...
+[RPC SEND] client -> node-a | 80 bytes JSON | {"op":"RESOLVE","name":"node-c","request_id":"ebc703df3f6e4cfda909dc10ee92bb80"}
+[RPC RECV] node-a -> client | 3.764 ms | {"ok": true, "request_id": "ebc703df3f6e4cfda909dc10ee92bb80", "name": "node-c", "key": 999065345, "record": {"host": "127.0.0.1", "name": "node-c", "node_id": 1505220508, "port": 39012, "revision": 1}, "owner": {"name": "node-e", "node_id": 1289640431, "host": "127.0.0.1", "port": 39014, "revision": 1}, "trace": ["node-a"], "hops": 0, "record_reads": 3, "read_nodes": ["node-e", "node-c", "node-d"], "lookup_attempts": 1, "_rpc_count": 4, "rpc_count": 5}
+  node-c -> 127.0.0.1:39012; ID=1505220508; revision=1; owner=node-e
+  trace=node-a; hops=0; record_reads=3; RPC=5
+[PASS] Đăng ký và tra cứu tên
+
+[cleanup] Dọn các tiến trình của lượt demo ...
+[PASS] Dọn các tiến trình của lượt demo
+
+KẾT QUẢ RPC: PASS
+  [PASS] Chuẩn bị cổng và dữ liệu
+  [PASS] Khởi động 5 node và kiểm tra hội tụ
+  [PASS] Đăng ký và tra cứu tên
+  [PASS] Dọn các tiến trình của lượt demo
+Bằng chứng: .\reports\runs\20261228-175114-458439b4\demo.json
+Nhật ký: .\reports\runs\20261228-175114-458439b4\run.log

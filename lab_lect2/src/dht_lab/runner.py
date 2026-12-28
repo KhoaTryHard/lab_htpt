@@ -18,6 +18,7 @@ from . import benchmark
 from .chord import NodeRef
 from .client import DhtClient
 from .demo import DemoManager, choose_base_port
+from .protocol import encode_message
 from .readiness import wait_for_nodes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,10 +78,15 @@ class LabRun:
                 {"id": key, "title": title, "status": "PENDING"} for key, title in STEPS
             ],
         }
+        if args.rpc_demo:
+            self.report["steps"] = [s for s in self.report["steps"]
+                                    if s["id"] in {"prepare", "ring", "registry", "cleanup"}]
+            self.report.pop("benchmark_config")
         self.record: dict[str, Any] = {}
         self.message_ids: list[str] = []
         self.results: list[dict[str, Any]] = []
-        save_json(self.directory / "benchmark.json", self.results)
+        if not args.rpc_demo:
+            save_json(self.directory / "benchmark.json", self.results)
         self.save()
 
     def save(self) -> None:
@@ -189,7 +195,19 @@ class LabRun:
                 registration["acknowledgements"] >= 2,
                 "registration lacks owner/replica ACK",
             )
-            result = await client.lookup("node-c")
+            if self.args.rpc_demo:
+                seed = client.seeds[0]
+                request = {"op": "RESOLVE", "name": ref.name, "request_id": uuid.uuid4().hex}
+                frame = encode_message(request)
+                self.say(f"[RPC SEND] client -> {seed.name} | {len(frame)-4} bytes JSON | "
+                         f"{frame[4:].decode('utf-8')}")
+                start = time.perf_counter()
+                result = await client.rpc(seed, request)
+                elapsed = (time.perf_counter() - start) * 1000
+                self.say(f"[RPC RECV] {seed.name} -> client | {elapsed:.3f} ms | "
+                         f"{json.dumps(result, ensure_ascii=False)}")
+            else:
+                result = await client.lookup("node-c")
             self.record = registration["record"]
             require(
                 result["record"] == self.record, "lookup returned a different record"
@@ -389,16 +407,12 @@ class LabRun:
         self.say("LAB 02 - MINI-DHT REGISTRY & MESSAGING - CLI")
         self.say(f"Kết quả lượt chạy: {self.directory}")
         try:
-            for key in (
-                "prepare",
-                "ring",
-                "registry",
-                "messaging",
-                "failure",
-                "relocation",
-            ):
+            for key in ("prepare", "ring", "registry"):
                 await self.step(key, getattr(self, key))
-            await self.step("benchmark", self.benchmarks)
+            if not self.args.rpc_demo:
+                for key in ("messaging", "failure", "relocation"):
+                    await self.step(key, getattr(self, key))
+                await self.step("benchmark", self.benchmarks)
         except (asyncio.CancelledError, KeyboardInterrupt):
             code = 130
         except Exception as exc:
@@ -430,11 +444,13 @@ class LabRun:
                 finished_at=datetime.now(LOCAL_TIMEZONE).isoformat(),
             )
             self.save()
-            self.say("\nKẾT QUẢ TOÀN LAB: " + self.report["status"])
+            label = "KẾT QUẢ RPC" if self.args.rpc_demo else "KẾT QUẢ TOÀN LAB"
+            self.say(f"\n{label}: " + self.report["status"])
             for entry in self.report["steps"]:
                 self.say(f"  [{entry['status']}] {entry['title']}")
             self.say(f"Bằng chứng: {self.directory / 'demo.json'}")
-            self.say(f"Benchmark: {self.directory / 'benchmark.json'}")
+            if not self.args.rpc_demo:
+                self.say(f"Benchmark: {self.directory / 'benchmark.json'}")
             self.say(f"Nhật ký: {self.directory / 'run.log'}")
             self.transcript.close()
         return code
@@ -460,6 +476,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--queries", type=int, default=100)
     parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument("--rpc-demo", action="store_true", help="Chỉ chạy đăng ký và RPC RESOLVE")
     args = parser.parse_args(argv)
     if args.queries < 1 or args.runs < 1 or any(n < 2 for n in args.benchmark_nodes):
         parser.error("queries/runs must be positive; benchmark nodes must be >= 2")

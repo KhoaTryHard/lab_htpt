@@ -153,21 +153,22 @@ class Node:
             return
         self._started = False
         self._ready.clear()
+        if self.server is not None:
+            self.server.close()
         for task in self._tasks:
             task.cancel()
         if self._tasks:
             await asyncio.gather(*self._tasks, return_exceptions=True)
         self._tasks.clear()
         await self._rpc_pool.close()
+        # Python 3.12 waits for accepted streams too. Close idle readers first.
+        handlers = tuple(self._connection_tasks)
+        for task in handlers:
+            task.cancel()
+        await asyncio.gather(*handlers, return_exceptions=True)
         if self.server is not None:
-            self.server.close()
             await self.server.wait_closed()
             self.server = None
-        if self._connection_tasks:
-            for task in self._connection_tasks:
-                task.cancel()
-            await asyncio.gather(*self._connection_tasks, return_exceptions=True)
-            self._connection_tasks.clear()
         self.storage.close()
         self._storage_closed = True
 
@@ -949,6 +950,9 @@ class Node:
     async def _handle_connection(
         self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter
     ) -> None:
+        if not self._started:
+            writer.close()
+            return
         current_task = asyncio.current_task()
         if current_task is not None:
             self._connection_tasks.add(current_task)
