@@ -1,6 +1,6 @@
 {
-  "archive": "Group1-Attendance-Labs-20261228-180337.zip",
-  "sha256": "9e58ad55a21468d26f40373a95026421aad37286912a8683858a88f3d4d1f6a0",
+  "archive": "Group1-Attendance-Labs-20261228-204550.zip",
+  "sha256": "5ed2e8510e90479988694574df1c4b2a5927516373df9c201263b7788ff04b6a",
   "python": "3.12.10",
   "labs": {
     "lab_lect1": {
@@ -33,5 +33,8 @@
       "demo_passed": true,
       "verified_files": 43
     }
-  }
+  },
+  "files": 177,
+  "manifest_before": true,
+  "unchanged_after": true
 }

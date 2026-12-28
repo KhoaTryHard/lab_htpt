@@ -30,3 +30,12 @@ Python 3.12.10 trên Windows, Node.js 24.22.1, uv 0.12.0. Lab 02 chạy thêm tr
 - Hệ thống mô phỏng chạy trên localhost. Độ trễ, thời gian hội tụ và PID thay đổi theo từng lần chạy. Chi phí rekey tính bằng block logic, số lần gửi TCP còn phụ thuộc số thành viên.
 
 Xem [quy trình dựng và kiểm tra ZIP](README.md#dựng-lại-hai-bộ-nộp-từ-bản-clone-sạch).
+
+## Kiểm tra độc lập sau giải nén
+
+| Bộ nộp | Commit nguồn | Tệp | Test | Demo | Biên bản và SHA-256 |
+|---|---|---:|---:|---:|---|
+| Group 1 | 1948880 | 177 | 224 | 6 | [verification.json](group1/verification.json) |
+| Group 2 | 464db35 | 213 | 211 | 6 | [verification.json](group2/verification.json) |
+
+Hai bản clone từ GitHub đã tạo ZIP mà không cần bản xuất cũ. Các tệp mã trong hai ZIP khớp nhánh phát hành. Cả 390 tệp gốc vẫn giữ nguyên sau khi chạy. Kiểm tra lại Lab 07 riêng 20 lần cho thấy cả 20 lần đọc hết hạn đều bảo toàn trạng thái phiên. Không cộng các lần chạy lại vào tổng số test.
