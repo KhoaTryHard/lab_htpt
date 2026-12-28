@@ -35,6 +35,6 @@ test_manifest_detects_unlisted_source_file (test_submission.SubmissionTests.test
 test_recovery_report_must_cover_each_chunk_once (test_submission.SubmissionTests.test_recovery_report_must_cover_each_chunk_once) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 33.599s
+Ran 35 tests in 32.304s
 
 OK
