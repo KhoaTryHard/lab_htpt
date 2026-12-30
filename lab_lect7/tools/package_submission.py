@@ -25,6 +25,7 @@ def main() -> None:
         ("tools", "*.py"),
         ("docs", "*.md"),
         ("docs", "*.json"),
+        ("docs", "*.txt"),
         ("output/pdf", "*.pdf"),
     ):
         files.extend(sorted((ROOT / folder).glob(pattern)))

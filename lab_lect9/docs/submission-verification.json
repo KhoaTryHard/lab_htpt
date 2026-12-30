@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "verified_at": "2026-12-17T19:34:28.313639+07:00",
+  "verified_at": "2026-12-28T18:39:05.610510+07:00",
   "fresh_venv": true,
   "pythonpath_removed": true,
   "runtime_dependencies_only": true,
@@ -11,8 +11,8 @@
     "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "requirements-dev.txt": "3f818786d35f565f322611fee839424c814d0f6db38dce61d4d7500a35d4910c",
     "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
-    "README.md": "256cd7e4472a971bbe4f04bcb58a701003bbde18fdc6fa6f17b83033eef21084",
-    "docs/design-report.md": "df88ff1a1dbe94cb9f3e8739d6547b86018911f592b209c1a4454dd59177da0f",
+    "README.md": "8f9dd99052977cca1c91e28547abb9166c28c7db5970c7957e7c91d2e4e1207b",
+    "docs/design-report.md": "d9c28ff9643aaa2e314057dfa7f77af0548455d5beb3c95ea70e7e294fe7a5e6",
     "docs/sample-traces.md": "493d1559a806cde055d7fd7be385ea6c1e626f3c7cfb1cf345f374e60cfc4f6a",
     "secure_rpc_lab/__init__.py": "cd8c67b7df9c55f8bc5027916fb8350435e62ca585159e65ad6b8cdc118011cd",
     "secure_rpc_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
@@ -35,9 +35,9 @@
     "tests/test_presentation.py": "281059daee163256dfb2b848e3d49df2c2e560e62848dbbbb22f1c1100a2d3c2",
     "tools/build_report.py": "ea369f58a73018cd6ceb0266df6e744cf819ac7cd3c83dfb18cb28818b3a3d0b",
     "tools/common.py": "80dd3a8ff777494107c3edeb0d4e1d53ec975ddf2b26b3e06a80ab2a2ed4a4e8",
-    "tools/prepare_submission.py": "28fa0efe733007fb07748f9a0fad3533518ca91255723a4f05d4750aa64ec4fa",
-    "tools/verify.py": "e5396e6f4cda4140f77fb65a5e4966b12b1f93a1989909206805b6c288f5d42a",
-    "tools/verify_submission.py": "06db30049f67f851c9e45e76cb5f0748d32d2be9d525a243964c3f4268f12019"
+    "tools/prepare_submission.py": "b81c3d6e8a572784d001d1cd413b9759da1faee5a52cbf2ca036e5cd51919788",
+    "tools/verify.py": "cab537039571b8d968f9df9694991577de6604167efe11ef2dd493f0dc88c452",
+    "tools/verify_submission.py": "7d1b23cee8a211501ad1cefde161e2fc786629651902629bf7334a712fa8b5b7"
   },
   "files": {
     ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
@@ -46,8 +46,8 @@
     "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "requirements-dev.txt": "3f818786d35f565f322611fee839424c814d0f6db38dce61d4d7500a35d4910c",
     "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
-    "README.md": "256cd7e4472a971bbe4f04bcb58a701003bbde18fdc6fa6f17b83033eef21084",
-    "docs/design-report.md": "df88ff1a1dbe94cb9f3e8739d6547b86018911f592b209c1a4454dd59177da0f",
+    "README.md": "8f9dd99052977cca1c91e28547abb9166c28c7db5970c7957e7c91d2e4e1207b",
+    "docs/design-report.md": "d9c28ff9643aaa2e314057dfa7f77af0548455d5beb3c95ea70e7e294fe7a5e6",
     "docs/sample-traces.md": "493d1559a806cde055d7fd7be385ea6c1e626f3c7cfb1cf345f374e60cfc4f6a",
     "secure_rpc_lab/__init__.py": "cd8c67b7df9c55f8bc5027916fb8350435e62ca585159e65ad6b8cdc118011cd",
     "secure_rpc_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
@@ -70,11 +70,12 @@
     "tests/test_presentation.py": "281059daee163256dfb2b848e3d49df2c2e560e62848dbbbb22f1c1100a2d3c2",
     "tools/build_report.py": "ea369f58a73018cd6ceb0266df6e744cf819ac7cd3c83dfb18cb28818b3a3d0b",
     "tools/common.py": "80dd3a8ff777494107c3edeb0d4e1d53ec975ddf2b26b3e06a80ab2a2ed4a4e8",
-    "tools/prepare_submission.py": "28fa0efe733007fb07748f9a0fad3533518ca91255723a4f05d4750aa64ec4fa",
-    "tools/verify.py": "e5396e6f4cda4140f77fb65a5e4966b12b1f93a1989909206805b6c288f5d42a",
-    "tools/verify_submission.py": "06db30049f67f851c9e45e76cb5f0748d32d2be9d525a243964c3f4268f12019",
-    "docs/verification.json": "04c77ba5a3a231ec6662dd90102dfab28636d6a00c79119619a7603bdc249a4b",
-    "output/pdf/lab9-design-report.pdf": "befd907d632a7549d28a564eed59436fbdc3853c09359bb6d34220ca3b7171e1"
+    "tools/prepare_submission.py": "b81c3d6e8a572784d001d1cd413b9759da1faee5a52cbf2ca036e5cd51919788",
+    "tools/verify.py": "cab537039571b8d968f9df9694991577de6604167efe11ef2dd493f0dc88c452",
+    "tools/verify_submission.py": "7d1b23cee8a211501ad1cefde161e2fc786629651902629bf7334a712fa8b5b7",
+    "docs/demo-output.txt": "3faabe2c72b63734881025a63ea2d5c88d6f94add6d6d87dcb3e5cc2edec3493",
+    "docs/verification.json": "31e13e36de1181f4fac49e7d8c3cdcecea42fb92978a86249f68463733c5533c",
+    "output/pdf/lab9-design-report.pdf": "a9b4a8d31cef8b6f2f8d933364b5463192d967c9fe252dd2b78858cfc8bb2bd6"
   },
   "checks": {
     "create-venv": {
@@ -85,18 +86,18 @@
     "install": {
       "passed": true,
       "returncode": 0,
-      "output_sha256": "cdda6753fd65754f5f2b51a1f9e4eb71dabcd7439fea948b28443e4c615494fe"
+      "output_sha256": "fe29ab386f51409738dc415e2844f55037a4c744d34fe4caa309810160bd4fc6"
     },
     "tests": {
       "passed": true,
       "returncode": 0,
-      "output_sha256": "948f12fc6223227f5a1c43897508d702bac2f797aa96eddf85b65afa637c5c25",
+      "output_sha256": "5cb30c9b7a633883f6c2f67150b3259da0663616b3509bcbe69d6d6459ad435f",
       "total": 45
     },
     "default-demo": {
       "passed": true,
       "returncode": 0,
-      "output_sha256": "9cbda878bfb3f42908feae1524238244dc1b2374ac61e74f8465a68355e8b349",
+      "output_sha256": "b49850bf6a62ffab47c2389ebf06576c87a0f25b3eafad45d1a77bb7ba88805a",
       "encoding": "utf-8",
       "nonempty_lines": 24,
       "cleanup_verified": true
@@ -104,7 +105,7 @@
     "all-demo": {
       "passed": true,
       "returncode": 0,
-      "output_sha256": "6b6f7b13d2253c22244cd1846b8f59161195bb38b61e53f2ca29aafa47d7e655",
+      "output_sha256": "ccbf5b9d846d119e1f24c509172927d98b2a791861a6c996f53e8100fb362b65",
       "cleanup_verified": true
     },
     "pip-check": {
@@ -113,5 +114,5 @@
       "output_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
     }
   },
-  "log_directory": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab09-clean-submission\\lab_htpt\\lab_lect9\\runs\\standalone-20261217-193428-1983c2"
+  "log_directory": "runs/standalone-20261228-183905-03184d"
 }

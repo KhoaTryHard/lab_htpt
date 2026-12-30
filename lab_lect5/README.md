@@ -42,10 +42,16 @@ mục mới chứa `results.json`, cấu hình, WAL riêng từng node, stdout c
 - `twopc/`: source code; `tests/`: bộ kiểm thử; `config.json` và `transaction.json`: mẫu chạy thủ công.
 - `pyproject.toml` và `.gitignore`: thông tin gói, cấu hình định dạng và loại trừ dữ liệu phát sinh.
 
-Gói `lab_lect5-submission.zip` chứa các file trên trong thư mục `lab_lect5/`.
-Giải nén, mở thư mục đó và chạy lệnh demo ở đầu README. PDF slide/giáo trình,
-log/WAL của các lần chạy trước, cache, file IDE và thư mục `output/` không nằm
-trong gói nộp. Các PDF tham khảo vẫn được giữ trên máy, tách khỏi Git.
+Bộ Group 2 kèm [báo cáo PDF](docs/lab5-design-report.pdf),
+[kết quả 10 kịch bản](evidence/results.json) và 12 WAL. Chạy
+`python tools/check_evidence.py` để dựng lại trạng thái từ log mẫu.
+Mỗi thư mục all-commit, vote-abort và coordinator-wait-crash dưới evidence
+chứa trace.txt và data/{COORD,P1,P2,P3}/wal.jsonl. Mở trace song song với
+WAL để chỉ ra lúc ghi quyết định và nhận ACK. Giữ bằng chứng tách khỏi runs/.
+
+Tạo lại PDF bằng `python -m pip install -r requirements-report.txt` rồi
+`python tools/build_report.py`. Chỉ bước tạo PDF cần ReportLab và font Arial
+hoặc DejaVu Sans.
 
 ## Kiểm thử và tình huống bổ sung
 

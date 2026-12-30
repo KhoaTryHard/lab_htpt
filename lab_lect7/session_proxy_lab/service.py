@@ -336,20 +336,29 @@ class Proxy(Node):
         deadline = loop.time() + self.config.operation_timeout
         fetched, before, current = [], None, None
         stalled = False
-        while loop.time() < deadline:
+        while (remaining := deadline - loop.time()) > 0:
             try:
                 checked = await self.rpc(
                     target,
                     "CHECK_READ",
                     key=key,
                     required=list(required),
-                    timeout=min(self.config.peer_timeout, deadline - loop.time()),
+                    timeout=min(self.config.peer_timeout, remaining),
                 )
-            except (OSError, TimeoutError) as exc:
+            except OSError as exc:
+                # Lượt cuối có thể bị cắt ngắn bởi deadline chung của READ.
+                # ConnectionRefusedError vẫn là lỗi replica, kể cả sát hạn.
+                if (
+                    isinstance(exc, TimeoutError)
+                    and remaining <= self.config.peer_timeout
+                ):
+                    break
                 return {
                     "ok": False,
                     "error": {"code": "REPLICA_UNAVAILABLE", "message": str(exc)},
                 }
+            if loop.time() >= deadline:
+                break
             current = vector(checked["vector"])
             if before is None:
                 before = current

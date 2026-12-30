@@ -85,3 +85,14 @@ Bộ test kiểm tra công thức Lamport/vector, bốn quan hệ vector, kết 
 `logical_clock_simulator/` chứa mã nguồn, `tests/` chứa kiểm thử. `cli.py` xử lý tham số dòng lệnh; `__main__.py` cho phép chạy bằng `python -m logical_clock_simulator`.
 
 Giá trị `[2, 2, 0]` ở message P1 -> P2 là chủ ý: SEND là một event nên phải tăng vector của P1 từ `[2, 1, 0]`. Ví dụ log ở slide 54 không thể hiện bước SEND này; mã nguồn áp dụng quy tắc tăng trước khi gửi tại slide 38.
+
+## Trình bày kết quả chạy
+
+Chạy demo rồi mở [trace sáu sự kiện](evidence/events.log), [dữ liệu từng bước](evidence/events.jsonl) và [clock cuối](evidence/summary.json).
+
+1. P0 xử lý LOCAL rồi SEND, nên L=2 và V=[2,0,0].
+2. P1 nhận, lấy max(0,2)+1=3 và tăng thành phần 1 sau khi gộp để có [2,1,0].
+3. P2 có sự kiện riêng nên V=[0,0,1]. P1 gửi tiếp ở L=4 với [2,2,0].
+4. Trước khi nhận, hai vector hơn nhau ở các thành phần khác nhau nên không có thứ tự nhân quả. Chỉ vào dòng CONFLICT. Sau khi gộp và tăng thành phần 2, P2 có [2,2,2] và L=max(1,4)+1=5.
+
+Trong [năm lượt random](evidence/random.json), mỗi worker thử 30 bước. Đối chiếu số SEND với RECEIVE sau khi xả hàng đợi và kiểm tra cả ba worker đã dừng. Thứ tự xen kẽ không cố định.

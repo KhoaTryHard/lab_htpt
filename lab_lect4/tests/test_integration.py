@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from leader_election.node import Config, Node
-from leader_election.runner import Cluster, build_addresses, run_demo
+from leader_election.runner import Cluster, build_addresses, run_demo, select_addresses
 from leader_election.trace import Trace, election_counts
 
 FAST = Config(
@@ -255,6 +255,21 @@ class IntegrationTests(unittest.TestCase):
             )
         )
 
+    def test_auto_range_skips_busy_listener(self):
+        base = select_addresses()[1][1]
+        with socket.socket() as busy:
+            busy.bind(("127.0.0.1", base + 2))
+            busy.listen()
+            chosen = select_addresses()
+            self.assertNotIn(busy.getsockname(), chosen.values())
+            self.assertEqual(chosen, build_addresses(chosen[1][1]))
+            with self.assertRaisesRegex(ValueError, str(base + 2)):
+                select_addresses(base)
+
+    def test_explicit_free_range_is_respected(self):
+        chosen = select_addresses()
+        self.assertEqual(select_addresses(chosen[1][1]), chosen)
+
     def test_keyboard_interrupt_cleans_up_threads_and_cli_returns_130(self):
         from leader_election.__main__ import main
 
@@ -262,7 +277,7 @@ class IntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(Cluster, "wait_bootstrap", side_effect=KeyboardInterrupt):
                 self.assertEqual(
-                    main(["--quiet", "--base-port", "55300", "--log-dir", directory]),
+                    main(["--quiet", "--log-dir", directory]),
                     130,
                 )
             text = (Path(directory) / "trace.log").read_text(encoding="utf-8")

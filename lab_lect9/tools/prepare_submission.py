@@ -19,7 +19,12 @@ def main():
     hashes = source_hashes()
     if evidence.get("passed") is not True or evidence["source_hashes"] != hashes:
         raise RuntimeError("source differs from verified version; run tools/verify.py")
-    names = [*hashes, "docs/verification.json", "output/pdf/lab9-design-report.pdf"]
+    names = [
+        *hashes,
+        "docs/demo-output.txt",
+        "docs/verification.json",
+        "output/pdf/lab9-design-report.pdf",
+    ]
     # Ket qua kiem tra ban xuat co the duoc bo sung khi co san.
     if (ROOT / "docs/submission-verification.json").is_file():
         standalone = json.loads(

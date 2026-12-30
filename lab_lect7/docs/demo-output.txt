@@ -1,0 +1,77 @@
+LAB 7 - CLIENT-CENTRIC SESSION PROXY
+CLIENT -> PROXY -> S1 / S2 / S3 | 4 tien trinh TCP
+V_read: lich su da doc | V_write: lich su write da duoc ACK
+
+=== PHAN 1/8: Read-Your-Writes (slide 38) ===
+Muc tieu: Doc thay write cua chinh client da duoc ACK.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+[CLIENT] Write W1 (Profile Name = 'Alice') -> Sent to Server S1
+[S1] Write ACK | Client V_write updated to (1, 0, 0)
+[SYSTEM] Routing Client Read R1 to Server S2... S2 Clock = (0, 0, 0)
+[PROXY] Validation Failed! S2 Clock (0, 0, 0) < Client V_write (1, 0, 0)
+[PROXY] Fetching missing Write Set W1 from S1 -> Applying to S2...
+[S2] State Updated to (1, 0, 0) | Read R1 Executed -> Returns 'Alice'
+[CLIENT] Read-Your-Writes Guarantee Preserved!
+[SESSION] V_read=(1, 0, 0), V_write=(1, 0, 0)
+PASS - Doc thay write cua chinh client da duoc ACK.
+
+=== PHAN 2/8: Monotonic Reads ===
+Muc tieu: Chuyen replica van doc cung gia tri hoac moi hon.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+[CLIENT] Doc tai S1 -> 'Alice v2'
+[SESSION] V_read=(2, 0, 0), V_write=(0, 0, 0)
+[DOI CHUNG] S2 Clock=(1, 0, 0) -> 'Alice v1' (khong bat MR)
+[PROXY] S2 Clock=(1, 0, 0) < V_read=(2, 0, 0): cho dong bo
+[PROXY] Fetching missing Write Set W2 from S1 -> Applying to S2...
+[S2] Clock=(2, 0, 0) -> 'Alice v2'
+[SESSION] V_read=(2, 0, 0), V_write=(0, 0, 0)
+PASS - Chuyen replica van doc cung gia tri hoac moi hon.
+
+=== PHAN 3/8: Ket hop MR va RYW ===
+Muc tieu: Replica dap ung ca lich su doc va ghi.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+PASS - Replica dap ung ca lich su doc va ghi.
+
+=== PHAN 4/8: Tre dong bo va cho tai S3 ===
+Muc tieu: Read chi hoan tat sau khi S3 du lich su session.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+[SYSTEM] Giu propagation 500 ms: S3 Clock=(0, 0, 0)
+[PROXY] Read tai S3 dang cho | required=(1, 0, 0)
+[CHECK] Sau 531 ms: read van chua hoan tat, S3 van chua co write
+[SYSTEM] Cho phep replication W1 tu S1 sang S3
+[S3] Clock=(1, 0, 0) -> 'Alice' | cho thuc te 547 ms
+[CHECK] recovery=wait: proxy khong fetch write set.
+[SESSION] V_read=(1, 0, 0), V_write=(1, 0, 0)
+PASS - Read chi hoan tat sau khi S3 du lich su session.
+
+=== PHAN 5/8: Het han cho ===
+Muc tieu: Tra loi loi khi chua du lich su session.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+PASS - Tra loi loi khi chua du lich su session.
+
+=== PHAN 6/8: Lay write set tu peer thay the ===
+Muc tieu: Peer khac cung cap write khi origin dung.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+PASS - Peer khac cung cap write khi origin dung.
+
+=== PHAN 7/8: Nhieu session ===
+Muc tieu: Lich su session doc lap; du lieu khong bi ghi lui.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+PASS - Lich su session doc lap; du lieu khong bi ghi lui.
+
+=== PHAN 8/8: Replication nen ===
+Muc tieu: Cac replica hoi tu sau tre propagation.
+[SYSTEM] San sang: PROXY + S1/S2/S3 (4 tien trinh TCP).
+PASS - Cac replica hoi tu sau tre propagation.
+
+KET QUA
+PASS | Read-Your-Writes (slide 38)
+PASS | Monotonic Reads
+PASS | Ket hop MR va RYW
+PASS | Tre dong bo va cho tai S3
+PASS | Het han cho
+PASS | Lay write set tu peer thay the
+PASS | Nhieu session
+PASS | Replication nen
+Da dong cac tien trinh va giai phong cong.
+Bang chung: .\runs\group1-175731

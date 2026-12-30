@@ -1,0 +1,4 @@
+{"data":{"initial_values":{"x":0},"node":"P1","participants":["P1","P2","P3"]},"event":"META","seq":1,"tx_id":null}
+{"data":{"fingerprint":"d82208d9b3172215f8de0c541e398401dc13bcc8cab28d1b1c2acb0aa632f45d","operations":[{"key":"x","op":"SET","value":10}]},"event":"INIT","seq":2,"tx_id":"101"}
+{"data":{"fingerprint":"d82208d9b3172215f8de0c541e398401dc13bcc8cab28d1b1c2acb0aa632f45d","operations":[{"key":"x","op":"SET","value":10}]},"event":"VOTE_COMMIT","seq":3,"tx_id":"101"}
+{"data":{"fingerprint":"d82208d9b3172215f8de0c541e398401dc13bcc8cab28d1b1c2acb0aa632f45d"},"event":"GLOBAL_COMMIT","seq":4,"tx_id":"101"}

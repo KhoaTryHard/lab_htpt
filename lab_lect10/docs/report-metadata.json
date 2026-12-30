@@ -6,10 +6,10 @@
     "requirements.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "requirements-dev.txt": "ae38edfb83a542146b51b7854a5e97f79a56e01146a2fd3353c71d3b879f369e",
     "requirements-report.txt": "8980d099af96da0b935d502f02b5ec632e4c4e509e85a48e415cd470bd1ecc4e",
-    "README.md": "5683761863649cf300a03d74cff81c797d13105be6b628dca92354e7fb368858",
+    "README.md": "2bf82cd043de6658bda1a759d80b178b8e13b24d7fb60ba38f591ca3cbe6a0ed",
     "docs/design-report.md": "657b70a7b07c114c60925045518eef15d6f29b94a8f967936f46819a079da229",
     "docs/sample-traces.md": "850f0e61bc097a9c3aba8c5f549ce95e3321c35e6de50cf52473a1673436dcba",
-    "docs/submission-readme.md": "a85a23518fd573633a1e073cb0bc7a97d1568fc49c87d7bf74856196f93a2189",
+    "docs/submission-readme.md": "8384cac9427d8c39c62916fa08b136b59ad5804ee453c9e8999a3e6c08fbde8f",
     "secure_group_lab/__init__.py": "947b87b2f8d1dfbc0fc6d2d4793dd52f8784573f775b6d6086f458137a39b2ac",
     "secure_group_lab/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
     "secure_group_lab/cli.py": "cd8fd26116233a2cc50e42353617d3859144f49351a8b1062080c52bea56353c",
@@ -33,8 +33,8 @@
     "tools/prepare_submission.py": "4fb4e55c020487e80607092fa2e2d7e38c9700ee787b7789b7b3a3da26484108",
     "tools/tests/test_submission_tools.py": "ce0f6e9d8fa7690d5de403262fa3d27011fce2a58e267de7325c12c9a2bb9780",
     "tools/verify.py": "c5d3e5dfebe8b01f2e39aea2ed8acfdd64ff405548adbc54d87558387de8237b",
-    "tools/verify_submission.py": "9fc2da0861daee160d4b4330001d3a060b9adaf1f830f80d6670df3568ea48c9"
+    "tools/verify_submission.py": "341938a92b25c1596f399fdbec753e5b5fdb417b4d4fe5dfcfbcf4f445017a1d"
   },
-  "verification_hash": "dc0b05ed40a34640629d64ee9d3c120729ef211f4eeb85f43d362e28b833c601",
-  "pdf_hash": "260a4e734c076a6d911747750a3cbce1cd72b42db149dd370ee6bdadde5bbbc5"
+  "verification_hash": "eb78c90a4037b8d955c24ceaae52eb79c7fcf7d311bf99588e908b8f78d0aafd",
+  "pdf_hash": "f59dad0068bcd52a65b6e384cacb165537169e35249ac5d07d3a1f9b39e7210b"
 }

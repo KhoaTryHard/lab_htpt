@@ -14,7 +14,8 @@ from latency_lab import ROOT
 from latency_lab.client import find_node
 from latency_lab.demo import check_result, measure, parse_options
 from latency_lab.processes import LabServices, stop_process
-from test.support import assert_ports_released, free_ports
+
+from .support import assert_ports_released, free_ports
 
 
 def test_one_command_completes_matrix_and_exits(tmp_path) -> None:

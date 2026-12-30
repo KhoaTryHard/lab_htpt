@@ -36,11 +36,10 @@ ghi sự kiện thật. Chỉ báo PASS khi kiểm chứng thành công; lỗi t
 python -m unittest discover -s tests -v
 ```
 
-Nộp **`output/lab_lect7-submission.zip`**. ZIP chứa source, tests, cấu hình mẫu,
-README, [báo cáo thiết kế](docs/design-report.md), [bản PDF](output/pdf/lab7-design-report.pdf),
-trace mẫu và kết quả kiểm chứng. Giải nén, vào `lab_lect7/`, chạy lệnh demo ở trên.
-ZIP không chứa cache, log cũ hoặc PDF sách/slide; có SHA256SUMS.json để kiểm tra
-toàn vẹn. Source và PDF được lưu trên GitHub; ZIP được tạo trên máy.
+Trong bộ Group 1, nộp nguyên thư mục lab_lect7. Chạy từ thư mục này.
+Xem [kết quả test](docs/test-output.txt), [trace cả tám phần](docs/demo-output.txt),
+[20 lần hết hạn](docs/timeout-check.json), [báo cáo](output/pdf/lab7-design-report.pdf)
+và [kiểm chứng](docs/verification.json). Lệnh đóng ZIP riêng bên dưới là tùy chọn.
 
 ## Các lệnh bổ sung khi cần
 
@@ -98,9 +97,9 @@ ruff format --check session_proxy_lab tests tools
 
 PDF cần Arial hoặc DejaVu Sans; công cụ nhận `--font-dir`. Dependency báo cáo tách
 khỏi chương trình demo. [Kết quả kiểm chứng](docs/verification.json) lưu số test,
-kết quả từng demo, kiểm tra đóng cụm và hash source của bản đã kiểm tra. Log kiểm
-chứng đầy đủ của bản nộp nằm tại `runs/final-verification/` trên máy chuẩn bị bài;
-chạy lại demo hoặc test để sinh bằng chứng mới.
+kết quả từng demo, kiểm tra đóng cụm và hash source của bản đã kiểm tra. Log đầy đủ nằm dưới `runs/` sau mỗi lần chạy. Hết ngân sách chờ đồng bộ trả
+SESSION_NOT_READY. Kết nối bị từ chối trả REPLICA_UNAVAILABLE. Cả hai giữ nguyên
+vector phiên. Xem bốn ca sát hạn trong `tests/test_deadline.py`.
 
 Mô hình: một proxy, ba replica cố định, peer tin cậy, dữ liệu/session trong RAM.
 Restart bắt đầu trạng thái mới; khi chạy lại tạo cả cụm mới. Version logic do proxy

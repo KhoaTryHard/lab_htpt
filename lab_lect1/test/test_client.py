@@ -8,7 +8,8 @@ import pytest
 
 from latency_lab.client import NodeClient
 from latency_lab.processes import LabServices
-from test.support import free_ports
+
+from .support import free_ports
 
 
 @pytest.fixture

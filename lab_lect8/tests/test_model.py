@@ -96,7 +96,9 @@ class ConfigTests(unittest.TestCase):
         result = self.load()
         self.assertEqual((result.nr, result.nw, result.gossip_interval), (3, 3, 2.0))
         self.assertTrue(result.gossip)
-        self.assertEqual(result.output, self.path.parent / "runs/manual/trace")
+        self.assertEqual(
+            result.output, self.path.parent.resolve() / "runs/manual/trace"
+        )
 
     def test_invalid_config_values(self):
         for field, value in (

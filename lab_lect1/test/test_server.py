@@ -85,3 +85,13 @@ def test_unknown_endpoint_returns_not_found(client, method) -> None:
     result = client.request(method, "/api/missing")
     assert result.status_code == 404
     assert result.json() == {"ok": False, "code": "NOT_FOUND"}
+
+
+def test_forged_validation_flag_cannot_skip_server_checks(client, valid) -> None:
+    body = {**valid, "confirmPassword": "wrong-confirmation", "valid": True}
+    before = client.get("/api/health").json()
+    response = client.post("/api/register", json=body)
+    assert response.status_code == 422
+    assert "confirmPassword" in response.json()["errors"]
+    assert valid["password"] not in response.text
+    assert client.get("/api/health").json() == before

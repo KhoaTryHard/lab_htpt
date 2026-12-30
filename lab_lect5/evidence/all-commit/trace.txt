@@ -1,0 +1,25 @@
+[P1] LISTEN ('127.0.0.1', 61988) WAL=./data/P1/wal.jsonl
+[P2] LISTEN ('127.0.0.1', 61989) WAL=./data/P2/wal.jsonl
+[P3] LISTEN ('127.0.0.1', 61990) WAL=./data/P3/wal.jsonl
+[COORD] LISTEN ('127.0.0.1', 61987) WAL=./data/COORD/wal.jsonl
+[COORD] Tx 101 Bat dau -> Log START_2PC (fsync) -> WAIT
+[COORD] Tx 101 PHA 1: Multicast VOTE_REQUEST
+[P1] Tx 101 Log INIT (fsync) -> INIT
+[P2] Tx 101 Log INIT (fsync) -> INIT
+[P3] Tx 101 Log INIT (fsync) -> INIT
+[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P2] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P3] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P2
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P1
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P3
+[COORD] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; du 3 phieu COMMIT
+[COORD] Tx 101 PHA 2: Multicast GLOBAL_COMMIT
+[P1] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+[P2] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+[P3] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+[COORD] Tx 101 Nhan ACK tu P3 (1/3)
+[COORD] Tx 101 Nhan ACK tu P2 (2/3)
+[COORD] Tx 101 Nhan ACK tu P1 (3/3)
+[COORD] Tx 101 Log END_2PC (fsync) -> du 3/3 ACK
+[SYSTEM] Tx 101: COMMIT hoan tat | ACK 3/3 | x: P1=10, P2=20, P3=30 | Da giai phong khoa

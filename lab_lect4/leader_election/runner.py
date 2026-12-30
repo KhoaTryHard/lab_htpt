@@ -3,7 +3,9 @@
 # Dung election_counts tu trace.py de dem thong diep thuc te nhan duoc.
 # __main__.py va tools/stress_demo.py goi run_demo de chay kich ban.
 
+import socket
 import threading
+from contextlib import ExitStack
 import time
 from dataclasses import dataclass
 
@@ -25,6 +27,25 @@ def build_addresses(base_port: int) -> dict[int, tuple[str, int]]:
         node_id: ("127.0.0.1", base_port + node_id - 1)
         for node_id in range(1, NODE_COUNT + 1)
     }
+
+
+def select_addresses(base_port=None):
+    """Probe the whole range together, including Windows reserved ports."""
+    candidates = (base_port,) if base_port is not None else range(49152, 1024, -5)
+    for start in candidates:
+        addresses = build_addresses(start)
+        with ExitStack() as sockets:
+            try:
+                for host, port in addresses.values():
+                    listener = sockets.enter_context(socket.socket())
+                    listener.bind((host, port))
+                    listener.listen()
+            except OSError as exc:
+                if base_port is not None:
+                    raise ValueError(f"TCP {port} unavailable: {exc}") from exc
+                continue
+            return addresses
+    raise ValueError("No available block of five localhost ports")
 
 
 @dataclass(frozen=True)

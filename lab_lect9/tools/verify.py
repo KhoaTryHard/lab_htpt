@@ -27,7 +27,7 @@ def run(command, log):
         )
     return {
         "passed": True,
-        "command": command,
+        "command": ["python", *(arg.replace(str(ROOT), ".") for arg in command[1:])],
         "returncode": 0,
         "seconds": round(time.monotonic() - start, 3),
         "output_sha256": hashlib.sha256(data).hexdigest(),
@@ -126,7 +126,7 @@ def main():
             scenarios=expected,
             cleanup_verified=True,
             process_ids=summary["startup"]["process_ids"],
-            summary_file=str(path),
+            summary_file=path.relative_to(ROOT).as_posix(),
         )
     for name, args in (
         ("lint", ["check", "--no-cache"]),
@@ -162,8 +162,14 @@ def main():
         "base_commit": git("rev-parse", "HEAD"),
         "checks": checks,
         "source_hashes": before,
-        "log_directory": str(directory),
+        "log_directory": directory.relative_to(ROOT).as_posix(),
     }
+    trace = default_text.replace(str(ROOT), ".").rstrip()
+    if re.search(r"[A-Za-z0-9+/=_-]{42,}", trace):
+        raise RuntimeError("unexpected opaque value in presentation")
+    (ROOT / "docs/demo-output.txt").write_text(
+        trace + "\n", encoding="utf-8", newline="\n"
+    )
     target = ROOT / "docs/verification.json"
     target.write_text(
         json.dumps(evidence, indent=2, ensure_ascii=False) + "\n",

@@ -261,7 +261,11 @@ class HTTPTests(unittest.TestCase):
             (ROOT / "openapi.yaml").read_text(encoding="utf-8"), yaml_text()
         )
         self.assertEqual(yaml.safe_load(yaml_text()), load_contract())
-        self.assertIn("/openapi.json", self.client.get("/docs").text)
+        ui = self.client.get("/docs")
+        self.assertEqual(ui.status_code, 200)
+        self.assertIn("text/html", ui.headers["content-type"])
+        self.assertIn("SwaggerUIBundle", ui.text)
+        self.assertIn("/openapi.json", ui.text)
 
     def test_contract_paths_and_methods_match_registered_routes(self):
         expected = {

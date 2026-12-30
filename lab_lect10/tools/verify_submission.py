@@ -40,7 +40,7 @@ def main():
             "Scripts/python.exe" if os.name == "nt" else "bin/python"
         )
         print("Installing runtime in a fresh venv...", flush=True)
-        install = run(
+        run(
             [str(python), "-m", "pip", "install", "-r", "requirements.txt"],
             cwd=submission,
         )
@@ -97,7 +97,7 @@ def main():
         "tests": count,
         "demo": demo,
         "files": files,
-        "install_output": install,
+        "runtime_dependencies_verified": True,
         "test_output": tests,
         "console": console,
     }

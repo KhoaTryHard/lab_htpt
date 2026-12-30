@@ -1,0 +1,82 @@
+{
+  "archive": "Group2-Midterm-Exam-Labs-20261230-174615.zip",
+  "sha256": "fb56d3fd8a8841e90e21f541939fd618d99581a45c010c68396ceb1486e2bb52",
+  "python": "3.12.10",
+  "labs": {
+    "4": {
+      "tests": 24,
+      "demo": "leader_election",
+      "confirmed": [
+        "PASS: P4 stable"
+      ],
+      "fresh_venv": false,
+      "verified_files": 20
+    },
+    "5": {
+      "tests": 40,
+      "demo": "twopc demo",
+      "confirmed": [
+        "10/20/30",
+        "coordinator-wait-crash",
+        "vote-abort",
+        "KET QUA KIEM CHUNG"
+      ],
+      "fresh_venv": false,
+      "verified_files": 43
+    },
+    "8": {
+      "tests": 40,
+      "demo": "gossip_quorum_lab",
+      "confirmed": [
+        "DAT: 3/3",
+        "TOMBSTONE"
+      ],
+      "fresh_venv": false,
+      "verified_files": 34
+    },
+    "9": {
+      "tests": 45,
+      "demo": "secure_rpc_lab",
+      "confirmed": [
+        "Balance=500",
+        "BAD_MAC",
+        "REPLAY",
+        "ĐẠT 3/3"
+      ],
+      "fresh_venv": true,
+      "verified_files": 37
+    },
+    "10": {
+      "tests": 26,
+      "demo": "secure_group_lab",
+      "confirmed": [
+        "3 Encrypted Blocks",
+        "6 Rekey Blocks",
+        "ALLOW",
+        "DENY",
+        "đóng tiến trình/cổng TCP: ĐẠT"
+      ],
+      "fresh_venv": true,
+      "verified_files": 31
+    },
+    "11": {
+      "tests": 36,
+      "demo": "order_service_lab",
+      "confirmed": [
+        "201 Created",
+        "409 Conflict",
+        "404 Not Found",
+        "401",
+        "3.0.3",
+        "ĐẠT"
+      ],
+      "fresh_venv": true,
+      "verified_files": 40
+    }
+  },
+  "files": 213,
+  "manifest_before": true,
+  "unchanged_after": true,
+  "tests": 211,
+  "demos": 6
+}

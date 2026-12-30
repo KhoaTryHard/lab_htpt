@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-28T11:26:35.884616+00:00",
+  "python": "3.12.10",
+  "tests": 24,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "seconds": 13.531
+}

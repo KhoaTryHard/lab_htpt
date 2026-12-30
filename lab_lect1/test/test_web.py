@@ -14,7 +14,8 @@ import pytest
 from latency_lab import ROOT
 from latency_lab.processes import stop_process
 from latency_lab.web import parse_options, run
-from test.support import assert_ports_released, free_ports
+
+from .support import assert_ports_released, free_ports
 
 
 def test_web_options() -> None:

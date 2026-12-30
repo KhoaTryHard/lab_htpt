@@ -7,9 +7,9 @@
   "chunk_size": 64,
   "files": [
     {
-      "handle": "0xC55EBFE284D248B0",
+      "handle": "0xA248C8B69050E3F5",
       "path": "/docs/file.txt",
-      "mtime": 1797526999666356300,
+      "mtime": 1798455678302736000,
       "size": 390,
       "chunks": [
         {

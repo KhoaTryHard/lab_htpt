@@ -1,0 +1,16 @@
+test_empty_receive_does_not_change_clock (test_core.ClockEngineTests.test_empty_receive_does_not_change_clock) ... ok
+test_local_and_send_increment_once (test_core.ClockEngineTests.test_local_and_send_increment_once) ... ok
+test_receive_does_not_report_causal_message_as_conflict (test_core.ClockEngineTests.test_receive_does_not_report_causal_message_as_conflict) ... ok
+test_receive_merges_then_increments_receiver_component (test_core.ClockEngineTests.test_receive_merges_then_increments_receiver_component) ... ok
+test_all_relations_are_component_wise (test_core.VectorComparisonTests.test_all_relations_are_component_wise) ... ok
+test_lexicographic_order_is_not_used (test_core.VectorComparisonTests.test_lexicographic_order_is_not_used) ... ok
+test_demo_matches_spec_and_stops_all_workers (test_simulator.SimulatorIntegrationTests.test_demo_matches_spec_and_stops_all_workers) ... ok
+test_inbox_receive_is_exactly_once_after_drain (test_simulator.SimulatorIntegrationTests.test_inbox_receive_is_exactly_once_after_drain) ... ok
+test_out_of_order_outputs_are_recorded_once_and_released (test_simulator.SimulatorIntegrationTests.test_out_of_order_outputs_are_recorded_once_and_released) ... ok
+test_random_run_drains_messages_and_writes_structured_logs (test_simulator.SimulatorIntegrationTests.test_random_run_drains_messages_and_writes_structured_logs) ... ok
+test_random_seeds_preserve_clock_invariants (test_simulator.SimulatorIntegrationTests.test_random_seeds_preserve_clock_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.090s
+
+OK

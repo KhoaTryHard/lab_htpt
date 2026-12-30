@@ -173,3 +173,7 @@ uv run ruff format --check .
 
 Kiểm thử bao phủ API, proxy, validation Python/JavaScript, tải module qua HTTP,
 độ trễ A/B, thống kê báo cáo, cấu hình CLI, lỗi mạng và dọn tiến trình khi ngắt demo.
+
+## Đối chiếu yêu cầu chuyên cần
+
+Xem [sơ đồ, giao diện HTTP, kiểm tra chống giả mạo và lời trình bày](ARCHITECTURE.md), [kết quả test](reports/tests.txt) và [trace benchmark](reports/benchmark-trace.txt). Chạy từ bản sạch bằng `uv sync --frozen --python 3.12` rồi dùng các lệnh trên.

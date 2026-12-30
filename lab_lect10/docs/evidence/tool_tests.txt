@@ -8,6 +8,6 @@ test_rejects_path_escape_and_noncanonical_names (test_submission_tools.ManifestT
 test_rejects_unlisted_file (test_submission_tools.ManifestTests.test_rejects_unlisted_file) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.067s
+Ran 8 tests in 0.108s
 
 OK

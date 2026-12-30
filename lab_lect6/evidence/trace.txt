@@ -1,0 +1,53 @@
+
+[read-heavy]
+N=5 NR=1 NW=5 | NR+NW=6>5 | 2*NW=10>5
+PUT name=Alice v1 | ACK S1,S2,S3,S4,S5
+GET name | S5=v1 -> Record(version=1, value='Alice')
+Chịu lỗi tối đa khi đọc: 4, khi ghi: 0
+
+[balanced]
+N=5 NR=3 NW=3 | NR+NW=6>5 | 2*NW=6>5
+PUT name=Alice v1 | ACK S1,S2,S3
+GET name | S5=∅ S4=∅ S3=v1 -> Record(version=1, value='Alice')
+Chịu lỗi tối đa khi đọc: 2, khi ghi: 2
+
+[write-heavy]
+N=5 NR=5 NW=3 | NR+NW=8>5 | 2*NW=6>5
+PUT name=Alice v1 | ACK S1,S2,S3
+GET name | S5=∅ S4=∅ S3=v1 S2=v1 S1=v1 -> Record(version=1, value='Alice')
+Chịu lỗi tối đa khi đọc: 0, khi ghi: 2
+
+[no-overlap]
+N=5 NR=2 NW=3 | Từ chối đúng | Thiếu giao đọc/ghi (cần NR + NW > N)
+
+[no-majority]
+N=5 NR=4 NW=2 | Từ chối đúng | Thiếu đa số ghi (cần 2 × NW > N)
+
+[two-down]
+N=5 NR=3 NW=3 | NR+NW=6>5 | 2*NW=6>5
+PUT name=Alice v1 | ACK S1,S2,S3
+CRASH S1,S2
+PUT name=Bob v2 | ACK S3,S4,S5
+GET name | S5=v2 S4=v2 S3=v2 -> Record(version=2, value='Bob')
+REPAIR S1 từ S3,S4,S5 -> v2
+REPAIR S2 từ S1,S3,S4 -> v2
+GET name | S5=v2 S4=v2 S3=v2 -> Record(version=2, value='Bob')
+
+[three-down]
+N=5 NR=3 NW=3 | NR+NW=6>5 | 2*NW=6>5
+PUT name=Alice v1 | ACK S1,S2,S3
+CRASH S1,S2,S3
+PUT bị từ chối | chỉ có 2/3 phiếu
+GET bị từ chối | chỉ có 2/3 phiếu
+RESTART S3 với dữ liệu cũ
+GET name | S5=∅ S4=∅ S3=v1 -> Record(version=1, value='Alice')
+
+Kịch bản        | Kết quả
+read-heavy      | PASS
+balanced        | PASS
+write-heavy     | PASS
+no-overlap      | PASS
+no-majority     | PASS
+two-down        | PASS
+three-down      | PASS
+PASS 7/7

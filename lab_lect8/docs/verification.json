@@ -1,14 +1,14 @@
 {
-  "verified_at": "2026-12-17T17:35:35.484329+07:00",
+  "verified_at": "2026-12-30T17:41:56.220864+07:00",
   "python": "3.12.10",
   "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
-  "branch": "version/20261217-173300-lab8-clean-submit",
-  "base_commit": "f3b2ceb4cf9654b6cbe28b51476c108bcdbcc33e",
+  "branch": "version/20261228-205518-project-windows-path-regression",
+  "base_commit": "d9f9ada1724aa2424a799fde9ddc5f89624dc295",
   "checks": {
     "unittest": {
       "passed": true,
       "command": [
-        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "python",
         "-E",
         "-S",
         "-B",
@@ -20,15 +20,15 @@
         "-v"
       ],
       "returncode": 0,
-      "seconds": 303.75,
-      "output_sha256": "73d87b93b4e38c8118220dc8753d0a9639440799ee61c4a1162f5b5a5540c853",
+      "seconds": 88.625,
+      "output_sha256": "ec490f219ec85fae3ba4b227b552b5af73326e6bab73d66a3ab092489b93c22d",
       "total": 40,
       "passed_tests": 40
     },
     "default_demo": {
       "passed": true,
       "command": [
-        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "python",
         "-E",
         "-S",
         "-B",
@@ -36,8 +36,8 @@
         "gossip_quorum_lab"
       ],
       "returncode": 0,
-      "seconds": 5.922,
-      "output_sha256": "81e4a2f020fb44841f181e870274b0e5f5cd8e1f453b1d91bd870f66801e53b1",
+      "seconds": 6.016,
+      "output_sha256": "788cf3f31f8f8e405b3ab899879a6661d02267d594de05205d2e0444cc607911",
       "cluster_count": 1,
       "cleanup_verified": true,
       "scenarios": {
@@ -51,12 +51,12 @@
           "passed": true
         }
       },
-      "summary_file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\20261217-174039-55f61c1f\\summary.json"
+      "summary_file": "runs/20261230-174325-a5eaec1c/summary.json"
     },
     "all_demo": {
       "passed": true,
       "command": [
-        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "python",
         "-E",
         "-S",
         "-B",
@@ -67,8 +67,8 @@
         "all"
       ],
       "returncode": 0,
-      "seconds": 66.016,
-      "output_sha256": "06f6fef841b5804051c4a6f954ad1a6ee2c0862005a843b3c48cbc1598756e4e",
+      "seconds": 63.031,
+      "output_sha256": "cf39b69ff3b8502acff878e2bdd0f03bc03578bf103af721e60801121de2b6cb",
       "cluster_count": 8,
       "cleanup_verified": true,
       "scenarios": {
@@ -97,12 +97,12 @@
           "passed": true
         }
       },
-      "summary_file": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\20261217-174046-53558500\\summary.json"
+      "summary_file": "runs/20261230-174332-47f3aaa3/summary.json"
     },
     "ruff": {
       "passed": true,
       "command": [
-        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "python",
         "-m",
         "ruff",
         "check",
@@ -112,13 +112,13 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.562,
+      "seconds": 1.844,
       "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
     },
     "format": {
       "passed": true,
       "command": [
-        "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "python",
         "-m",
         "ruff",
         "format",
@@ -129,7 +129,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 1.391,
+      "seconds": 2.125,
       "output_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa"
     }
   },
@@ -157,30 +157,16 @@
     "gossip_quorum_lab/trace.py": "bf2fb272f497e42c738b142f470e516dc551e8ba1c6d426e2182b9c044a4b58b",
     "tests/__init__.py": "abe466e14a6280c297e7bd648bfb5c7e66f555011163f63236e50ee8aec201ba",
     "tests/test_integration.py": "b8965734d5ed7b7bdc4850e697382740374a1ff79a1e7a764a242f3d5e7d0cd9",
-    "tests/test_model.py": "b5fd51e77b22509eb147459bdb70e798b5c24b79556065e05b741a19966ebd4e",
+    "tests/test_model.py": "4f8c16882c3703c5743abd91304bc325fb6bfc8b49303fb48936e49e5069668d",
     "tests/test_presentation.py": "d6f5b19e0bb859882d1f61610c5f6c2cc5f66f5861028a9e96716dc8d05ec9ca",
     "tests/test_protocol.py": "f06916830f72338c14a69480cce7cda040a3fb0d821d4ea83345ff203b4dc5aa",
     "tools/build_report.py": "9ce9065ae89a6a76e8303570b7d0f7d558286fa9d9f63f57df5e2bb1bb3dd988",
-    "tools/prepare_submission.py": "49418005a56f3292759c778c252b0e90032ad24139eaba14fe202d4c61fbf824",
-    "tools/verify.py": "1daef0c65467daa6c970f58768d4647fb777c6b13fa1ede174974e3c2bf63adb",
+    "tools/prepare_submission.py": "95b9e68503d5900df410548e09d63aba570434b80dc7cc845dfb34ef91c99cd4",
+    "tools/verify.py": "991fdfdd6fabf2856fcce44d296c1474d5178408d9f578b544a96f4a23fb7a23",
     ".gitattributes": "09987bb9cd422c7faa416ef78975db96e7b9d69a6833b8bf4081d28bc0667bb7",
     "config.json": "2e4bfcc78dcc1b91b179eab3e9254aedf394fa6ea4ff294c48540fe3aa9dc1ac",
     "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
     "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
   },
-  "log_directory": "C:\\Users\\LENOVO\\.codex\\worktrees\\lab08-clean-submission\\lab_htpt\\lab_lect8\\runs\\final-verification",
-  "checkout_validation": {
-    "passed": true,
-    "python": "3.11.15",
-    "seconds": 22.313,
-    "checked_commit": "07a34f5f6278dc0411764c73071ac7f34097715d",
-    "source_hashes_match": true,
-    "lf_verified": true,
-    "pythonpath_removed": true,
-    "site_disabled": true,
-    "cleanup_verified": true,
-    "cluster_count": 1,
-    "stdout_lines": 36,
-    "output_sha256": "cf3cb786f88479dd2bbadc245a85d3ab34cbbb551c436c05e4b6cc87e97aaa88"
-  }
+  "log_directory": "path-retry"
 }

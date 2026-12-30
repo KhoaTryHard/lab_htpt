@@ -183,3 +183,7 @@ Lab chạy độc lập, không phụ thuộc source, server hoặc database c�
 Mô hình lỗi mục tiêu là một node lỗi tại một thời điểm, còn seed/replica truy
 cập được. Chưa có TLS, xác thực peer, quorum, split-brain, xử lý network
 partition hoặc hàng đợi offline sau khi client thoát.
+
+## Chuyên cần · RPC và phân giải tên
+
+Chạy `python run.py --rpc-demo` để chỉ xem yêu cầu RPC của Group 1. Xem [báo cáo ngắn và hướng dẫn thuyết trình](RPC.md) và [ví dụ từ lần chạy thật](evidence/rpc-trace.txt). Chế độ này chỉ tạo demo.json, run.log và dữ liệu cụm.

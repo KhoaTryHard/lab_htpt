@@ -38,3 +38,12 @@ temp/
 .DS_Store
 Thumbs.db
 Desktop.ini
+/lab_lect10/output/submission/group2-final/
+# Local course material, service state and generated exports
+/lab_lect*/[Ll]ect*.pdf
+/lab_lect*/Distributed systems principles and paradigms*.pdf
+/lab_lect*/runs/
+/lab_lect*/output/submission/
+*.key
+*.pem
+runtime.json

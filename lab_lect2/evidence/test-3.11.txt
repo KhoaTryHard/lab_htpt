@@ -1,0 +1,5 @@
+python -m unittest discover -s tests -v
+------
+Ran 33 tests in 125.391s
+
+OK

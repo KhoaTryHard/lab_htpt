@@ -50,3 +50,9 @@ Chạy thêm các tình huống mở rộng:
 
 Bộ cuối kèm `evidence/standalone-verification.json` ghi kết quả chạy trong
 venv sạch. `SHA256SUMS.json` ghi hash các tệp bàn giao. Nộp nguyên thư mục này.
+
+## Đối chiếu khi trình bày giữa kỳ
+
+1. Đếm một Key Server và tám client trong kết quả khởi động. Client_3 tham gia nhận khóa theo đường lên gốc. Client_7 rời nhóm khiến server thay khóa trên đường tương ứng.
+2. So sánh 3 block Join với 6 block Leave. Khi tăng N từ 8 lên 16, 32, 64, số block Join lần lượt là 3, 4, 5, 6 và Leave là 6, 8, 10, 12. Đây là số block logic. Tổng dữ liệu khóa Join tăng theo bình phương chiều cao cây và số kết nối nhận batch tăng theo số thành viên.
+3. Chỉ ra hai dòng InvalidTag và bốn quyết định ABAC. Giữ nguyên giờ 10:00 để so sánh vai trò và hành động, rồi đổi sang 19:00 để cô lập điều kiện thời gian.

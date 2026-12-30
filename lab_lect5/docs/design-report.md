@@ -26,16 +26,10 @@ không ghi toàn bộ thông điệp mạng như một hệ thống message logg
 
 ## 2. Kiến trúc và trách nhiệm
 
-```mermaid
-flowchart LR
-    CLI[CLI client] -->|SUBMIT / STATUS| C[Coordinator TCP server]
-    C <-->|Vote / Decision / ACK| P1[Participant P1]
-    C <-->|Vote / Decision / ACK| P2[Participant P2]
-    C <-->|Vote / Decision / ACK| P3[Participant P3]
-    C --- WC[(COORD WAL)]
-    P1 --- W1[(P1 WAL)]
-    P2 --- W2[(P2 WAL)]
-    P3 --- W3[(P3 WAL)]
+```text
+Client --> COORD [WAL] <-- TCP --> P1 [WAL]
+                         <-- TCP --> P2 [WAL]
+                         <-- TCP --> P3 [WAL]
 ```
 
 - Coordinator quản lý membership cố định P1/P2/P3, thu phiếu, quyết định và thu ACK.
@@ -68,24 +62,11 @@ sách SET, key không rỗng tối đa 256 ký tự, value là số nguyên (kh�
 không trùng key trong một nhóm. Coordinator gửi toàn bộ payload để mỗi node tự kiểm
 tra fingerprint và lấy phần thao tác của mình.
 
-```mermaid
-stateDiagram-v2
-    state Coordinator {
-        [*] --> C_INIT
-        C_INIT --> WAIT: fsync START_2PC, send VOTE_REQUEST
-        WAIT --> C_COMMIT: all three COMMIT votes, fsync GLOBAL_COMMIT
-        WAIT --> C_ABORT: any ABORT or deadline, fsync GLOBAL_ABORT
-        C_COMMIT --> C_END: all ACKs, fsync END_2PC
-        C_ABORT --> C_END: all ACKs, fsync END_2PC
-    }
-    state Participant {
-        [*] --> P_INIT
-        P_INIT --> READY: fsync VOTE_COMMIT, hold locks
-        P_INIT --> P_ABORT: fsync VOTE_ABORT
-        READY --> READY: timeout or unknown decision
-        READY --> P_COMMIT: fsync GLOBAL_COMMIT, apply, ACK
-        READY --> P_ABORT: fsync GLOBAL_ABORT, discard, ACK
-    }
+```text
+COORD: START_2PC -> WAIT -> GLOBAL_COMMIT (3 yes) -> 3 ACK -> END_2PC
+                         -> GLOBAL_ABORT (no / timeout) -> 3 ACK -> END_2PC
+P1-P3: INIT -> VOTE_COMMIT -> READY -> decision -> apply / discard -> ACK
+            -> VOTE_ABORT  -> ABORT -> GLOBAL_ABORT -> ACK
 ```
 
 INIT/WAIT/READY/COMMIT/ABORT là trạng thái giao thức. `END_2PC` là dấu hoàn tất quản
@@ -229,22 +210,17 @@ sau recovery và khi mạng hoạt động, quyết định cuối được phá
 
 ### Kết quả xác minh thực tế
 
-Môi trường xác minh: Windows, Python 3.11.15, thư viện chuẩn. Bộ test hiện có **40
-ca**: 16 integration test, 3 TCP framing test, 17 WAL/state test và 4 test trình bày.
+Windows, Python 3.12. Xem evidence/tests.txt và evidence/results.json.
+Mỗi hàng sau có bốn tệp wal.jsonl riêng. Đối chiếu bằng tools/check_evidence.py.
 
-| Lần xác minh | Kết quả |
+| Kịch bản | Quyết định và giá trị x trên P1, P2, P3 |
 |---|---|
-| `python -m unittest discover -s tests -v` | 40 test, OK |
-| Ruff lint và kiểm tra định dạng | Không có lỗi; 15 file Python thống nhất định dạng |
-| `python -m twopc demo` | Ba demo COMMIT/ABORT/recovery đều đạt, đủ 3/3 ACK |
-| Trace và kết quả của lệnh mặc định | Thứ tự sự kiện qua restart đúng; dữ liệu/khóa khớp STATUS/GET và WAL replay |
-| `lost-ack --quiet` trong kiểm thử CLI | JSON hợp lệ, không nhân đôi quyết định/ACK; kết quả GLOBAL_COMMIT |
-| `python -m twopc demo --scenario all --quiet` | Đủ 10 kịch bản đạt; restart-all báo riêng các giao dịch 101/102/103 |
+| all-commit | GLOBAL_COMMIT, 10 / 20 / 30 |
+| vote-abort | GLOBAL_ABORT, 0 / 0 / 0 |
+| coordinator-wait-crash | GLOBAL_ABORT sau khởi động lại, 0 / 0 / 0 |
 
-Ba demo chính cho kết quả x=10/20/30 khi commit và x=0/0/0 khi abort/recovery;
-mọi khóa giao dịch được giải phóng. Test nhiều key chứng minh dữ liệu từ giao dịch
-commit trước vẫn còn sau abort và replay. Các ca lỗi vẫn bảo toàn thứ tự fsync và
-không thông báo thành công khi chưa đủ bằng chứng.
+Ba kịch bản đều yêu cầu đủ ba ACK, END_2PC và giải phóng khóa. Bảy kịch bản
+còn lại được tổng hợp trong results.json. Log đầy đủ mới sinh trong runs/.
 
 ## 6. Giới hạn và kết luận thiết kế
 

@@ -1,0 +1,72 @@
+test_cli_submit_status_get_and_unconfirmed_response (test_integration.ProcessTests.test_cli_submit_status_get_and_unconfirmed_response) ... ok
+test_crash_after_start_before_any_prepare (test_integration.ProcessTests.test_crash_after_start_before_any_prepare) ... ok
+test_crash_in_init_then_recovery_aborts (test_integration.ProcessTests.test_crash_in_init_then_recovery_aborts) ... ok
+test_fsync_error_stops_server_without_vote_response (test_integration.ProcessTests.test_fsync_error_stops_server_without_vote_response) ... ok
+test_idempotency_busy_validation_and_opposite_decision (test_integration.ProcessTests.test_idempotency_busy_validation_and_opposite_decision) ... ok
+test_local_lock_conflict_unknown_abort_and_late_prepare (test_integration.ProcessTests.test_local_lock_conflict_unknown_abort_and_late_prepare) ... ok
+test_scenario_all_commit (test_integration.ProcessTests.test_scenario_all_commit) ... ok
+test_scenario_coordinator_commit_crash (test_integration.ProcessTests.test_scenario_coordinator_commit_crash) ... ok
+test_scenario_coordinator_partial_crash (test_integration.ProcessTests.test_scenario_coordinator_partial_crash) ... ok
+test_scenario_coordinator_wait_crash (test_integration.ProcessTests.test_scenario_coordinator_wait_crash) ... ok
+test_scenario_lost_ack (test_integration.ProcessTests.test_scenario_lost_ack) ... ok
+test_scenario_participant_decision_crash (test_integration.ProcessTests.test_scenario_participant_decision_crash) ... ok
+test_scenario_participant_ready_crash (test_integration.ProcessTests.test_scenario_participant_ready_crash) ... ok
+test_scenario_restart_all (test_integration.ProcessTests.test_scenario_restart_all) ... ok
+test_scenario_vote_abort (test_integration.ProcessTests.test_scenario_vote_abort) ... ok
+test_scenario_vote_timeout (test_integration.ProcessTests.test_scenario_vote_timeout) ... ok
+test_default_demo_runs_three_scenarios_and_reports_durable_results (test_presentation.PresentationTests.test_default_demo_runs_three_scenarios_and_reports_durable_results) ... ok
+test_failure_returns_nonzero_without_success_report (test_presentation.PresentationTests.test_failure_returns_nonzero_without_success_report) ... ok
+test_merge_preserves_event_order_across_nodes_and_restart (test_presentation.PresentationTests.test_merge_preserves_event_order_across_nodes_and_restart) ... ok
+test_quiet_lost_ack_reports_json_and_only_received_acks (test_presentation.PresentationTests.test_quiet_lost_ack_reports_json_and_only_received_acks) ... ok
+test_incomplete_invalid_and_oversized_frames (test_protocol.FramingTests.test_incomplete_invalid_and_oversized_frames) ... ok
+test_rpc_timeout_closes_connection (test_protocol.FramingTests.test_rpc_timeout_closes_connection) ... ok
+test_tcp_frame_split_across_writes (test_protocol.FramingTests.test_tcp_frame_split_across_writes) ... ok
+test_commit_requires_exactly_all_three_votes (test_storage_and_state.StateTests.test_commit_requires_exactly_all_three_votes) ... ok
+test_commit_without_votes_is_rejected_during_replay (test_storage_and_state.StateTests.test_commit_without_votes_is_rejected_during_replay) ... ok
+3890891875000	[P1] Tx 101 Log INIT (fsync) -> INIT
+3890893517600	[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+3890894914700	[P1] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+test_contradictory_terminal_records_are_rejected (test_storage_and_state.StateTests.test_contradictory_terminal_records_are_rejected) ... ok
+3890913789200	[COORD] Tx 101 Tu choi phieu khong hop le tu P3
+3890923542300	[COORD] Tx 101 Tu choi phieu khong hop le tu P3
+3890930443000	[COORD] Tx 101 Tu choi phieu khong hop le tu P3
+test_forged_vote_sender_is_never_counted (test_storage_and_state.StateTests.test_forged_vote_sender_is_never_counted) ... ok
+3890948986300	[P1] Tx 101 Log INIT (fsync) -> INIT
+3890961398200	[P1] Tx 101 Log VOTE_ABORT (fsync) -> ABORT
+3890961445600	[P1] Tx 101 RECOVER ABORT tu WAL
+test_init_recovery_votes_abort (test_storage_and_state.StateTests.test_init_recovery_votes_abort) ... ok
+test_invalid_operations (test_storage_and_state.StateTests.test_invalid_operations) ... ok
+3890967785300	[P1] Tx 101 Log INIT (fsync) -> INIT
+3890969723000	[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+3890971483300	[P1] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+3890972986800	[P1] Tx 102 Log INIT (fsync) -> INIT
+3890974733200	[P1] Tx 102 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+3890976182700	[P1] Tx 102 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+3890989245100	[P1] Tx 101 RECOVER COMMIT tu WAL
+3890989283700	[P1] Tx 102 RECOVER ABORT tu WAL
+test_multiple_keys_and_abort_preserve_committed_history (test_storage_and_state.StateTests.test_multiple_keys_and_abort_preserve_committed_history) ... ok
+3890996090800	[P1] Tx 101 Log INIT (fsync) -> INIT
+3890998325800	[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+3891001109900	[P1] Tx 101 RECOVER READY tu WAL
+3891002590600	[P1] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+3891004831400	[P1] Tx 101 RECOVER COMMIT tu WAL
+test_ready_replay_restores_pending_and_locks (test_storage_and_state.StateTests.test_ready_replay_restores_pending_and_locks) ... ok
+3891011365000	[P1] Tx 101 Log INIT (fsync) -> INIT
+3891012097800	[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+3891013373400	[P1] Tx 101 Log GLOBAL_COMMIT (fsync) -> COMMIT; ap dung SET, giai phong khoa
+test_state_and_data_change_only_after_fsync (test_storage_and_state.StateTests.test_state_and_data_change_only_after_fsync) ... ok
+3891020466700	[P1] Tx 101 Log INIT (fsync) -> INIT
+test_storage_failure_cannot_return_commit_vote (test_storage_and_state.StateTests.test_storage_failure_cannot_return_commit_vote) ... ok
+3891034481900	[P1] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+test_unknown_abort_tombstone_and_invalid_commit (test_storage_and_state.StateTests.test_unknown_abort_tombstone_and_invalid_commit) ... ok
+test_unknown_event_and_changed_initial_data_are_rejected (test_storage_and_state.StateTests.test_unknown_event_and_changed_initial_data_are_rejected) ... ok
+test_complete_invalid_record_is_rejected_without_repair (test_storage_and_state.WALTests.test_complete_invalid_record_is_rejected_without_repair) ... ok
+test_failed_fsync_poisoned_wal_cannot_acknowledge_append (test_storage_and_state.WALTests.test_failed_fsync_poisoned_wal_cannot_acknowledge_append) ... ok
+test_fsync_sees_flushed_complete_record (test_storage_and_state.WALTests.test_fsync_sees_flushed_complete_record) ... ok
+test_sequence_gap_is_rejected (test_storage_and_state.WALTests.test_sequence_gap_is_rejected) ... ok
+test_truncated_tail_is_removed_before_next_append (test_storage_and_state.WALTests.test_truncated_tail_is_removed_before_next_append) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 143.922s
+
+OK
