@@ -1,4 +1,4 @@
-# Kiểm toán HTPT ngày 28/12/2026
+# Kiểm toán HTPT ngày 28–30/12/2026
 
 Đối chiếu dòng 5–10 ở cả hai tab của [đề bài](https://docs.google.com/spreadsheets/d/1TpEiiB_auiIDA9i59zaJcloZLdURmpsq/edit?gid=622720401) với mã nguồn, test và bằng chứng. Bản gốc là `9e36bf3`. Xem chi tiết trọng số và tệp minh chứng trong [Group 1](group1/RUBRIC_CHECKLIST.md) và [Group 2](group2/RUBRIC_CHECKLIST.md). Đây là kết quả kiểm tra kỹ thuật. Giảng viên quyết định điểm.
 
@@ -33,9 +33,15 @@ Xem [quy trình dựng và kiểm tra ZIP](README.md#dựng-lại-hai-bộ-nộp
 
 ## Kiểm tra độc lập sau giải nén
 
+Ngày 30/12, bản sửa cho Windows chuẩn hóa đường dẫn kỳ vọng trong test Lab 05, 07 và 08. Thư mục tạm trên runner có thể dùng tên ngắn 8.3 trong khi ứng dụng trả đường dẫn đầy đủ. Các test vẫn yêu cầu đúng vị trí và số lần hiển thị. Đóng gói lại từ commit đã sửa trước khi ghi biên bản dưới đây.
+
 | Bộ nộp | Commit nguồn | Tệp | Test | Demo | Biên bản và SHA-256 |
 |---|---|---:|---:|---:|---|
-| Group 1 | 1948880 | 177 | 224 | 6 | [verification.json](group1/verification.json) |
-| Group 2 | 464db35 | 213 | 211 | 6 | [verification.json](group2/verification.json) |
+| Group 1 | 6642cc3 | 177 | 224 | 6 | [verification.json](group1/verification.json) |
+| Group 2 | 6642cc3 | 213 | 211 | 6 | [verification.json](group2/verification.json) |
 
-Hai bản clone từ GitHub đã tạo ZIP mà không cần bản xuất cũ. Các tệp mã trong hai ZIP khớp nhánh phát hành. Cả 390 tệp gốc vẫn giữ nguyên sau khi chạy. Kiểm tra lại Lab 07 riêng 20 lần cho thấy cả 20 lần đọc hết hạn đều bảo toàn trạng thái phiên. Không cộng các lần chạy lại vào tổng số test.
+Bản clone sạch từ GitHub đã tạo cả hai ZIP mà không cần bản xuất cũ. Các tệp mã trong hai ZIP khớp nhánh phát hành. Cả 390 tệp gốc vẫn giữ nguyên sau khi chạy. Kiểm tra lại Lab 07 riêng 20 lần cho thấy cả 20 lần đọc hết hạn đều bảo toàn trạng thái phiên. Không cộng các lần chạy lại vào tổng số test.
+
+### Ghi nhận về độ ổn định
+
+Ở lần kiểm tra đầu của ZIP Group 2 ngày 30/12, test ngắt controller Lab 10 báo cleanup không thành công khi hai nhóm chạy đồng thời. Kết quả đó không xác định được thành phần nào chưa đóng. Cùng ca này chạy riêng từ ZIP đạt 10/10 lần. Chạy lại toàn bộ ZIP với cùng SHA-256 đạt 211 test và sáu demo. Không bỏ test hoặc thay đổi điều kiện nghiệm thu. Chưa xác định nguyên nhân của lần lỗi đơn lẻ này.

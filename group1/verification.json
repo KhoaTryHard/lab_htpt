@@ -1,6 +1,6 @@
 {
-  "archive": "Group1-Attendance-Labs-20261228-204550.zip",
-  "sha256": "5ed2e8510e90479988694574df1c4b2a5927516373df9c201263b7788ff04b6a",
+  "archive": "Group1-Attendance-Labs-20261230-174608.zip",
+  "sha256": "bf8cdd716eca565f2b25dcc96a1b955229716bc331005f4e09eee83fc55f9d7a",
   "python": "3.12.10",
   "labs": {
     "lab_lect1": {
