@@ -69,7 +69,7 @@ class PresentationTests(unittest.TestCase):
                 [r["scenario"] for r in report["results"]], list(LAB_SCENARIOS)
             )
             self.assertEqual(result.stdout.count("=== DEMO "), 3)
-            self.assertEqual(result.stdout.count(str(output)), 1)
+            self.assertEqual(result.stdout.count(str(output.resolve())), 1)
             self.assertNotIn("LISTEN", result.stdout)
             self.assertNotIn("\t", result.stdout)
             for scenario, expected, values in zip(

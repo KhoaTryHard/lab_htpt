@@ -179,10 +179,10 @@ python -m unittest discover -s tests -v
 
 ## Kết quả kiểm chứng
 
-Ngày 28/12/2026 với Python 3.12.10, 40/40 test đạt sau 76,355 giây. Demo mặc định đạt 3/3 phần trên một cụm và bộ mở rộng đạt 8/8 ca. Chi tiết trong docs/verification.json.
+Ngày 30/12/2026 với Python 3.12.10, 40/40 test đạt sau 87,238 giây. Demo mặc định đạt 3/3 phần trên một cụm và bộ mở rộng đạt 8/8 ca. Chi tiết trong docs/verification.json.
 
 
-Trong lần chạy ghi ở docs/demo-output.txt, năm replica cùng nhận giá trị phiên bản 5 sau 1,56 giây và bản xóa phiên bản 6 sau 1,97 giây. Chu kỳ 2 giây tính từ lúc bật gossip, không tính riêng từ từng yêu cầu. Thời gian hội tụ thay đổi theo thời điểm ghi và peer được chọn. Một replica giữ phiên bản 5 khi gia nhập lại phải nhận bản xóa 6 vì quy tắc so sánh phiên bản áp dụng cho cả tombstone.
+Trong lần chạy ghi ở docs/demo-output.txt, năm replica cùng nhận giá trị phiên bản 5 sau 1,56 giây và bản xóa phiên bản 6 sau 2,00 giây. Chu kỳ 2 giây tính từ lúc bật gossip, không tính riêng từ từng yêu cầu. Thời gian hội tụ thay đổi theo thời điểm ghi và peer được chọn. Một replica giữ phiên bản 5 khi gia nhập lại phải nhận bản xóa 6 vì quy tắc so sánh phiên bản áp dụng cho cả tombstone.
 
 Test TCP duyệt 12 chính sách hợp lệ. Với từng tập ghi, test đọc qua từng tập đọc có kích thước quy định và so sánh bản ghi trả về với bản đã ghi. Cả 321 cặp tập đều trả về đúng bản ghi.
 

@@ -60,6 +60,6 @@ test_nan_not_encoded (test_protocol.ProtocolTests.test_nan_not_encoded) ... ok
 test_response_request_id_must_match (test_protocol.ProtocolTests.test_response_request_id_must_match) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 48.636s
+Ran 60 tests in 48.679s
 
 OK

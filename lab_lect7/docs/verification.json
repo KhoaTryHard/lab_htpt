@@ -5,7 +5,9 @@
   "unittest": {
     "total": 60,
     "passed": 60,
-    "output": "docs/test-output.txt"
+    "output": "docs/test-output.txt",
+    "verified_at": "2026-12-28T20:56:27.299376+07:00",
+    "branch": "version/20261228-205518-project-windows-path-regression"
   },
   "demo": {
     "passed": true,
@@ -67,7 +69,7 @@
     "session_proxy_lab/service.py": "c93defacb1c673416ed08f2bc0a8764246668ba1d30658a58436657247db9763",
     "session_proxy_lab/trace.py": "9415b4c0f4ff0685b72400c289e887d7d60829b6b80573bc7524b56b2f027542",
     "tests/__init__.py": "0ed4d4eb8df5264b60223d12d3cb1d6a4a46375c76c88483f58e61d57de5bd36",
-    "tests/test_config.py": "2932f469b706db599ff2258856d3b2105edebaed29e025ac8861f289f698efbc",
+    "tests/test_config.py": "2739320b687d17ae2767a0ecd0ec75909a529d1b4f87f914dea42f96d3ad5968",
     "tests/test_deadline.py": "8b9ba4941876b6b32b05ffc8096db1abc031678b7838f25e26337740692f4b35",
     "tests/test_integration.py": "a585a02a2056259b5daef0a0020255fa31589dae5dcfbb0d9c7987fb712825b1",
     "tests/test_model.py": "302fb711f57a8fc3f82be5e346595e69618b12e12156f2ef2a414c6036e17c07",

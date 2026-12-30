@@ -1,9 +1,9 @@
 {
-  "verified_at": "2026-12-28T20:44:30.013891+07:00",
+  "verified_at": "2026-12-30T17:41:56.220864+07:00",
   "python": "3.12.10",
   "repository": "https://github.com/KhoaTryHard/lab_htpt.git",
-  "branch": "version/20261228-204423-project-audit-group2",
-  "base_commit": "1948880f52ea66872720e491953dae4459cecd08",
+  "branch": "version/20261228-205518-project-windows-path-regression",
+  "base_commit": "d9f9ada1724aa2424a799fde9ddc5f89624dc295",
   "checks": {
     "unittest": {
       "passed": true,
@@ -20,8 +20,8 @@
         "-v"
       ],
       "returncode": 0,
-      "seconds": 76.735,
-      "output_sha256": "f0c1f3097fd99ae4f8c431750c1e0d7bae3dcc261dce16ecc83675445fbd73c5",
+      "seconds": 88.625,
+      "output_sha256": "ec490f219ec85fae3ba4b227b552b5af73326e6bab73d66a3ab092489b93c22d",
       "total": 40,
       "passed_tests": 40
     },
@@ -36,8 +36,8 @@
         "gossip_quorum_lab"
       ],
       "returncode": 0,
-      "seconds": 5.953,
-      "output_sha256": "e7996e86deb218bfdb61a39ca2509f45033837d671388b3440290f8e17f4e6a1",
+      "seconds": 6.016,
+      "output_sha256": "788cf3f31f8f8e405b3ab899879a6661d02267d594de05205d2e0444cc607911",
       "cluster_count": 1,
       "cleanup_verified": true,
       "scenarios": {
@@ -51,7 +51,7 @@
           "passed": true
         }
       },
-      "summary_file": "runs/20261228-204546-c1939cfd/summary.json"
+      "summary_file": "runs/20261230-174325-a5eaec1c/summary.json"
     },
     "all_demo": {
       "passed": true,
@@ -67,8 +67,8 @@
         "all"
       ],
       "returncode": 0,
-      "seconds": 22.39,
-      "output_sha256": "c5f5ac52888b3c053b1a9e35ff22a3651f9bf7302b77b8baf2e19f32d8c36b93",
+      "seconds": 63.031,
+      "output_sha256": "cf39b69ff3b8502acff878e2bdd0f03bc03578bf103af721e60801121de2b6cb",
       "cluster_count": 8,
       "cleanup_verified": true,
       "scenarios": {
@@ -97,7 +97,7 @@
           "passed": true
         }
       },
-      "summary_file": "runs/20261228-204552-a2f47eb3/summary.json"
+      "summary_file": "runs/20261230-174332-47f3aaa3/summary.json"
     },
     "ruff": {
       "passed": true,
@@ -112,7 +112,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.109,
+      "seconds": 1.844,
       "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
     },
     "format": {
@@ -129,7 +129,7 @@
         "tools"
       ],
       "returncode": 0,
-      "seconds": 0.094,
+      "seconds": 2.125,
       "output_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa"
     }
   },
@@ -157,7 +157,7 @@
     "gossip_quorum_lab/trace.py": "bf2fb272f497e42c738b142f470e516dc551e8ba1c6d426e2182b9c044a4b58b",
     "tests/__init__.py": "abe466e14a6280c297e7bd648bfb5c7e66f555011163f63236e50ee8aec201ba",
     "tests/test_integration.py": "b8965734d5ed7b7bdc4850e697382740374a1ff79a1e7a764a242f3d5e7d0cd9",
-    "tests/test_model.py": "b5fd51e77b22509eb147459bdb70e798b5c24b79556065e05b741a19966ebd4e",
+    "tests/test_model.py": "4f8c16882c3703c5743abd91304bc325fb6bfc8b49303fb48936e49e5069668d",
     "tests/test_presentation.py": "d6f5b19e0bb859882d1f61610c5f6c2cc5f66f5861028a9e96716dc8d05ec9ca",
     "tests/test_protocol.py": "f06916830f72338c14a69480cce7cda040a3fb0d821d4ea83345ff203b4dc5aa",
     "tools/build_report.py": "9ce9065ae89a6a76e8303570b7d0f7d558286fa9d9f63f57df5e2bb1bb3dd988",
@@ -168,5 +168,5 @@
     "pyproject.toml": "c8ca2547f74d767b47f446cac5a24c058571aa5a71e5975d6594e56306d2e503",
     "requirements-report.txt": "03c6088a5df676d788e2f5ec114c1236328a7aa786d884373ec576e65f413c66"
   },
-  "log_directory": "audit"
+  "log_directory": "path-retry"
 }

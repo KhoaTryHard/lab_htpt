@@ -17,7 +17,7 @@ class ConfigTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "config.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            return Config.load(path), Path(directory)
+            return Config.load(path), Path(directory).resolve()
 
     def test_paths_are_relative_to_config(self):
         config, directory = self.load(lambda data: None)
